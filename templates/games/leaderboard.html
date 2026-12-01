@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Classement · {{ calendar.year }}{% endblock %}
+
+{% block content %}
+<section class="player-panel">
+    <p><a href="{% url 'games:player_calendar' calendar.year %}">← Retour au calendrier</a></p>
+    <h1>Classement · {{ calendar.year }}</h1>
+    <p>{{ calendar.title }}</p>
+    <p>Ton score <strong>{{ own_totals.score }}</strong> · Ton solde <strong>{{ own_totals.balance }}</strong></p>
+    <p>Énigmes auxquelles tu as répondu <strong>{{ answered_days }} / {{ playable_days }}</strong></p>
+    <table class="leaderboard">
+        <thead>
+            <tr><th scope="col">Rang</th><th scope="col">Pseudo</th><th scope="col">Score</th></tr>
+        </thead>
+        <tbody>
+            {% for entry in ranking %}
+                <tr><td>{{ entry.rank }}</td><td>{{ entry.nickname }}</td><td>{{ entry.score }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

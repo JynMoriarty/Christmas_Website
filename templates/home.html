@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil | Christmas{% endblock %}
+
+{% block content %}
+<section class="player-panel">
+    {% if edition_to_join %}
+        <h1>{{ edition_to_join.title }} · {{ edition_to_join.year }}</h1>
+        <form method="post" action="{% url 'games:join_edition' edition_to_join.year %}">
+            {% csrf_token %}
+            <button class="primary-button" type="submit">Rejoindre l’édition</button>
+        </form>
+    {% else %}
+        <h1>Aucune édition accessible actuellement</h1>
+        <p><a href="{% url 'archives' %}">Consulter mes anciennes éditions</a></p>
+    {% endif %}
+</section>
+{% endblock %}

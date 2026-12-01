@@ -1,0 +1,28 @@
+<{% if cell.url %}a{% else %}div{% endif %}
+    class="calendar-cell"
+    data-day="{{ cell.day_number }}"
+    data-theme="{{ cell.theme }}"
+    data-shape="{{ cell.geometry.shape }}"
+    data-palette="{{ cell.palette_name }}"
+    style="
+        --cell-left: {{ cell.geometry.position.left }}%;
+        --cell-top: {{ cell.geometry.position.top }}%;
+        --cell-width: {{ cell.geometry.position.width }}%;
+        --cell-height: {{ cell.geometry.position.height }}%;
+    "
+    {% if cell.url %}href="{{ cell.url }}"{% else %}role="img"{% endif %}
+    {% if cell.state %}data-state="{{ cell.state }}"{% endif %}
+    {% if cell.answer_state %}data-answer-state="{{ cell.answer_state }}"{% endif %}
+    aria-label="Case {{ cell.day_number }}{% if cell.state_label %} · {{ cell.state_label }}{% endif %}{% if cell.answer_label %} · {{ cell.answer_label }}{% endif %}"
+>
+
+    <div class="cell-face">
+
+        {% include "games/components/cell_face.html" %}
+
+    </div>
+
+    {% if cell.management_badge %}
+        <span class="cell-management-state" aria-hidden="true">{{ cell.management_badge }}</span>
+    {% endif %}
+</{% if cell.url %}a{% else %}div{% endif %}>

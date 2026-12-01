@@ -1,0 +1,76 @@
+{% extends "admin/change_form.html" %}
+
+{% block form_after %}
+    {{ block.super }}
+    {% if original %}
+        <div class="mt-6 flex flex-col gap-6">
+            <section class="border border-base-200 dark:border-base-800 rounded-default p-4">
+                <h2 class="font-semibold text-important mb-3">Progression</h2>
+                <ul class="flex flex-wrap gap-4">
+                    <li>Score <strong>{{ original.score }}</strong></li>
+                    <li>Solde <strong>{{ original.balance }}</strong></li>
+                    <li>Points de bonus <strong>{{ original.bonus_points }}</strong></li>
+                    <li>Énigmes répondues <strong>{{ original.answered_day_count }} / {{ playable_count }}</strong></li>
+                    <li>En attente de correction <strong>{{ original.pending_count }}</strong></li>
+                </ul>
+            </section>
+            {% if response_history is not None %}
+                <section class="border border-base-200 dark:border-base-800 rounded-default p-4">
+                    <h2 class="font-semibold text-important mb-3">Historique des réponses</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr><th scope="col">Case</th><th scope="col">Tentative</th><th scope="col">Soumission</th><th scope="col">Réponse</th><th scope="col">Correction</th><th scope="col">Commentaire</th><th scope="col">Action</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for entry in response_history %}
+                                    <tr class="border-t border-base-200 dark:border-base-800 align-top">
+                                        <td>{{ entry.submission.day.day_number }}</td>
+                                        <td>{{ entry.submission.attempt_number }}</td>
+                                        <td>{{ entry.submission.submitted_at|date:"j F Y H:i" }}</td>
+                                        <td class="break-words">
+                                            {% if entry.submission.answer_text %}
+                                                {{ entry.submission.answer_text|linebreaksbr }}
+                                            {% else %}
+                                                {% for option in entry.submission.selected_choices %}{{ option.text }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
+                                            {% endif %}
+                                        </td>
+                                        <td>{% if entry.correction %}Corrigée · {{ entry.correction.points }} point{{ entry.correction.points|pluralize }}{% else %}En attente{% endif %}</td>
+                                        <td>{{ entry.correction.comment|default:""|linebreaksbr }}</td>
+                                        <td><a class="underline" href="{% url 'admin:scoring_submission_change' entry.submission.pk %}">{% if entry.can_correct %}Corriger ou voir l’historique{% else %}Voir l’historique{% endif %}</a></td>
+                                    </tr>
+                                {% empty %}
+                                    <tr><td colspan="7">Aucune réponse envoyée.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            {% endif %}
+            {% if bonus_history is not None %}
+                <section class="border border-base-200 dark:border-base-800 rounded-default p-4">
+                    <h2 class="font-semibold text-important mb-3">Historique des bonus</h2>
+                    <ul>
+                        {% for bonus in bonus_history %}
+                            <li>{{ bonus.granted_at|date:"j F Y H:i" }} · {{ bonus.granted_by.nickname }} · <strong>+{{ bonus.points }}</strong> · {{ bonus.reason }}</li>
+                        {% empty %}
+                            <li>Aucun bonus attribué.</li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
+            {% if participant_bonus_form %}
+                <section class="border border-base-200 dark:border-base-800 rounded-default p-4">
+                    <h2 class="font-semibold text-important mb-3">Attribuer un bonus</h2>
+                    <form method="post" action="{% url 'admin:games_playerseason_bonus' original.pk %}" class="flex flex-col gap-3">
+                        {% csrf_token %}
+                        {% for field in participant_bonus_form %}
+                            <div class="flex flex-col gap-1">{{ field.label_tag }}{{ field }}</div>
+                        {% endfor %}
+                        <button type="submit" class="self-start px-3 py-2 rounded-default bg-primary-600 text-white">Attribuer le bonus</button>
+                    </form>
+                </section>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

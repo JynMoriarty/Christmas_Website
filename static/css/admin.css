@@ -1,0 +1,85 @@
+
+/* ==========================================
+   CHRISTMAS GAMES - ADMINISTRATION
+   ========================================== */
+
+:root {
+    --christmas-green: #0b211b;
+    --christmas-green-light: #15332a;
+    --christmas-gold: #e4c17a;
+    --christmas-cream: #fff9ed;
+    --christmas-red: #8b343d;
+}
+
+/* Barre de défilement */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #648575;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b58a38;
+}
+
+/* Sélection de texte */
+
+::selection {
+    background: var(--christmas-gold);
+    color: var(--christmas-green);
+}
+
+/* Titres */
+
+h1 {
+    letter-spacing: -0.025em;
+}
+
+h2 {
+    letter-spacing: -0.015em;
+}
+
+/* Liens et boutons */
+
+a,
+button {
+    transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+}
+
+/* Navigation clavier */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--christmas-gold);
+    outline-offset: 3px;
+}
+
+.calendar-management a.calendar-cell {
+    cursor: pointer;
+}
+
+/* Impression */
+
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+}
+
+/* Accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+    a,
+    button {
+        transition: none;
+    }
+}

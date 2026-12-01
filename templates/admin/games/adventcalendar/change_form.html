@@ -1,0 +1,14 @@
+{% extends "admin/change_form.html" %}
+{% load unfold %}
+
+{% block form_before %}
+    {{ block.super }}
+    {% if original and not is_popup %}
+        {% url 'admin:games_adventcalendar_board' original.pk as board_url %}
+        <div class="mb-4">
+            {% component "unfold/components/button.html" with href=board_url icon="calendar_month" %}
+                Ouvrir le calendrier de gestion
+            {% endcomponent %}
+        </div>
+    {% endif %}
+{% endblock %}

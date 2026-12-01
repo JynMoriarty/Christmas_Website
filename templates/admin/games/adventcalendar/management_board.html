@@ -1,0 +1,33 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/cells.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="calendar-management flex flex-col gap-4">
+    <p><a class="underline" href="{% url 'admin:games_adventcalendar_change' calendar.pk %}">← Retour à l’édition</a></p>
+    {% if can_edit_days %}
+        <p>Sélectionnez une case pour modifier son énigme.</p>
+    {% elif calendar.is_finalized %}
+        <p>L’édition est clôturée. Les énigmes sont consultables en lecture seule selon vos permissions.</p>
+    {% endif %}
+    <ul class="flex flex-wrap gap-4">
+        <li>Cases <strong>{{ cells|length }}</strong></li>
+        <li>Jours neutralisés <strong>{{ neutralized_count }}</strong></li>
+        <li>Énigmes jouables <strong>{{ playable_count }}</strong></li>
+        <li>Énigmes configurées <strong>{{ configured_count }}</strong></li>
+    </ul>
+    <ul class="calendar-legend" aria-label="États de gestion">
+        <li>· Non configurée</li>
+        <li>B Brouillon</li>
+        <li>P Publiée</li>
+        <li>→ Ouverte</li>
+        <li>✓ Terminée</li>
+        <li>– Neutralisée</li>
+    </ul>
+    {% include "games/components/calendar_board.html" %}
+</section>
+{% endblock %}

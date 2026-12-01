@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block title %}Page introuvable | Christmas{% endblock %}
+
+{% block content %}
+
+<section class="error-page">
+
+    <div class="error-illustration">
+
+        <span class="error-decoration" aria-hidden="true">
+            🎅
+        </span>
+
+        <span class="error-code">404</span>
+
+    </div>
+
+    <span class="edition">PAGE INTROUVABLE</span>
+
+    <h1>Même le Père Noël s'est perdu !</h1>
+
+    <p>
+        La page que tu recherches semble avoir
+        disparu sous la neige.
+    </p>
+
+    <p>
+        Elle a peut-être été déplacée ou n'existe plus.
+    </p>
+
+    <a href="{% url 'home' %}" class="error-button">
+        Retour à l'accueil
+    </a>
+
+</section>
+
+{% endblock %}

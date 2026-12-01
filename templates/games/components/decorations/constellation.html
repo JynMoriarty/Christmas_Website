@@ -1,0 +1,14 @@
+<g class="decorative-constellation" transform="translate({{ constellation.x }} {{ constellation.y }}) rotate({{ constellation.rotation }}) scale({{ constellation.scale }})">
+    <polyline
+        points="{% for x, y in constellation.points %}{{ x }},{{ y }}{% if not forloop.last %} {% endif %}{% endfor %}"
+        fill="none"
+        stroke="#B99859"
+        stroke-width="0.7"
+        stroke-linejoin="round"
+    />
+    <g fill="#E8D19C">
+        {% for x, y in constellation.points %}
+            <circle cx="{{ x }}" cy="{{ y }}" r="{{ constellation.radius }}"/>
+        {% endfor %}
+    </g>
+</g>

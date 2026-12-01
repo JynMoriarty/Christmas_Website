@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+
+{% block title %}Connexion | Christmas{% endblock %}
+
+{% block content %}
+
+<div class="auth-layout">
+
+    <section class="auth-intro">
+
+        <span class="christmas-icon">🎁</span>
+
+        <span class="edition">ÉDITION 2026</span>
+
+        <h1>Content de te revoir !</h1>
+
+        <p>
+            De nouvelles surprises t'attendent.
+            Prêt à relever les défis ?
+        </p>
+
+    </section>
+
+    <section class="auth-card">
+
+        <h2>Connexion</h2>
+
+        <p class="subtitle">
+            Connecte-toi pour retrouver ton calendrier.
+        </p>
+
+        <form method="post" class="auth-form">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {{ field.errors }}
+
+                </div>
+
+            {% endfor %}
+
+            {% if next %}
+                <input type="hidden"
+                       name="next"
+                       value="{{ next }}">
+            {% endif %}
+
+            <button type="submit" class="primary-button">
+                Se connecter
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+
+            Pas encore de compte ?
+
+            <a href="{% url 'register' %}">
+                S'inscrire
+            </a>
+
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+<defs>
+    <g id="poinsettia-flower-{{ cell.day_number }}">
+        {% include "games/components/decorations/poinsettia.html" %}
+    </g>
+    <clipPath id="poinsettias-clip-{{ cell.day_number }}" clipPathUnits="userSpaceOnUse">
+        <rect width="{{ cell.composition.artwork.width }}" height="{{ cell.composition.artwork.height }}"/>
+    </clipPath>
+</defs>
+
+<g clip-path="url(#poinsettias-clip-{{ cell.day_number }})">
+    {% for flower in cell.composition.flowers %}
+        <use
+            href="#poinsettia-flower-{{ cell.day_number }}"
+            transform="translate({{ flower.x }} {{ flower.y }}) rotate({{ flower.rotation }}) scale({{ flower.scale }})"
+        />
+    {% endfor %}
+</g>
+
+{% for star in cell.composition.stars %}
+    <g transform="translate({{ star.x }} {{ star.y }}) scale({{ star.scale }})">
+        {% include "games/components/decorations/star.html" with star_color="#C9A45C" %}
+    </g>
+{% endfor %}
+
+{% with medallion=cell.composition.medallion %}
+    <ellipse
+        cx="{{ cell.number.x }}"
+        cy="{{ cell.number.y }}"
+        rx="{{ medallion.outer.rx }}"
+        ry="{{ medallion.outer.ry }}"
+        fill="{{ cell.palette.background }}"
+        stroke="#E8D19C"
+        stroke-width="{{ medallion.outer.stroke_width }}"
+    />
+    <ellipse
+        cx="{{ cell.number.x }}"
+        cy="{{ cell.number.y }}"
+        rx="{{ medallion.inner.rx }}"
+        ry="{{ medallion.inner.ry }}"
+        fill="none"
+        stroke="#B99859"
+        stroke-width="{{ medallion.inner.stroke_width }}"
+    />
+{% endwith %}
+
+<text
+    class="cell-number"
+    x="{{ cell.number.x }}"
+    y="{{ cell.number.y }}"
+    font-size="{{ cell.number.size }}"
+    fill="#F5E9D2"
+    text-anchor="middle"
+    dominant-baseline="central"
+>{{ cell.day_number }}</text>

@@ -1,0 +1,25 @@
+<g fill="#60786A" stroke="#B99859" stroke-width="0.6">
+    {% for leaf in "012345" %}
+        {% widthratio forloop.counter0 1 60 as rotation %}
+        <g transform="rotate({{ rotation|add:'30' }})">
+            <path d="M0 0Q-18-15 0-33Q18-15 0 0"/>
+            <path d="M0-3V-29M0-13L-7-20M0-19L6-24" fill="none" stroke-width="0.5"/>
+        </g>
+    {% endfor %}
+</g>
+
+<g fill="#A94B46" stroke="#E8D19C" stroke-width="0.6">
+    {% for petal in "012345" %}
+        <g transform="rotate({% widthratio forloop.counter0 1 60 %})">
+            <path d="M0 0Q-12-11 0-24Q12-11 0 0"/>
+            <path d="M0-3V-21" fill="none" stroke="#68252F" stroke-width="0.7"/>
+        </g>
+    {% endfor %}
+</g>
+
+<circle cx="0" cy="0" r="5" fill="#C9A45C"/>
+<g fill="#E8D19C">
+    {% for dot in "012345" %}
+        <circle cx="0" cy="-3" r="1.2" transform="rotate({% widthratio forloop.counter0 1 60 %})"/>
+    {% endfor %}
+</g>

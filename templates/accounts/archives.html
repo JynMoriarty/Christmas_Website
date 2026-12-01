@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Archives | Christmas{% endblock %}
+
+{% block content %}
+<section class="player-panel">
+    <h1>Archives</h1>
+    <ul class="edition-list">
+        {% for edition in editions %}
+            <li>
+                <h2>{{ edition.title }} · {{ edition.year }}</h2>
+                <a href="{% url 'games:player_calendar' edition.year %}">Consulter le calendrier</a>
+                · <a href="{% url 'games:leaderboard' edition.year %}">Consulter le classement</a>
+            </li>
+        {% empty %}
+            <li>Aucune participation archivée.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

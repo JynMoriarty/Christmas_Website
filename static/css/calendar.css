@@ -1,0 +1,419 @@
+
+/* ==========================================
+   CHRISTMAS GAMES - CALENDRIER DE L'AVENT
+   Direction artistique : Nordic Folk Art
+   ========================================== */
+
+
+/* ==========================================
+   1. CONFIGURATION ET PALETTE
+   ========================================== */
+
+.advent-page {
+
+    /* Couleurs générales du site */
+
+    --advent-green: #0B211B;
+    --advent-gold: #E4C17A;
+    --advent-cream: #F8EDD7;
+    --advent-muted: #A5B9AF;
+    --advent-caramel: #A87838;
+
+    /* Palette principale du calendrier */
+
+    --nordic-red: #A02A28;
+    --nordic-sage: #899F90;
+    --nordic-mustard: #988447;
+    --nordic-slate: #313C41;
+    --nordic-cream: #FEF6F0;
+
+    /* Palette complémentaire des illustrations */
+
+    --nordic-petrol: #283F40;
+    --nordic-terracotta: #9B5036;
+    --nordic-linen: #CED0C4;
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 30px auto 50px;
+
+}
+
+
+/* ==========================================
+   2. EN-TÊTE
+   ========================================== */
+
+.advent-header {
+
+    text-align: center;
+
+    margin-bottom: 35px;
+
+}
+
+.advent-eyebrow {
+
+    color: var(--advent-gold);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 5px;
+
+}
+
+.advent-header h1 {
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(30px, 5vw, 58px);
+    font-weight: normal;
+
+    color: var(--advent-cream);
+
+    margin: 16px 0;
+
+}
+
+.advent-header p {
+
+    color: var(--advent-muted);
+
+    font-size: 15px;
+    line-height: 1.6;
+
+}
+
+.preview-label {
+
+    display: inline-block;
+
+    margin-top: 15px;
+    padding: 7px 14px;
+
+    border: 1px solid var(--advent-caramel);
+    border-radius: 20px;
+
+    color: var(--advent-gold);
+
+    font-size: 11px;
+
+}
+
+
+/* ==========================================
+   3. BARRE D'OUTILS
+   ========================================== */
+
+.advent-toolbar {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+.layout-information {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+.layout-information span {
+
+    color: var(--advent-muted);
+
+    font-size: 12px;
+
+}
+
+.layout-information strong {
+
+    color: var(--advent-gold);
+
+    font-size: 16px;
+
+}
+
+.calendar-generate-button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 20px;
+
+    background: var(--advent-gold);
+    color: var(--advent-green);
+
+    border: 1px solid var(--advent-gold);
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+.calendar-generate-button:hover {
+
+    background: var(--advent-cream);
+
+}
+
+.calendar-generate-button:focus-visible {
+
+    outline: 2px solid var(--advent-cream);
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================
+   4. ENCADREMENT EN PAPIER VINTAGE
+   ========================================== */
+
+.advent-frame {
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    padding: 7px;
+
+    background: var(--nordic-cream);
+
+    border: 0;
+    border-radius: 2px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.25);
+
+}
+
+.advent-frame-inner {
+
+    padding: 0;
+
+    background: var(--nordic-cream);
+
+    border: 0;
+
+}
+
+.advent-board {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: hidden;
+
+}
+
+
+/* ==========================================
+   5. PORTES DU CALENDRIER
+   ========================================== */
+
+.calendar-door {
+
+    /* Les animations seront ajoutées plus tard. */
+
+}
+
+.door-background {
+
+    /* La couleur est définie par le générateur. */
+
+}
+
+.door-outline {
+
+    fill: none;
+
+    stroke: var(--nordic-cream);
+    stroke-width: 2;
+    stroke-linejoin: miter;
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   6. COUTURES DÉCORATIVES
+   ========================================== */
+
+.door-vintage-stitch {
+
+    fill: none;
+
+    stroke-width: 1.8;
+    stroke-dasharray: 7 5;
+    stroke-opacity: 0.85;
+
+    pointer-events: none;
+
+    /* La couleur du contour est définie
+       directement dans le template SVG. */
+
+}
+
+
+/* ==========================================
+   7. NUMÉROS DES PORTES
+   ========================================== */
+
+.door-number {
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-weight: bold;
+
+    text-anchor: start;
+    dominant-baseline: alphabetic;
+
+    letter-spacing: -1px;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    /* La taille, la couleur et la position
+       sont calculées dans games/views.py. */
+
+}
+
+
+/* ==========================================
+   9. TEXTURE DE PAPIER
+   ========================================== */
+
+.door-texture {
+
+    opacity: 0.035;
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   10. PIED DU CALENDRIER
+   ========================================== */
+
+.advent-footer {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-top: 25px;
+
+    text-align: center;
+
+}
+
+.advent-footer span {
+
+    color: var(--advent-gold);
+
+}
+
+.advent-footer p {
+
+    color: var(--advent-muted);
+
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+
+}
+
+
+/* ==========================================
+   11. RESPONSIVE - TABLETTES
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .advent-page {
+
+        margin: 20px auto 30px;
+
+    }
+
+    .advent-frame {
+
+        padding: 5px;
+
+    }
+
+    .advent-header {
+
+        margin-bottom: 25px;
+
+    }
+
+}
+
+
+/* ==========================================
+   12. RESPONSIVE - SMARTPHONES
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    .advent-frame {
+
+        padding: 3px;
+
+    }
+
+    .advent-toolbar {
+
+        flex-direction: column;
+        align-items: stretch;
+
+    }
+
+    .layout-information {
+
+        text-align: center;
+
+    }
+
+    .advent-eyebrow {
+
+        letter-spacing: 3px;
+
+    }
+
+    .advent-footer {
+
+        gap: 8px;
+
+    }
+
+}

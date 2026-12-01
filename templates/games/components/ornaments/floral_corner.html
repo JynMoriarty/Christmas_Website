@@ -1,0 +1,44 @@
+<g fill="{{ ornament_color|default:cell.palette.accent_light }}">
+
+    <path
+        d="M0 36
+           C22 30 0 12 18 10
+           S36 5 36 0
+           M0 23 Q23 23 23 0"
+        stroke="{{ ornament_color|default:cell.palette.accent_light }}"
+        fill="none"
+    />
+
+    <path
+        transform="translate(5 28) rotate(-30)"
+        d="M0 0 Q-6 -5 0 -11 Q6 -5 0 0"
+    />
+
+    <path
+        transform="translate(12 18) rotate(35)"
+        d="M0 0 Q-6 -5 0 -11 Q6 -5 0 0"
+    />
+
+    <path
+        transform="translate(22 9) rotate(60)"
+        d="M0 0 Q-6 -5 0 -11 Q6 -5 0 0"
+    />
+
+    <path
+        transform="translate(31 4) rotate(75)"
+        d="M0 0 Q-6 -5 0 -11 Q6 -5 0 0"
+    />
+
+    {% for petal in "012345" %}
+
+        <ellipse
+            cx="8"
+            cy="3"
+            rx="2.5"
+            ry="4"
+            transform="rotate({% widthratio forloop.counter0 1 60 %} 8 8)"
+        />
+
+    {% endfor %}
+
+</g>

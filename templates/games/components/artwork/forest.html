@@ -1,0 +1,249 @@
+<!-- ====================================
+     ENCADREMENTS MATS
+     ==================================== -->
+
+<rect
+    x="{{ cell.frame.outer.x }}"
+    y="{{ cell.frame.outer.y }}"
+    width="{{ cell.frame.outer.width }}"
+    height="{{ cell.frame.outer.height }}"
+    fill="none"
+    stroke="#B99859"
+    stroke-width="{{ cell.geometry.standard_stroke }}"
+/>
+
+<rect
+    x="{{ cell.frame.inner.x }}"
+    y="{{ cell.frame.inner.y }}"
+    width="{{ cell.frame.inner.width }}"
+    height="{{ cell.frame.inner.height }}"
+    fill="none"
+    stroke="#B99859"
+    stroke-width="{{ cell.geometry.detail_stroke }}"
+/>
+
+<rect
+    x="{{ cell.frame.panel.x }}"
+    y="{{ cell.frame.panel.y }}"
+    width="{{ cell.frame.panel.width }}"
+    height="{{ cell.frame.panel.height }}"
+    fill="none"
+    stroke="#B99859"
+    stroke-width="{{ cell.geometry.detail_stroke }}"
+/>
+
+
+<!-- ====================================
+     ORNEMENTS FLORAUX
+     ==================================== -->
+
+{% for corner in cell.composition.corners %}
+
+    <g transform="translate({{ corner.x }} {{ corner.y }}) scale({{ corner.sx }} {{ corner.sy }}) scale({{ corner.scale }})">
+
+        {% include "games/components/ornaments/floral_corner.html" %}
+
+    </g>
+
+{% endfor %}
+
+
+<!-- ====================================
+     ÉTOILES COMPLÉMENTAIRES
+     ==================================== -->
+
+{% for star in cell.composition.stars %}
+
+    <g transform="translate({{ star.x }} {{ star.y }}) scale({{ star.scale }})">
+
+        {% include "games/components/decorations/star.html" %}
+
+    </g>
+
+{% endfor %}
+
+
+<!-- ====================================
+     BRANCHES BOTANIQUES
+     ==================================== -->
+
+{% for branch in cell.composition.branches %}
+
+    <g transform="translate({{ branch.x }} {{ branch.y }}) scale({{ branch.scale }}) scale({{ branch.direction }} 1)">
+
+        {% include "games/components/decorations/botanical_branch.html" %}
+
+    </g>
+
+{% endfor %}
+
+
+<!-- ====================================
+     SAPIN ORIGINAL
+     ==================================== -->
+
+<g transform="translate({{ cell.composition.tree.x }} {{ cell.composition.tree.y }}) scale({{ cell.composition.tree.scale }})">
+
+    <!-- Étage inférieur -->
+
+    <path
+        d="M0 22
+           Q-36 50 -49 58
+           Q0 72 49 58
+           Q36 50 0 22"
+        fill="#41665B"
+        stroke="#B99859"
+    />
+
+    <!-- Quatrième étage -->
+
+    <path
+        d="M0 2
+           Q-30 30 -41 38
+           Q0 52 41 38
+           Q30 30 0 2"
+        fill="#315B45"
+        stroke="#B99859"
+    />
+
+    <!-- Troisième étage -->
+
+    <path
+        d="M0 -18
+           Q-24 10 -33 18
+           Q0 32 33 18
+           Q24 10 0 -18"
+        fill="#41665B"
+        stroke="#B99859"
+    />
+
+    <!-- Deuxième étage -->
+
+    <path
+        d="M0 -38
+           Q-18 -10 -25 -2
+           Q0 12 25 -2
+           Q18 -10 0 -38"
+        fill="#315B45"
+        stroke="#B99859"
+    />
+
+    <!-- Sommet -->
+
+    <path
+        d="M0 -58
+           Q-12 -30 -17 -22
+           Q0 -8 17 -22
+           Q12 -30 0 -58"
+        fill="#41665B"
+        stroke="#B99859"
+    />
+
+
+    <!-- Aiguilles dorées -->
+
+    <g
+        stroke="#B99859"
+        stroke-width="0.6"
+        opacity="0.7"
+        fill="none"
+    >
+
+        <path d="M0 -43 L-8 -31"/>
+        <path d="M0 -39 L9.4 -27"/>
+        <path d="M0 -35 L-10.8 -23"/>
+        <path d="M0 -31 L12.2 -19"/>
+        <path d="M0 -27 L-13.6 -15"/>
+        <path d="M0 -23 L15 -11"/>
+
+        <path d="M0 -19 L-16.4 -7"/>
+        <path d="M0 -15 L17.8 -3"/>
+        <path d="M0 -11 L-19.2 1"/>
+        <path d="M0 -7 L20.6 5"/>
+        <path d="M0 -3 L-22 9"/>
+        <path d="M0 1 L23.4 13"/>
+
+        <path d="M0 5 L-24.8 17"/>
+        <path d="M0 9 L26.2 21"/>
+        <path d="M0 13 L-27.6 25"/>
+        <path d="M0 17 L29 29"/>
+        <path d="M0 21 L-30.4 33"/>
+        <path d="M0 25 L31.8 37"/>
+
+        <path d="M0 29 L-33.2 41"/>
+        <path d="M0 33 L34.6 45"/>
+        <path d="M0 37 L-36 49"/>
+        <path d="M0 41 L37.4 53"/>
+        <path d="M0 45 L-38.8 57"/>
+        <path d="M0 49 L40.2 61"/>
+
+    </g>
+
+
+    <!-- Boules rouges -->
+
+    <g
+        fill="#A02A28"
+        stroke="#E8D19C"
+        stroke-width="1"
+    >
+
+        <circle cx="-8" cy="-28" r="4"/>
+        <circle cx="10" cy="-9" r="4"/>
+        <circle cx="-17" cy="8" r="4"/>
+        <circle cx="23" cy="24" r="4"/>
+        <circle cx="-27" cy="40" r="4"/>
+        <circle cx="0" cy="32" r="4"/>
+        <circle cx="35" cy="55" r="4"/>
+        <circle cx="-37" cy="58" r="4"/>
+
+    </g>
+
+
+    <!-- Étoile principale -->
+
+    <path
+        d="M0 -75
+           L3 -66
+           L13 -66
+           L5 -60
+           L8 -50
+           L0 -56
+           L-8 -50
+           L-5 -60
+           L-13 -66
+           L-3 -66Z"
+        fill="#E8D19C"
+    />
+
+</g>
+
+
+<!-- ====================================
+     CADEAUX SOUS LE SAPIN
+     ==================================== -->
+
+{% if cell.composition.gifts %}
+
+    <g transform="translate({{ cell.composition.gifts.x }} {{ cell.composition.gifts.y }}) scale({{ cell.composition.gifts.scale }})">
+
+        {% include "games/components/decorations/gifts.html" %}
+
+    </g>
+
+{% endif %}
+
+
+<!-- ====================================
+     NUMÉRO
+     ==================================== -->
+
+<text
+    class="cell-number"
+    x="{{ cell.number.x }}"
+    y="{{ cell.number.y }}"
+    font-size="{{ cell.number.size }}"
+    text-anchor="middle"
+    dominant-baseline="central"
+    fill="#E8D19C"
+>{{ cell.day_number }}</text>

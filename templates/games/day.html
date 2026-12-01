@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Case {{ day_number }} · {{ year }}{% endblock %}
+
+{% block content %}
+<article class="player-panel puzzle-page">
+    <p><a href="{% url 'games:player_calendar' year %}">← Retour au calendrier</a></p>
+    <p>Case {{ day_number }} · {{ year }}</p>
+    <h1>{{ title|default:"Énigme du jour" }}</h1>
+    <div>{{ description|linebreaks }}</div>
+
+    {% if image_url %}
+        <img class="puzzle-image" src="{{ image_url }}" alt="Illustration de l’énigme de la case {{ day_number }}">
+    {% endif %}
+
+    <p>Fermeture le <time datetime="{{ ends_at|date:'c' }}">{{ ends_at|date:"j F Y" }} à {{ ends_at|time:"H:i" }}</time> (heure de Vancouver).</p>
+
+    {% if submission %}
+        <section>
+            <h2>Ta réponse</h2>
+            {% if submission.answer_text %}{{ submission.answer_text|linebreaks }}{% endif %}
+            {% if submission.selected_choices %}
+                <ul>
+                    {% for choice in submission.selected_choices %}<li>{{ choice.text }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+            {% if correction %}
+                <p>Points attribués <strong>{{ correction.points }}</strong></p>
+                {% if correction.comment %}{{ correction.comment|linebreaks }}{% endif %}
+            {% else %}
+                <p>Réponse envoyée, en attente de correction.</p>
+            {% endif %}
+        </section>
+    {% endif %}
+
+    {% if solution %}
+        <section id="solution">
+            <h2>Solution</h2>
+            {% if solution.answer %}{{ solution.answer|linebreaks }}{% endif %}
+            {% if solution.correct_choices %}
+                <ul>
+                    {% for choice in solution.correct_choices %}<li>{{ choice }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+            {% if solution.explanation %}{{ solution.explanation|linebreaks }}{% endif %}
+        </section>
+    {% else %}
+        {% block answer_form %}
+            {% if answer_form %}
+                <section>
+                    {% if confirmation %}
+                        <h2>Confirmer ta réponse</h2>
+                        {% if confirmation.answer_text %}{{ confirmation.answer_text|linebreaks }}{% endif %}
+                        {% if confirmation.selected_choices %}
+                            <ul>
+                                {% for choice in confirmation.selected_choices %}<li>{{ choice.text }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                        <p>L’envoi est définitif.</p>
+                        <form method="post" action="{% url 'games:day_answer' year day_number %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="confirmation_token" value="{{ confirmation_token }}">
+                            <button type="submit" class="primary-button" name="action" value="confirm">Confirmer et envoyer</button>
+                            <button type="submit" class="nav-button" name="action" value="edit">Modifier ma réponse</button>
+                        </form>
+                    {% else %}
+                        <h2>Répondre à l’énigme</h2>
+                        <form method="post" action="{% url 'games:day_answer' year day_number %}" class="puzzle-answer-form">
+                            {% csrf_token %}
+                            {{ answer_form.as_div }}
+                            <button type="submit" class="primary-button" name="action" value="preview">Vérifier ma réponse</button>
+                        </form>
+                    {% endif %}
+                </section>
+            {% endif %}
+        {% endblock %}
+    {% endif %}
+</article>
+{% endblock %}

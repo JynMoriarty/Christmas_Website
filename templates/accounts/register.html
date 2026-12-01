@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}Inscription | Christmas{% endblock %}
+
+{% block content %}
+
+<div class="auth-layout">
+
+    <section class="auth-intro">
+
+        <span class="christmas-icon">🎄</span>
+
+        <span class="edition">ÉDITION 2026</span>
+
+        <h1>La magie de Noël commence ici.</h1>
+
+        <p>
+            24 jours. Des énigmes. Des amis.
+            Un gagnant.
+        </p>
+
+    </section>
+
+    <section class="auth-card">
+
+        <h2>Créer un compte</h2>
+
+        <p class="subtitle">
+            Rejoins l'aventure de Noël.
+        </p>
+
+        {% if registration_open %}
+
+            <form method="post" class="auth-form">
+
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+
+                    <div class="form-group">
+
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {{ field.errors }}
+
+                    </div>
+
+                {% endfor %}
+
+                <p class="form-help">
+                    Utilise un mot de passe d'au moins
+                    12 caractères.
+                </p>
+
+                <button type="submit" class="primary-button">
+                    Rejoindre l'aventure
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <div class="message">
+                Les inscriptions sont actuellement fermées.
+            </div>
+
+        {% endif %}
+
+        <p class="auth-footer">
+
+            Déjà un compte ?
+
+            <a href="{% url 'login' %}">
+                Se connecter
+            </a>
+
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "admin/change_form.html" %}
+{% load unfold %}
+
+{% block form_before %}
+    {{ block.super }}
+    {% if management_board_url %}
+        <div class="mb-4">
+            {% component "unfold/components/button.html" with href=management_board_url variant="default" icon="arrow_back" %}
+                Retour au calendrier de gestion
+            {% endcomponent %}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block after_related_objects %}
+    {{ block.super }}
+    {% if management_board_url and has_change_permission %}
+        <div class="flex justify-end">
+            {% component "unfold/components/button.html" with submit=1 name="_save_and_return_to_board" class="w-full lg:w-auto" %}
+                Enregistrer et revenir au calendrier
+            {% endcomponent %}
+        </div>
+    {% endif %}
+{% endblock %}

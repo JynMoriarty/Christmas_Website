@@ -1,0 +1,128 @@
+{% load l10n %}
+
+{% localize off %}
+
+<svg
+    class="cell-face-svg"
+    viewBox="0 0 {{ cell.width }} {{ cell.height }}"
+    aria-hidden="true"
+>
+
+    <!-- Fond mat -->
+
+    <rect
+        width="{{ cell.width }}"
+        height="{{ cell.height }}"
+        fill="{{ cell.palette.background }}"
+    />
+
+    {% if cell.composition.mode == "full_face" %}
+
+        <!-- Composition personnalisée -->
+
+        {% include cell.composition.template %}
+
+    {% else %}
+
+        <!-- Encadrements classiques -->
+
+        {% if cell.composition.frame != "none" %}
+
+            <rect
+                x="{{ cell.frame.outer.x }}"
+                y="{{ cell.frame.outer.y }}"
+                width="{{ cell.frame.outer.width }}"
+                height="{{ cell.frame.outer.height }}"
+                fill="none"
+                stroke="{{ cell.palette.accent }}"
+                stroke-width="{{ cell.geometry.strong_stroke }}"
+            />
+
+            <rect
+                x="{{ cell.frame.inner.x }}"
+                y="{{ cell.frame.inner.y }}"
+                width="{{ cell.frame.inner.width }}"
+                height="{{ cell.frame.inner.height }}"
+                fill="none"
+                stroke="{{ cell.palette.accent_light }}"
+                stroke-width="{{ cell.geometry.detail_stroke }}"
+            />
+
+            <rect
+                x="{{ cell.frame.panel.x }}"
+                y="{{ cell.frame.panel.y }}"
+                width="{{ cell.frame.panel.width }}"
+                height="{{ cell.frame.panel.height }}"
+                fill="none"
+                stroke="{{ cell.palette.accent }}"
+                stroke-width="{{ cell.geometry.detail_stroke }}"
+            />
+
+        {% endif %}
+
+
+        <!-- Illustration ou motif -->
+
+        {% if cell.composition.template %}
+
+            <svg
+                class="cell-artwork"
+                x="{{ cell.composition.artwork.x }}"
+                y="{{ cell.composition.artwork.y }}"
+                width="{{ cell.composition.artwork.width }}"
+                height="{{ cell.composition.artwork.height }}"
+                viewBox="0 0 {{ cell.composition.artwork.width }} {{ cell.composition.artwork.height }}"
+                overflow="hidden"
+            >
+
+                {% include cell.composition.template %}
+
+            </svg>
+
+        {% endif %}
+
+
+        <!-- Médaillon -->
+
+        {% if cell.composition.medallion %}
+
+            <ellipse
+                cx="{{ cell.number.x }}"
+                cy="{{ cell.number.y }}"
+                rx="{% widthratio cell.geometry.unit 100 23 %}"
+                ry="{% widthratio cell.geometry.unit 100 20 %}"
+                fill="{{ cell.palette.background }}"
+                stroke="{{ cell.palette.accent }}"
+                stroke-width="{{ cell.geometry.strong_stroke }}"
+            />
+
+            <ellipse
+                cx="{{ cell.number.x }}"
+                cy="{{ cell.number.y }}"
+                rx="{% widthratio cell.geometry.unit 100 19 %}"
+                ry="{% widthratio cell.geometry.unit 100 16 %}"
+                fill="none"
+                stroke="{{ cell.palette.accent_light }}"
+                stroke-width="{{ cell.geometry.detail_stroke }}"
+            />
+
+        {% endif %}
+
+
+        <!-- Numéro -->
+
+        <text
+            class="cell-number"
+            x="{{ cell.number.x }}"
+            y="{{ cell.number.y }}"
+            font-size="{{ cell.number.size }}"
+            fill="{{ cell.palette.text }}"
+            text-anchor="middle"
+            dominant-baseline="central"
+        >{{ cell.day_number }}</text>
+
+    {% endif %}
+
+</svg>
+
+{% endlocalize %}

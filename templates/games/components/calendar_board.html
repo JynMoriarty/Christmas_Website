@@ -1,0 +1,27 @@
+{% load l10n %}
+
+{% localize off %}
+
+<div class="advent-frame">
+
+    <div class="advent-frame-inner">
+
+        <div
+            class="advent-board"
+            role="group"
+            aria-label="Calendrier de l'Avent"
+        >
+
+            {% for cell in cells %}
+
+                {% include "games/components/cell.html" %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endlocalize %}

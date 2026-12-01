@@ -1,0 +1,171 @@
+/* ==========================================
+   PLATEAU
+   ========================================== */
+
+.advent-board {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 3 / 2;
+
+    isolation: isolate;
+
+    background: #291A12;
+}
+
+
+/* ==========================================
+   CASE GÉNÉRIQUE
+   ========================================== */
+
+.calendar-cell {
+    position: absolute;
+
+    left: var(--cell-left);
+    top: var(--cell-top);
+
+    width: var(--cell-width);
+    height: var(--cell-height);
+
+    box-sizing: border-box;
+
+    padding: 1px;
+}
+
+
+/* ==========================================
+   FAÇADE
+   ========================================== */
+
+.cell-face {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+
+.cell-face-svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+.calendar-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.cell-management-state {
+    position: absolute;
+    right: 4%;
+    bottom: 4%;
+    display: grid;
+    place-items: center;
+    width: clamp(0.75rem, 3vw, 1.4rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #182C43;
+    color: #F5E9D2;
+    font-size: clamp(0.55rem, 2vw, 0.9rem);
+    line-height: 1;
+}
+
+.calendar-cell[data-state="open"] .cell-management-state {
+    background: #153C2C;
+}
+
+.calendar-cell[data-state="closed"] .cell-management-state {
+    background: #79532F;
+}
+
+a.calendar-cell:focus-visible {
+    z-index: 1;
+    outline: 2px solid #F5E9D2;
+    outline-offset: -3px;
+}
+
+/* ==========================================
+   NUMÉRO
+   ========================================== */
+
+.cell-number {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-weight: 600;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    .calendar-cell {
+        padding: 0.5px;
+    }
+
+}
+
+/* ==========================================
+   COMPOSITIONS GRAPHIQUES
+   ========================================== */
+
+.cell-artwork {
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.cell-face-svg {
+    shape-rendering: geometricPrecision;
+}
+
+.cell-number {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+/* ==========================================
+   COMPOSITIONS VINTAGE
+   ========================================== */
+
+.cell-face-svg {
+    shape-rendering: geometricPrecision;
+}
+
+.calendar-cell[data-theme="enchanted_forest"] .cell-number {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: normal;
+    stroke: none;
+}
+/* Cloches anciennes */
+
+.calendar-cell[data-theme="christmas_bells"] .cell-number {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: normal;
+    stroke: none;
+}
+
+.calendar-cell[data-theme="holly_paper"] .cell-number,
+.calendar-cell[data-theme="poinsettias"] .cell-number,
+.calendar-cell[data-theme="starry_night"] .cell-number {
+    font-weight: normal;
+    letter-spacing: normal;
+}

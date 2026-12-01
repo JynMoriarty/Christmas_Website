@@ -1,0 +1,539 @@
+
+:root {
+    --background: #0b211b;
+    --surface: #15332a;
+    --input-background: #0d271f;
+    --gold: #e4c17a;
+    --gold-hover: #f1d69e;
+    --text: #f8edd7;
+    --muted: #a5b9af;
+    --border: #345047;
+    --error: #ff9999;
+    --success: #9bdfb0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #1c4938,
+            transparent 55%
+        ),
+        var(--background);
+
+    color: var(--text);
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+    padding: 24px 6%;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links form {
+    margin: 0;
+}
+
+.nickname {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.nav-button {
+    padding: 10px 15px;
+
+    background: transparent;
+    color: var(--gold);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+
+/* MAIN */
+
+.main-container {
+    width: min(1150px, 92%);
+    margin: 0 auto;
+    padding: 50px 0;
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.player-panel {
+    width: min(100%, 48rem);
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+}
+
+.edition-list {
+    list-style: none;
+    padding: 0;
+}
+
+.edition-list > li,
+.puzzle-page {
+    padding: clamp(1rem, 4vw, 2rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+}
+
+.edition-list > li + li {
+    margin-top: 1rem;
+}
+
+.puzzle-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--background);
+    border-radius: 0.5rem;
+}
+
+.puzzle-answer-form textarea {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+    padding: 0.75rem;
+    background: var(--input-background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    font: inherit;
+}
+
+.puzzle-answer-form fieldset {
+    margin: 0 0 1rem;
+    border: 1px solid var(--border);
+}
+
+.leaderboard {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.leaderboard th,
+.leaderboard td {
+    padding: 0.65rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+/* AUTHENTICATION */
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: center;
+    gap: 70px;
+}
+
+.auth-intro {
+    text-align: center;
+}
+
+.christmas-icon {
+    display: block;
+    font-size: 100px;
+    margin-bottom: 24px;
+}
+
+.edition {
+    display: block;
+
+    color: var(--gold);
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+
+    margin-bottom: 20px;
+}
+
+.auth-intro h1,
+.welcome-card h1 {
+    font-size: clamp(30px, 5vw, 54px);
+    line-height: 1.15;
+    margin: 0 0 20px;
+}
+
+.auth-intro p,
+.welcome-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+
+    margin: 0 auto;
+    padding: 35px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px #00000025;
+}
+
+.auth-card h2 {
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.subtitle {
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+
+/* FORMS */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input:not([type="radio"]):not([type="checkbox"]) {
+    width: 100%;
+    padding: 14px;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    color: var(--text);
+    background: var(--input-background);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px #e4c17a20;
+}
+
+.form-group input::placeholder {
+    color: var(--muted);
+}
+
+.form-help {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.primary-button {
+    width: 100%;
+    padding: 15px;
+
+    background: var(--gold);
+    color: var(--background);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.primary-button:hover {
+    background: var(--gold-hover);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.auth-footer {
+    margin-top: 24px;
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* MESSAGES AND ERRORS */
+
+.errorlist {
+    margin: 0;
+    padding-left: 18px;
+
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--error);
+}
+
+.message {
+    padding: 15px;
+    margin-bottom: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background: var(--surface);
+}
+
+.message.success {
+    color: var(--success);
+}
+
+
+/* HOME */
+
+.welcome-card {
+    text-align: center;
+
+    padding: 60px 25px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.coming-soon {
+    display: inline-block;
+
+    margin-top: 30px;
+    padding: 18px 24px;
+
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+
+    color: var(--gold);
+}
+
+
+/* FOOTER */
+
+.footer {
+    padding: 25px;
+
+    text-align: center;
+    font-size: 13px;
+
+    color: var(--muted);
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .christmas-icon {
+        font-size: 65px;
+        margin-bottom: 15px;
+    }
+
+    .auth-intro h1 {
+        font-size: 32px;
+    }
+
+    .main-container {
+        padding: 30px 0;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 18px 4%;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        font-size: 13px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .auth-card {
+        padding: 22px;
+        border-radius: 14px;
+    }
+
+    .auth-card h2 {
+        font-size: 24px;
+    }
+
+    .welcome-card {
+        padding: 35px 15px;
+    }
+}
+
+
+
+
+/* =========================
+   ERROR PAGE - 404
+========================= */
+
+.error-page {
+    width: 100%;
+    max-width: 800px;
+
+    margin: 0 auto;
+    padding: 40px 20px;
+
+    text-align: center;
+}
+
+.error-illustration {
+    position: relative;
+    display: inline-block;
+}
+
+.error-code {
+    display: block;
+
+    font-size: clamp(110px, 20vw, 200px);
+    font-weight: 900;
+    line-height: 1.2;
+
+    color: var(--gold);
+
+    text-shadow: 0 10px 40px #e4c17a25;
+}
+
+.error-decoration {
+    position: absolute;
+
+    top: -15px;
+    right: 0;
+
+    font-size: clamp(45px, 8vw, 80px);
+
+    transform: rotate(15deg);
+}
+
+.error-page h1 {
+    font-size: clamp(26px, 5vw, 42px);
+    margin: 15px 0 20px;
+    line-height: 1.2;
+}
+
+.error-page p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.error-button {
+    display: inline-block;
+
+    margin-top: 25px;
+    padding: 15px 28px;
+
+    background: var(--gold);
+    color: var(--background);
+
+    font-weight: bold;
+
+    border-radius: 8px;
+
+    transition:
+        background 0.2s,
+        transform 0.2s;
+}
+
+.error-button:hover {
+    background: var(--gold-hover);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+
+    .error-page {
+        padding: 25px 10px;
+    }
+
+    .error-button {
+        width: 100%;
+    }
+}

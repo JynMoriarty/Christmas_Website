@@ -1,0 +1,195 @@
+<!-- ====================================
+     TRIPLE ENCADREMENT
+     ==================================== -->
+
+<rect
+    x="{{ cell.frame.outer.x }}"
+    y="{{ cell.frame.outer.y }}"
+    width="{{ cell.frame.outer.width }}"
+    height="{{ cell.frame.outer.height }}"
+    fill="none"
+    stroke="#79532F"
+    stroke-width="{{ cell.geometry.standard_stroke }}"
+/>
+
+<rect
+    x="{{ cell.frame.inner.x }}"
+    y="{{ cell.frame.inner.y }}"
+    width="{{ cell.frame.inner.width }}"
+    height="{{ cell.frame.inner.height }}"
+    fill="none"
+    stroke="#79532F"
+    stroke-width="{{ cell.geometry.detail_stroke }}"
+/>
+
+<rect
+    x="{{ cell.frame.panel.x }}"
+    y="{{ cell.frame.panel.y }}"
+    width="{{ cell.frame.panel.width }}"
+    height="{{ cell.frame.panel.height }}"
+    fill="none"
+    stroke="#79532F"
+    stroke-width="{{ cell.geometry.detail_stroke }}"
+/>
+
+
+<!-- ====================================
+     ORNEMENTS FLORAUX
+     ==================================== -->
+
+{% for corner in cell.composition.corners %}
+
+    <g transform="translate({{ corner.x }} {{ corner.y }}) scale({{ corner.sx }} {{ corner.sy }}) scale({{ corner.scale }})">
+
+        {% include "games/components/ornaments/floral_corner.html" with ornament_color="#79532F" %}
+
+    </g>
+
+{% endfor %}
+
+
+<!-- ====================================
+     ÉTOILES GRAVÉES
+     ==================================== -->
+
+{% for star in cell.composition.stars %}
+
+    <g transform="translate({{ star.x }} {{ star.y }}) scale({{ star.scale }})">
+
+        {% include "games/components/decorations/star.html" with star_color="#79532F" %}
+
+    </g>
+
+{% endfor %}
+
+
+<!-- ====================================
+     BRANCHES BOTANIQUES
+     ==================================== -->
+
+{% for branch in cell.composition.branches %}
+
+    <g transform="translate({{ branch.x }} {{ branch.y }}) rotate({{ branch.rotation }}) scale({{ branch.scale }})">
+
+        {% include "games/components/decorations/botanical_branch.html" %}
+
+    </g>
+
+{% endfor %}
+
+
+<!-- ====================================
+     GROUPE PRINCIPAL
+     ==================================== -->
+
+<g transform="translate({{ cell.composition.bells.x }} {{ cell.composition.bells.y }}) scale({{ cell.composition.bells.scale }})">
+
+    <!-- Définition réutilisable d'une cloche -->
+
+    <defs>
+
+        <g id="antique-bell-{{ cell.day_number }}">
+
+            <!-- Corps de la cloche -->
+
+            <path
+                d="M-30 32
+                   Q-17 12 -18 -18
+                   Q0 -48 18 -18
+                   Q17 12 30 32Z"
+                fill="#E8D19C"
+                stroke="#79532F"
+                stroke-width="1.5"
+            />
+
+
+            <!-- Gravures verticales -->
+
+            <g
+                fill="none"
+                stroke="#B99859"
+                stroke-width="0.8"
+            >
+
+                <path d="M-10 -20 Q-11 8 -20 22"/>
+                <path d="M-5 -20 Q-5.5 8 -10 22"/>
+                <path d="M0 -20 Q0 8 0 22"/>
+                <path d="M5 -20 Q5.5 8 10 22"/>
+                <path d="M10 -20 Q11 8 20 22"/>
+
+            </g>
+
+
+            <!-- Bordures inférieures -->
+
+            <path
+                d="M-25 22 Q0 33 25 22
+                   M-29 30 Q0 41 29 30"
+                fill="none"
+                stroke="#79532F"
+                stroke-width="2"
+            />
+
+
+            <!-- Battant -->
+
+            <circle
+                cx="0"
+                cy="38"
+                r="6"
+                fill="#79532F"
+            />
+
+        </g>
+
+    </defs>
+
+
+    <!-- Cloche gauche -->
+
+    <use
+        href="#antique-bell-{{ cell.day_number }}"
+        transform="translate(-27 0) rotate(-20)"
+    />
+
+
+    <!-- Cloche droite -->
+
+    <use
+        href="#antique-bell-{{ cell.day_number }}"
+        transform="translate(27 0) rotate(20)"
+    />
+
+
+    <!-- Ruban bordeaux -->
+
+    <path
+        d="M0 -30
+           C-65 -85 -60 -10 0 -30
+           C65 -85 60 -10 0 -30
+           L-17 0
+           L-24 -7
+           L0 -30
+           L24 -7
+           L17 0Z"
+        fill="#68252F"
+        stroke="#F5E9D2"
+        stroke-width="0.8"
+    />
+
+</g>
+
+
+<!-- ====================================
+     NUMÉRO
+     ==================================== -->
+
+<text
+    class="cell-number"
+    x="{{ cell.number.x }}"
+    y="{{ cell.number.y }}"
+    font-size="{{ cell.number.size }}"
+    text-anchor="middle"
+    dominant-baseline="central"
+    fill="#543A2B"
+>{{ cell.day_number }}</text>

@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script src="{% static 'js/copy-registration-code.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+    <section class="flex flex-col gap-4">
+        <p><a class="underline" href="{% url 'admin:accounts_registrationsettings_change' config.pk %}">← Retour aux inscriptions</a></p>
+        {% if error_message %}<p role="alert">{{ error_message }}</p>{% endif %}
+        {% if code is not None %}
+            <div class="flex flex-wrap items-center gap-3">
+                <input type="text" id="registration-code" value="{{ code }}" readonly autocomplete="off" aria-label="Code d’inscription" class="border border-base-200 dark:border-base-800 rounded-default px-3 py-2">
+                <button id="copy-registration-code" type="button" class="px-3 py-2 rounded-default bg-primary-600 text-white">Copier le code</button>
+            </div>
+            <p id="copy-registration-code-status" aria-live="polite"></p>
+        {% else %}
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="px-3 py-2 rounded-default bg-primary-600 text-white">Révéler le code</button>
+            </form>
+        {% endif %}
+    </section>
+{% endblock %}

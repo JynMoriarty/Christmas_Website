@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Calendrier de l'Avent {{ year }}
+{% endblock %}
+
+{% block extra_css %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/calendar.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/cells.css' %}"
+    >
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="advent-page">
+
+    <header class="advent-header">
+
+        <span class="advent-eyebrow">
+            ✦ ÉDITION {{ year }} ✦
+        </span>
+
+        <h1>{{ calendar.title|default:"Le calendrier de l'Avent" }}</h1>
+
+        {% if is_preview %}
+        <p>
+            Vingt-quatre portes.
+            Vingt-quatre mystères.
+            La magie de Noël.
+        </p>
+
+        <span class="preview-label">
+            Prévisualisation administrateur
+        </span>
+        {% else %}
+            {% if calendar.description %}<p>{{ calendar.description|linebreaksbr }}</p>{% endif %}
+            <p><a href="{% url 'home' %}">Toutes les éditions</a> · <a href="{% url 'games:leaderboard' year %}">Classement de l’édition</a></p>
+        {% endif %}
+
+    </header>
+
+
+    {% if is_preview %}
+    <div class="advent-toolbar">
+
+        <div class="layout-information">
+
+            <span>Disposition</span>
+
+            <strong>#{{ seed }}</strong>
+
+        </div>
+
+        <a
+            class="calendar-generate-button"
+            href="{% url 'games:calendar_preview' %}?seed={{ next_seed }}"
+        >
+            ↻ Générer un calendrier
+        </a>
+
+    </div>
+    {% endif %}
+
+
+    {% include "games/components/calendar_board.html" %}
+
+
+    {% if is_preview %}
+    <footer class="advent-footer">
+
+        <span>✦</span>
+
+        <p>
+            Chaque porte renferme
+            une nouvelle surprise.
+        </p>
+
+        <span>✦</span>
+
+    </footer>
+    {% endif %}
+
+</section>
+
+{% endblock %}
