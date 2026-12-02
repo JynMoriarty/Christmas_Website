@@ -257,6 +257,10 @@
     content: "✻" / "";
 }
 
+.auth-recovery { margin: 0.2rem 0; text-align: right; font-size: 0.9rem; }
+.auth-recovery a { color: var(--burgundy-dark); text-underline-offset: 0.15em; }
+.auth-recovery-copy { line-height: 1.55; text-align: center; }
+
 .auth-footer {
     margin: clamp(0.85rem, 2.5cqi, 1.3rem) 0 0;
     text-align: center;

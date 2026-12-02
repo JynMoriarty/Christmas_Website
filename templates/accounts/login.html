@@ -13,6 +13,7 @@
         {% csrf_token %}
         {% include "accounts/auth_fields.html" %}
         {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <p class="auth-recovery"><a href="{% url 'password_forgot' %}">Mot de passe oublié ?</a></p>
         <button type="submit" class="auth-submit">Se connecter</button>
     </form>
 {% endblock %}

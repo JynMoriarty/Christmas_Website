@@ -9,11 +9,14 @@ from .views import (
     register_view,
     CustomLoginView,
     CustomLogoutView,
+    PlayerPasswordChangeView,
 )
 
 
 urlpatterns = [
     path("", home_view, name="home"),
+    path("password/change/", PlayerPasswordChangeView.as_view(), name="password_change"),
+    path("password/forgot/", never_cache(TemplateView.as_view(template_name="accounts/password_forgot.html")), name="password_forgot"),
     path("archives/", archives_view, name="archives"),
     path("cgu/", never_cache(TemplateView.as_view(template_name="accounts/terms.html")), name="terms"),
 
