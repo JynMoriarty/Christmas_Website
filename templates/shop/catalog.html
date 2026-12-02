@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Boutique{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/shop.css' %}"><script defer src="{% static 'js/shop-design.js' %}"></script>{% endblock %}
+{% block content %}
+<div class="shop-page">
+<header class="shop-heading"><p>ÉDITION {{ calendar.year }}</p><h1>L’échoppe du Père Noël</h1><p>Des trésors pour pimenter tes énigmes.</p></header>
+<div class="shop-wallet"><div>Score<strong>{{ member.score }} pts</strong></div><div>Solde disponible<strong>{{ member.balance }} pts</strong></div></div>
+<nav class="shop-links" aria-label="Sections de la boutique"><a href="#articles">Articles</a><a href="#inventaire">Inventaire</a><a href="#historique">Historique</a></nav>
+{% if not calendar.shop_is_open %}<p class="shop-notice">La boutique est fermée.</p>{% endif %}
+<h2 id="articles">Les trésors de Noël</h2>
+<div class="shop-grid">
+{% for entry in entries %}
+<section class="shop-card">
+<img class="shop-art" src="{% static 'images/shop/' %}{{ entry.item.kind }}.svg" alt="" width="160" height="120">
+<h3>{{ entry.item.get_kind_display }}</h3>
+{% include 'shop/item_description.html' with kind=entry.item.kind only %}
+<p class="shop-price">{{ entry.item.price }} points</p><p class="shop-stock">Stock : {{ entry.item.remaining }} · Achats : {{ entry.count }}/{{ entry.item.player_limit }}</p>
+{% if entry.can_buy %}<form method="post" data-confirm="Confirmer cet achat ?" action="{% url 'shop:purchase' calendar.year entry.item.pk %}">{% csrf_token %}<input type="hidden" name="token" value="{{ entry.token }}"><button type="submit">Acheter</button></form>{% else %}<p class="shop-unavailable">{% if not calendar.shop_is_open %}Boutique fermée{% elif entry.item.remaining <= 0 %}Épuisé{% elif entry.count >= entry.item.player_limit %}Limite atteinte{% else %}Solde insuffisant{% endif %}</p>{% endif %}
+</section>
+{% empty %}<p>Aucun article disponible actuellement.</p>{% endfor %}
+</div>
+<h2 id="inventaire">Mon inventaire</h2>
+<p class="inventory-count">{{ inventory_count }} objet{{ inventory_count|pluralize }} disponible{{ inventory_count|pluralize }}</p>
+<div class="inventory-grid">
+{% for group in inventory %}{% with purchase=group.purchase %}
+<section class="shop-card inventory-card">
+<div class="inventory-summary"><img class="shop-art" src="{% static 'images/shop/' %}{{ purchase.item.kind }}.svg" alt="" width="72" height="60"><h3>{{ purchase.item.get_kind_display }}</h3><span class="inventory-quantity" aria-label="Quantité : {{ group.quantity }}">×{{ group.quantity }}</span></div>
+{% if calendar.shop_is_open and purchase.item.kind != 'double' and purchase.item.kind != 'joker' and purchase.item.kind != 'copy' %}
+{% if purchase.item.kind == 'coal' %}<details><summary>Choisir une cible</summary>{% endif %}
+<form method="post" data-confirm="Utiliser définitivement cet objet ?" action="{% url 'shop:activate' calendar.year purchase.pk %}">{% csrf_token %}
+{% if purchase.item.kind == 'coal' %}<label>Cible <select name="target" required><option value="">Choisir</option>{% for target in targets %}<option value="{{ target.pk }}">{{ target.user.nickname }}</option>{% endfor %}</select></label><label>Message anonyme <textarea name="message" maxlength="200" rows="2"></textarea></label>{% endif %}
+<button type="submit">Utiliser</button></form>{% if purchase.item.kind == 'coal' %}</details>{% endif %}
+{% elif calendar.shop_is_open %}<p>À utiliser depuis une énigme.</p>{% else %}<p>Boutique fermée.</p>{% endif %}
+</section>{% endwith %}
+{% empty %}<p>Ta hotte est vide pour le moment.</p>{% endfor %}
+</div>
+<h2 id="historique">Historique personnel</h2>
+<section class="shop-history">
+{% for purchase in puzzle_history %}<p>{{ purchase.item.get_kind_display }} — case {{ purchase.puzzle_use.day.day_number }} — {{ purchase.puzzle_use.used_at|date:"d/m/Y H:i" }}</p>{% endfor %}
+{% for use in history %}<p>{{ use.get_kind_display }} — {{ use.used_at|date:'d/m/Y H:i' }} {% if use.target %}vers {{ use.target.user.nickname }}{% endif %}</p>{% endfor %}
+{% for use in received %}<p>Charbon anonyme reçu — {{ use.used_at|date:'d/m/Y H:i' }}{% if use.message %} : {{ use.message }}{% endif %}</p>{% endfor %}
+{% for effect in effects %}<p>Variation du score : {{ effect.points }} points — {{ effect.created_at|date:'d/m/Y H:i' }}</p>{% endfor %}
+{% if not history and not received and not effects and not puzzle_history %}<p>Aucun événement pour le moment.</p>{% endif %}
+</section></div>
+{% endblock %}

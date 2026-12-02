@@ -1,0 +1,69 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Conditions générales d'utilisation | {% endblock %}
+{% block theme %}auth-page--terms{% endblock %}
+{% block heading %}Conditions générales d'utilisation{% endblock %}
+{% block subtitle %}Règlement officiel du Haut Conseil des Lutins{% endblock %}
+{% block decorations %}{% endblock %}
+{% block motion_control %}{% endblock %}
+{% block terms_link %}{% endblock %}
+{% block alternate %}<a href="{% url 'home' %}">Retour à l'accueil</a>{% endblock %}
+
+{% block content %}
+    <article class="auth-terms" aria-labelledby="auth-title">
+        <h2>Préambule</h2>
+        <p>Bienvenue dans AF CHRISTMAS GAMES, un calendrier de l'Avent amateur conçu avec beaucoup d'enthousiasme, quelques litres de chocolat chaud et une quantité probablement déraisonnable d'heures de développement.</p>
+        <p>En participant, vous acceptez de prendre Noël très au sérieux, mais de ne pas vous prendre trop au sérieux.</p>
+
+        <h2>Article 1 — Objet du jeu</h2>
+        <p>AF CHRISTMAS GAMES est un jeu privé et gratuit dont l'objectif est de résoudre des énigmes, de récolter des points et, accessoirement, de démontrer sa supériorité intellectuelle auprès des autres participants.</p>
+        <p>La mauvaise foi reste tolérée dans des proportions raisonnables.</p>
+
+        <h2>Article 2 — Inscription</h2>
+        <p>Chaque participant doit disposer de son propre compte et choisir un pseudonyme.</p>
+        <p>Le code d'invitation est réservé aux personnes invitées. Sa divulgation à une armée de lutins inconnus est fortement déconseillée.</p>
+
+        <h2>Article 3 — Fair-play</h2>
+        <p>Les participants s'engagent à jouer honnêtement, à respecter les autres joueurs et à ne pas communiquer les solutions des énigmes encore ouvertes.</p>
+        <p>Toute tentative de corruption de l'organisateur à l'aide de chocolats sera examinée avec la plus grande attention, mais ne garantit aucun avantage.</p>
+
+        <h2>Article 4 — Attribution des points</h2>
+        <p>Les réponses sont corrigées par l'organisateur selon les règles propres à chaque énigme.</p>
+        <p>Les points récompensent la réflexion, la créativité et parfois une chance absolument insolente.</p>
+        <p>Des points bonus peuvent également être attribués à l'occasion de défis, de surprises ou de missions secrètes.</p>
+
+        <h2>Article 5 — Dispositions administratives exceptionnelles</h2>
+        <p>Le Haut Conseil des Lutins se réserve le droit de modifier certaines modalités du jeu lorsque cela est nécessaire à son bon déroulement.</p>
+        <p>Les participants particulièrement consciencieux qui prennent le temps de lire ces conditions jusqu'ici peuvent bénéficier d'une disposition exceptionnelle : si vous lisez ceci et que vous m'envoyez par message : « T'es trop beau Jeff le BG », vous recevrez des points bonus.</p>
+        <p>Cette disposition est individuelle et ne doit pas être communiquée aux autres participants. Elle ne peut être utilisée qu'une seule fois par édition.</p>
+
+        <h2>Article 6 — Disponibilité du site</h2>
+        <p>Le site étant un projet amateur, quelques bugs peuvent exceptionnellement se glisser parmi les décorations de Noël.</p>
+        <p>Les lutins du service informatique feront de leur mieux pour les corriger.</p>
+        <p>Aucun remboursement ne pourra être exigé, notamment parce que le jeu est gratuit.</p>
+
+        <h2>Article 7 — Données personnelles</h2>
+        <p>Les informations nécessaires au fonctionnement du jeu comprennent notamment votre adresse e-mail, votre pseudonyme, vos réponses et vos scores.</p>
+        <p>Elles servent à gérer les comptes, les participations, les corrections et les classements.</p>
+        <p>Votre adresse e-mail n'a pas vocation à être affichée aux autres joueurs. Votre pseudonyme et vos scores peuvent apparaître dans le classement.</p>
+        <p>Pour toute question concernant vos données ou pour demander leur suppression, contactez directement l'organisateur.</p>
+
+        <h2>Article 8 — Récompenses</h2>
+        <p>Les points du calendrier n'ont aucune valeur monétaire et ne sont pas convertibles en argent, en cryptomonnaie ou en kilogrammes de raclette.</p>
+        <p>La gloire éternelle du vainqueur reste toutefois envisageable.</p>
+
+        <h2>Article 9 — Réclamations</h2>
+        <p>Toute réclamation peut être adressée à l'organisateur.</p>
+        <p>Les réclamations rédigées sous forme de poème de Noël bénéficieront d'une attention particulière, sans garantie de résultat favorable.</p>
+
+        <h2>Article 10 — Esprit de Noël</h2>
+        <p>La règle la plus importante reste de s'amuser.</p>
+        <p>Que vous terminiez premier, dernier ou que vous oubliiez la moitié des énigmes, vous restez un membre honorable de cette aventure.</p>
+
+        <div class="auth-terms-signature">
+            <p>Fait au pôle Nord, sous l'autorité suprême du Haut Conseil des Lutins.</p>
+            <p><strong>Joyeux Noël à tous !</strong></p>
+            <p><em>La direction d'AF CHRISTMAS GAMES</em></p>
+        </div>
+    </article>
+{% endblock %}

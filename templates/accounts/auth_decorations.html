@@ -1,0 +1,89 @@
+{% load static %}
+{% static 'images/auth/decorations/garland.svg' as garland %}
+
+<div class="auth-decoration" aria-hidden="true" inert>
+    <div class="auth-snow">
+        <span style="--x:4%;--size:4px;--duration:15s;--delay:-5s;--drift:12px"></span>
+        <span style="--x:9%;--size:2px;--duration:21s;--delay:-13s;--drift:-12px"></span>
+        <span style="--x:13%;--size:5px;--duration:17s;--delay:-10s;--drift:12px"></span>
+        <span style="--x:18%;--size:3px;--duration:22s;--delay:-18s;--drift:-12px"></span>
+        <span style="--x:23%;--size:3px;--duration:14s;--delay:-6s;--drift:12px"></span>
+        <span style="--x:28%;--size:4px;--duration:19s;--delay:-14s;--drift:-12px"></span>
+        <span style="--x:73%;--size:3px;--duration:16s;--delay:-5s;--drift:12px"></span>
+        <span style="--x:79%;--size:5px;--duration:20s;--delay:-15s;--drift:-12px"></span>
+        <span style="--x:84%;--size:3px;--duration:13s;--delay:-7s;--drift:12px"></span>
+        <span style="--x:89%;--size:4px;--duration:22s;--delay:-19s;--drift:-12px"></span>
+        <span style="--x:93%;--size:2px;--duration:25s;--delay:-12s;--drift:12px"></span>
+        <span style="--x:97%;--size:4px;--duration:18s;--delay:-15s;--drift:-12px"></span>
+        <span style="--x:2%;--size:2px;--duration:23s;--delay:-20s;--drift:12px"></span>
+        <span style="--x:6%;--size:3px;--duration:19s;--delay:-11s;--drift:-12px"></span>
+        <span style="--x:15%;--size:3px;--duration:25s;--delay:-6s;--drift:12px"></span>
+        <span style="--x:20%;--size:4px;--duration:17s;--delay:-14s;--drift:-12px"></span>
+        <span style="--x:25%;--size:2px;--duration:24s;--delay:-8s;--drift:12px"></span>
+        <span style="--x:32%;--size:3px;--duration:21s;--delay:-18s;--drift:-12px"></span>
+        <span style="--x:36%;--size:4px;--duration:18s;--delay:-10s;--drift:12px"></span>
+        <span style="--x:63%;--size:4px;--duration:23s;--delay:-9s;--drift:-12px"></span>
+        <span style="--x:68%;--size:2px;--duration:24s;--delay:-14s;--drift:12px"></span>
+        <span style="--x:75%;--size:4px;--duration:15s;--delay:-11s;--drift:-12px"></span>
+        <span style="--x:81%;--size:2px;--duration:19s;--delay:-10s;--drift:12px"></span>
+        <span style="--x:87%;--size:5px;--duration:25s;--delay:-10s;--drift:-12px"></span>
+        <span style="--x:92%;--size:3px;--duration:16s;--delay:-13s;--drift:12px"></span>
+        <span style="--x:98%;--size:2px;--duration:20s;--delay:-4s;--drift:-12px"></span>
+    </div>
+    <div class="auth-stars">
+        <span style="--x:8%;--y:42%;--duration:7s;--delay:-1s">✧</span>
+        <span style="--x:16%;--y:62%;--duration:5s;--delay:-3s">✦</span>
+        <span style="--x:24%;--y:37%;--duration:8s;--delay:-5s">✧</span>
+        <span style="--x:77%;--y:55%;--duration:6s;--delay:-4s">✧</span>
+        <span style="--x:86%;--y:70%;--duration:8s;--delay:-2s">✦</span>
+        <span style="--x:93%;--y:38%;--duration:4s;--delay:-1s">✧</span>
+    </div>
+
+    <div class="auth-garland">
+        {% for section in bough_sections|default:"lcr" %}
+            <svg class="auth-bough auth-bough--{{ section }}" viewBox="0 0 600 148" focusable="false">
+                <use href="{{ garland }}#bough"/>
+                <g class="auth-lights">
+                    <circle cx="25" cy="31" r="3.2" style="--duration:4s;--delay:-1s"/>
+                    <circle cx="97" cy="47" r="3.5" style="--duration:5.7s;--delay:-3s"/>
+                    <circle cx="183" cy="69" r="3.3" style="--duration:3.6s;--delay:-2s"/>
+                    <circle cx="251" cy="79" r="4" style="--duration:5s;--delay:-2.2s"/>
+                    <circle cx="330" cy="76" r="3.4" style="--duration:4.6s;--delay:-.7s"/>
+                    <circle cx="415" cy="59" r="3.2" style="--duration:6s;--delay:-4.6s"/>
+                    <circle cx="500" cy="38" r="3.8" style="--duration:3.8s;--delay:-2.6s"/>
+                    <circle cx="573" cy="22" r="3" style="--duration:5.3s;--delay:-3.5s"/>
+                </g>
+            </svg>
+        {% endfor %}
+        {% if not player_scene %}
+            <svg class="auth-poinsettia auth-poinsettia--left" viewBox="0 0 110 106" focusable="false"><use href="{{ garland }}#poinsettia" width="110" height="106"/></svg>
+            <svg class="auth-poinsettia auth-poinsettia--right" viewBox="0 0 110 106" focusable="false"><use href="{{ garland }}#poinsettia" width="110" height="106"/></svg>
+        {% endif %}
+    </div>
+
+    {% if not player_scene %}
+    {% static 'images/auth/decorations/ornaments.svg' as ornaments %}
+    {% static 'images/auth/decorations/gifts.svg' as gifts %}
+    <svg class="auth-ornament auth-ornament--ruby" viewBox="0 0 86 230" focusable="false">
+        <path d="M43 0v126"/><use href="{{ ornaments }}#bauble" x="3" y="124" width="80" height="94"/>
+    </svg>
+    <svg class="auth-ornament auth-ornament--green" viewBox="0 0 86 258" focusable="false">
+        <path d="M43 0v140"/><use href="{{ ornaments }}#drop" x="11" y="138" width="64" height="108"/>
+    </svg>
+    <svg class="auth-ornament auth-ornament--ivory" viewBox="0 0 86 205" focusable="false">
+        <path d="M43 0v110"/><use href="{{ ornaments }}#ivory" x="4" y="108" width="78" height="86"/>
+    </svg>
+    <svg class="auth-ornament auth-ornament--gold" viewBox="0 0 86 237" focusable="false">
+        <path d="M43 0v124"/><use href="{{ ornaments }}#medallion" x="8" y="122" width="70" height="100"/>
+    </svg>
+    <svg class="auth-ornament auth-ornament--small" viewBox="0 0 86 180" focusable="false">
+        <path d="M43 0v91"/><use href="{{ ornaments }}#bauble" x="8" y="89" width="70" height="82"/>
+    </svg>
+    <svg class="auth-ornament auth-ornament--tip" viewBox="0 0 86 236" focusable="false">
+        <path d="M43 0v138"/><use href="{{ ornaments }}#drop" x="14" y="136" width="58" height="98"/>
+    </svg>
+
+    <svg class="auth-gifts auth-gifts--left" viewBox="0 0 264 259" focusable="false"><use href="{{ gifts }}#left" width="264" height="259"/></svg>
+    <svg class="auth-gifts auth-gifts--right" viewBox="0 0 264 259" focusable="false"><use href="{{ gifts }}#right" width="264" height="259"/></svg>
+    {% endif %}
+</div>

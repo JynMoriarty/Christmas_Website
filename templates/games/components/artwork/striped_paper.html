@@ -1,0 +1,12 @@
+<defs>
+    <pattern id="{{ cell.artwork_id }}-pattern" width="28" height="32" patternUnits="userSpaceOnUse"
+             patternTransform="scale({{ cell.composition.scale }}) rotate(-35)">
+        <path d="M0 4H28V15H0Z" fill="#68252F"/>
+        <path d="M0 3H28M0 16H28M0 24H28" stroke="#C9A45C" stroke-width="0.85"/>
+        <path d="M0 21H28" stroke="#153C2C" stroke-width="2.4"/>
+        <path d="M0 6H28M0 13H28" stroke="#A97465" stroke-width="0.45"/>
+    </pattern>
+</defs>
+<rect width="{{ cell.width }}" height="{{ cell.height }}" fill="url(#{{ cell.artwork_id }}-pattern)"/>
+{% include "games/components/decorations/oval_cartouche.html" with rim_color="#79532F" %}
+{% include "games/components/decorations/centered_number.html" with number_color="#543A2B" %}

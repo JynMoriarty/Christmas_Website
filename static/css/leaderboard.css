@@ -1,0 +1,48 @@
+.honour-page { max-width: 62rem; margin: 0 auto; }
+.honour-heading { text-align: center; margin-bottom: 1.5rem; }
+.honour-heading h1 { font: 400 clamp(1.9rem, 5vw, 3rem)/1.2 var(--font-serif); margin: .35rem 0; }
+.honour-heading p { margin: .3rem 0; }
+.honour-edition { color: var(--champagne); text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; }
+.honour-divider { display: flex; align-items: center; justify-content: center; gap: .7rem; color: var(--gold); margin: .7rem auto; }
+.honour-divider::before, .honour-divider::after { content: ''; width: 4rem; height: 1px; background: var(--gold); }
+.honour-panel { position: relative; isolation: isolate; background: var(--ivory); color: var(--ink); border: 5px double #987344; padding: clamp(1rem, 4vw, 2.5rem); }
+.honour-panel::before, .honour-panel::after { content: ''; position: absolute; inset: 5px; pointer-events: none; z-index: -1; background: url('../images/calendar/frame-corner.svg') left top / 2rem 2rem no-repeat, url('../images/calendar/frame-corner.svg') right bottom / 2rem 2rem no-repeat; }
+.honour-panel::after { transform: scaleX(-1); }
+.honour-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; gap: .5rem; padding-bottom: 1rem; border-bottom: 1px solid #b99859; font-size: .85rem; }
+.honour-stats strong { display: block; font: 400 clamp(1.2rem, 4vw, 1.8rem)/1.4 var(--font-serif); color: var(--burgundy); }
+.honour-podium { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.2rem; padding: 1.5rem 0; margin: 0; list-style: none; }
+.honour-place { display: flex; flex-direction: column; align-items: center; text-align: center; width: 9rem; max-width: 100%; min-width: 0; gap: .25rem; overflow-wrap: anywhere; }
+.honour-place strong { font: 600 1.05rem var(--font-serif); }
+.honour-medal { display: grid; place-items: center; width: 3.8rem; aspect-ratio: 1; border-radius: 50%; background: #ad7950; border: 5px double #79532f; color: #351019; font: 400 1.8rem var(--font-serif); margin-bottom: .35rem; }
+.honour-place-1 .honour-medal { background: #c9a45c; width: 4.7rem; }
+.honour-place-2 .honour-medal { background: #c5c7c5; }
+.site-theme .honour-table { table-layout: fixed; }
+.honour-table caption { font: 400 1.3rem var(--font-serif); text-align: left; padding: .7rem 0; }
+.site-theme .honour-table :is(th, td):first-child { width: 19%; text-align: center; }
+.site-theme .honour-table :is(th, td):last-child { width: 25%; text-align: right; font-variant-numeric: tabular-nums; }
+.site-theme .honour-table tbody th { background: transparent; color: inherit; font-weight: 500; overflow-wrap: anywhere; }
+.honour-table tbody tr:nth-child(odd) { background: #eddfc6; }
+.honour-table tbody tr.honour-own { background: #e8d19c; outline: 1px solid #987344; outline-offset: -1px; }
+.honour-you { font-size: .8em; }
+.honour-back { text-align: center; margin-top: 1.25rem; }
+.honour-back a { color: var(--champagne); }
+@media (max-width: 480px) {
+    .honour-panel { padding: 1rem .65rem; }
+    .honour-podium { gap: .8rem; }
+    .honour-place { width: 5rem; }
+    .honour-place strong { font-size: .9rem; }
+    .honour-medal { width: 3rem; }
+    .honour-place-1 .honour-medal { width: 3.6rem; }
+    .honour-stats { font-size: .75rem; }
+}
+
+/* Matte engraved crowns, keyed to the actual shared rank. */
+.honour-place-1 { --crown-metal: #c9a45c; --crown-light: #e8d19c; --crown-edge: #987344; }
+.honour-place-2 { --crown-metal: #b9bdc2; --crown-light: #e4e6e8; --crown-edge: #777e85; }
+.honour-place-3 { --crown-metal: #b17a4d; --crown-light: #d6aa7c; --crown-edge: #79532f; }
+.honour-crown { display: block; width: 3.8rem; max-width: 100%; height: auto; flex: none; }
+.honour-place-1 .honour-crown { width: 4.7rem; }
+@media (max-width: 480px) {
+    .honour-crown { width: 3rem; }
+    .honour-place-1 .honour-crown { width: 3.6rem; }
+}

@@ -77,6 +77,7 @@ INSTALLED_APPS = [
     "accounts",
     "games",
     "scoring",
+    "shop.apps.ShopConfig",
 ]
 
 MIDDLEWARE = [
@@ -137,7 +138,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
         "OPTIONS": {
-            "min_length": 12,
+            "min_length": 8,
         },
     },
     {
@@ -145,6 +146,9 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+    },
+    {
+        'NAME': 'accounts.validators.PasswordCompositionValidator',
     },
 ]
 
@@ -237,13 +241,21 @@ MEDIA_URL = "/media/"
 
 UNFOLD = {
 
-    "SITE_TITLE": "Christmas Games",
+    "SITE_TITLE": "AF CHRISTMAS GAMES",
 
-    "SITE_HEADER": "Christmas Games",
+    "SITE_HEADER": "AF CHRISTMAS GAMES",
 
     "SITE_SUBHEADER": "Administration",
 
-    "SITE_SYMBOL": "park",
+    "SITE_LOGO": lambda request: static("images/branding/logo.svg"),
+
+    "SITE_FAVICONS": [
+        {
+            "rel": "icon",
+            "type": "image/svg+xml",
+            "href": lambda request: static("images/branding/favicon.svg"),
+        },
+    ],
 
     "SITE_URL": "/",
 
@@ -374,6 +386,36 @@ UNFOLD = {
                         "icon": "palette",
                         "link": reverse_lazy("games:calendar_preview"),
                         "permission": lambda request: request.user.is_staff,
+                    },
+                ],
+            },
+
+            {
+                "title": "Boutique et corrections",
+                "separator": True,
+                "items": [
+                    {"title": "Corrections en attente", "icon": "assignment", "link": lambda request: str(reverse_lazy("admin:scoring_submission_changelist")) + "?correction=pending", "badge": "shop.admin_badges.pending_corrections", "permission": lambda request: request.user.has_perm("scoring.view_submission") or request.user.has_perm("scoring.change_submission")},
+                    {"title": "Articles", "icon": "shopping_bag", "link": reverse_lazy("admin:shop_shopitem_changelist"), "permission": lambda request: request.user.has_perm("shop.view_shopitem")},
+                    {"title": "Achats et inventaires", "icon": "inventory", "link": reverse_lazy("admin:shop_purchase_changelist"), "permission": lambda request: request.user.has_perm("shop.view_purchase")},
+                ],
+            },
+
+            {
+                "title": "Trophées",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "Gestion des trophées",
+                        "icon": "emoji_events",
+                        "link": reverse_lazy("admin:scoring_trophy_changelist"),
+                        "permission": lambda request: any(request.user.has_perm(f"scoring.{action}_trophy") for action in ("view", "change", "add")),
+                    },
+                    {
+                        "title": "Attributions des trophées",
+                        "icon": "military_tech",
+                        "link": reverse_lazy("admin:scoring_trophyaward_changelist"),
+                        "permission": lambda request: request.user.has_perm("scoring.view_trophyaward"),
                     },
                 ],
             },

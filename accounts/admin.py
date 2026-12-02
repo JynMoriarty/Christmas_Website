@@ -226,8 +226,8 @@ class RegistrationSettingsAdmin(ModelAdmin):
         super().save_model(request, obj, form, change)
 
 
-admin.site.site_header = "Christmas Website Administration"
-admin.site.site_title = "Christmas Admin"
+admin.site.site_header = "AF CHRISTMAS GAMES"
+admin.site.site_title = "AF CHRISTMAS GAMES"
 admin.site.index_title = "Tableau de bord"
 
 

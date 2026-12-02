@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="cap" fill="#C9A45C" stroke="#543A2B" stroke-width="1">
+      <path d="M-9 1v-6q9-4 18 0v6Z"/><path d="M-4-8q-4-9 4-9t4 9M-5-4v4m5-5v5m5-4v4" fill="none"/>
+    </g>
+    <path id="star" d="M0-8L1.5-1.5 8 0 1.5 1.5 0 8-1.5 1.5-8 0-1.5-1.5Z"/>
+  </defs>
+  <symbol id="bauble" viewBox="-40 -18 80 94">
+    <path d="M0 1C-22 1-36 17-36 37s15 35 36 36c21-1 36-17 36-36S22 1 0 1Z" fill="#68252F" stroke="#C9A45C" stroke-width="1.5"/>
+    <path d="M-33 23Q0 30 33 23M-33 51Q0 47 33 51M-30 19Q0 25 30 19M-30 56Q0 53 30 56" fill="none" stroke="#C9A45C" stroke-width=".85"/>
+    <g fill="#E8D19C"><use href="#star" y="38"/><use href="#star" transform="translate(-19 37) scale(.58)"/><use href="#star" transform="translate(19 37) scale(.58)"/></g>
+    <path d="M0 6q-8 6 0 11q8-5 0-11Zm0 53q-8 6 0 11q8-5 0-11Z" fill="none" stroke="#C9A45C" stroke-width=".7"/>
+    <use href="#cap"/>
+  </symbol>
+  <symbol id="drop" viewBox="-32 -18 64 108">
+    <path d="M0 0C-7 16-27 27-27 48C-27 65-12 76 0 87C12 76 27 65 27 48C27 27 7 16 0 0Z" fill="#153C2C" stroke="#C9A45C" stroke-width="1.5"/>
+    <path d="M0 12C-4 27-17 35-17 50c0 14 8 23 17 31m0-69c4 15 17 23 17 38c0 14-8 23-17 31m0-67C-5 33-8 42-8 50c0 12 3 20 8 29m0-65c5 19 8 28 8 36c0 12-3 20-8 29M0 24v44" fill="none" stroke="#C9A45C" stroke-width=".8"/>
+    <g fill="#E8D19C"><use href="#star" transform="translate(-20 48) scale(.37)"/><use href="#star" transform="translate(20 48) scale(.37)"/><use href="#star" transform="translate(0 49) scale(.52)"/></g>
+    <use href="#cap"/>
+  </symbol>
+  <symbol id="ivory" viewBox="-39 -18 78 86">
+    <path d="M0 1C-13 1-15 9-23 10C-31 12-38 21-37 32C-36 52-18 61 0 65C18 61 36 52 37 32C38 21 31 12 23 10C15 9 13 1 0 1Z" fill="#F5E9D2" stroke="#C9A45C" stroke-width="1.5"/>
+    <g fill="none" stroke="#986B44" stroke-width="1">
+      <path d="M-31 23q10-12 20-3t11-3q1 11 11 3t20 3M-30 46q10 10 19 2t11 5q1-13 11-5t19-2"/>
+      <path d="M-23 35q5-8 10 0q-5 8-10 0Zm36 0q5-8 10 0q-5 8-10 0Z"/>
+    </g>
+    <use href="#star" y="35" fill="#A4793E"/><use href="#cap"/>
+  </symbol>
+  <symbol id="medallion" viewBox="-35 -18 70 100">
+    <path d="M0 0l7 8q22 6 25 30Q33 60 15 67L0 79l-15-12Q-33 60-32 38Q-29 14-7 8Z" fill="#C9A45C" stroke="#543A2B" stroke-width="1.4"/>
+    <path d="M0 9l4 6q19 4 21 23q1 17-15 24L0 70l-10-8q-16-7-15-24q2-19 21-23Z" fill="none" stroke="#68252F" stroke-width=".9"/>
+    <g fill="#68252F">
+      <use href="#star" transform="translate(0 39) scale(1.65)"/><use href="#star" transform="translate(-16 39) scale(.45)"/><use href="#star" transform="translate(16 39) scale(.45)"/>
+    </g>
+    <use href="#cap"/>
+  </symbol>
+</svg>

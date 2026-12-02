@@ -10,9 +10,9 @@ from django.utils import timezone
 
 from games.models import AdventCalendar, AdventDay, AnswerChoice, PlayerSeason
 
-from .models import AnswerCorrection, ManualBonus, Submission
+from .models import AnswerCorrection, ManualBonus, Submission, Trophy, TrophyAward
 from .queries import with_scores
-from .services import grade_submission, grant_bonus, submit_answer
+from .services import grade_submission, grant_bonus, submit_answer, grant_trophy, revoke_trophy
 
 
 class ScoringTests(TestCase):
@@ -82,6 +82,30 @@ class ScoringTests(TestCase):
         )
         self.assertTrue(created)
         return submission
+
+    def test_superuser_can_delete_trophy_and_its_awards(self):
+        trophy = Trophy.objects.create(calendar=self.calendar, name="Test suppression", points=5, is_published=True)
+        award = grant_trophy(trophy=trophy, participation=self.participant, grader=self.grader)
+        self.client.force_login(self.grader)
+        url = reverse("admin:scoring_trophy_delete", args=[trophy.pk])
+        self.assertEqual(self.client.get(url).status_code, 200)
+        self.client.post(url, {"post": "yes"})
+        self.assertFalse(Trophy.objects.filter(pk=trophy.pk).exists())
+        self.assertFalse(TrophyAward.objects.filter(pk=award.pk).exists())
+        self.assertEqual(with_scores(PlayerSeason.objects.all()).get(pk=self.participant.pk).score, 0)
+
+    def test_trophy_points_and_revocation(self):
+        trophy = Trophy.objects.create(calendar=self.calendar, name="Test", points=5, is_published=True, single_winner=True)
+        award = grant_trophy(trophy=trophy, participation=self.participant, grader=self.grader)
+        self.assertEqual(with_scores(PlayerSeason.objects.all()).get(pk=self.participant.pk).score, 5)
+        with self.assertRaises(ValidationError):
+            grant_trophy(trophy=trophy, participation=self.other_participant, grader=self.grader)
+        trophy.points = 9
+        trophy.save(update_fields=["points"])
+        self.assertEqual(with_scores(PlayerSeason.objects.all()).get(pk=self.participant.pk).balance, 5)
+        revoke_trophy(award=award, grader=self.grader, reason="Erreur")
+        self.assertEqual(with_scores(PlayerSeason.objects.all()).get(pk=self.participant.pk).score, 0)
+        self.assertTrue(TrophyAward.objects.filter(pk=award.pk, revoked_at__isnull=False).exists())
 
     def test_text_requires_signed_confirmation_and_is_immutable_on_replay(self):
         self.client.force_login(self.player)

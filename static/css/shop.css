@@ -1,0 +1,15 @@
+.shop-page{max-width:72rem;margin:auto;color:#f5e9d2}.shop-heading{text-align:center;padding:1.5rem 0}.shop-heading h1,.shop-page h2,.shop-card h3{font-family:Georgia,serif}.shop-heading h1{font-size:clamp(2rem,5vw,3.3rem);color:#e8d19c;margin:.3em 0}.shop-heading p{margin:.3em}.shop-wallet{display:flex;justify-content:center;gap:clamp(1rem,8vw,5rem);padding:1rem;background:#153c2c;border:4px double #c9a45c;text-align:center}.shop-wallet strong{display:block;font: bold 1.6rem Georgia,serif;color:#e8d19c}.shop-links{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;padding:1rem}.shop-links a{color:#e8d19c}.shop-page h2{text-align:center;color:#e8d19c;margin:2rem 0 1rem}.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}.shop-card,.shop-history{background:#f5e9d2;color:#543a2b;border:4px double #a57e40;padding:1rem;min-width:0;overflow-wrap:anywhere}.shop-card{display:flex;flex-direction:column;text-align:center;align-items:stretch;gap:.5rem}.shop-card h3,.shop-card p{margin:0}.shop-art{width:100%;height:auto;aspect-ratio:6/5;object-fit:contain;background:transparent;border:0;border-radius:5px}.shop-description{min-height:3em}.shop-price{font:bold 1.4rem Georgia,serif}.shop-stock,.shop-unavailable{font-size:.88rem}.shop-card form{margin-top:auto;display:grid;gap:.6rem;text-align:left}.shop-card label{display:grid;gap:.25rem}.shop-card select,.shop-card textarea{width:100%;min-width:0}.shop-card button{width:100%;background:#68252f;color:#fff8e9;border:1px solid #c9a45c;padding:.7rem;cursor:pointer}.shop-card button:hover{background:#48151f}.shop-card :focus-visible{outline:3px solid #79532f;outline-offset:2px}.shop-history p+p{border-top:1px solid #c9a45c;padding-top:.7rem}.shop-notice{text-align:center;border:1px solid #c9a45c;padding:.8rem}.shop-card.is-submitting .shop-art{animation:shop-glow .45s ease-out both}@keyframes shop-glow{50%{filter:brightness(1.65);box-shadow:0 0 22px #e8d19c}}@media(prefers-reduced-motion:reduce){.shop-card.is-submitting .shop-art{animation:none}}
+
+/* Compact inventory, independent of the large catalogue artwork. */
+.inventory-count{text-align:center;margin:.5rem 0 1rem}
+.inventory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.65rem;align-items:start}
+.inventory-card{padding:.55rem .75rem;text-align:left;gap:.4rem}
+.inventory-summary{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:.6rem}
+.inventory-summary .shop-art{width:64px;height:54px;max-width:64px;object-fit:contain}
+.inventory-summary h3{font-size:1rem;overflow-wrap:anywhere}
+.inventory-quantity{font-weight:bold;color:#79532f}
+.inventory-card p{font-size:.85rem}
+.inventory-card button,.inventory-card summary{min-height:44px}
+.inventory-card summary{cursor:pointer;padding:.5rem 0;box-sizing:border-box}
+.inventory-card details form{margin-top:.4rem}
+@media(max-width:600px){.inventory-grid{grid-template-columns:1fr;gap:.45rem}.inventory-card{padding:.4rem .6rem}.inventory-card button{padding:.45rem}}

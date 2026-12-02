@@ -1,0 +1,362 @@
+.auth-page {
+    --burgundy-dark: #48151f;
+    --burgundy: #68252f;
+    --gold: #c9a45c;
+    --champagne: #e8d19c;
+    --ivory: #f5e9d2;
+    --ink: #543a2b;
+    --pine: #153c2c;
+    --etched-gold: #896334;
+
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-block-size: 100vh;
+    min-block-size: 100svh;
+    margin: 0;
+    padding: clamp(5.875rem, 9vw, 9rem) 1rem 1rem;
+    overflow-wrap: anywhere;
+    background: var(--burgundy-dark) url("../images/auth/decorations/wallpaper.svg") repeat center top;
+    background-size: 18.75rem auto;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.4;
+}
+
+.auth-page *, .auth-page *::before, .auth-page *::after {
+    box-sizing: border-box;
+}
+
+.auth-frame {
+    inline-size: min(100%, 33rem);
+    margin-block: auto;
+}
+
+.auth-invitation {
+    container-type: inline-size;
+}
+
+.auth-paper {
+    position: relative;
+    min-inline-size: 0;
+    padding: clamp(1rem, 5cqi, 1.9rem) clamp(1rem, 8cqi, 3rem);
+    border: 4px double #a57e40;
+    border-radius: 1.75rem 1.75rem 1.5rem 1.5rem / 1.1rem 1.1rem 1rem 1rem;
+    background:
+        radial-gradient(ellipse at 30% 30%, #77513718 0.35px, transparent 0.8px) 0 0 / 5px 5px,
+        radial-gradient(ellipse at 70% 60%, #8f673717 0.3px, transparent 0.8px) 1px 2px / 7px 7px,
+        var(--ivory);
+    box-shadow: 0 3px 0 #2d141c73;
+}
+
+.auth-paper::before,
+.auth-paper::after {
+    position: absolute;
+    inset-inline: 15%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #987447, transparent);
+    content: "";
+    pointer-events: none;
+}
+
+.auth-paper::before { inset-block-start: 5px; }
+.auth-paper::after { inset-block-end: 5px; }
+
+.auth-heading {
+    margin-block-end: clamp(0.9rem, 2.2cqi, 1.375rem);
+    color: var(--burgundy-dark);
+    text-align: center;
+}
+
+.auth-brand {
+    display: grid;
+    justify-items: center;
+    gap: 0.45rem;
+    margin: 0;
+}
+
+.auth-monogram {
+    display: grid;
+    place-items: center;
+    min-inline-size: 3.15rem;
+    padding: 0 0.28em 0.08em 0.17em;
+    border-block: 1px solid #a57e40;
+    font-size: clamp(1.9rem, 7cqi, 2.8rem);
+    font-style: italic;
+    letter-spacing: -0.1em;
+    line-height: 1.08;
+}
+
+.auth-wordmark {
+    font-size: clamp(0.74rem, 3.1cqi, 1.14rem);
+    letter-spacing: 0.25em;
+}
+
+.auth-flourish {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25em;
+    margin-block: 0.3rem;
+    color: var(--etched-gold);
+    font-size: clamp(1.2rem, 4cqi, 1.875rem);
+    line-height: 0.95;
+}
+
+.auth-flourish::before, .auth-flourish::after {
+    inline-size: min(22%, 5.25rem);
+    block-size: 0.46em;
+    border-block-end: 1px solid currentColor;
+    border-radius: 50%;
+    content: "";
+}
+
+.auth-flourish--bottom {
+    margin-block: 0.65rem 0;
+}
+
+.auth-heading h1 {
+    margin: 0;
+    font-size: clamp(1.875rem, 7cqi, 3.5rem);
+    font-style: italic;
+    font-weight: normal;
+    line-height: 1.06;
+}
+
+.auth-subtitle {
+    margin: 0.45em 0 0;
+    font-size: clamp(0.95rem, 2.9cqi, 1.25rem);
+    font-style: italic;
+}
+
+.auth-form, .auth-field {
+    display: grid;
+    gap: 0.75rem;
+    min-inline-size: 0;
+}
+
+.auth-page--register .auth-form { gap: 0.375rem; }
+.auth-field { gap: 0.15rem; }
+
+.auth-field label {
+    color: var(--burgundy-dark);
+    font-size: clamp(0.9rem, 2.75cqi, 1.125rem);
+}
+
+.auth-input { position: relative; }
+
+.auth-input-icon {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.6rem;
+    display: grid;
+    inline-size: 1rem;
+    transform: translateY(-50%);
+    place-items: center;
+    pointer-events: none;
+}
+
+.auth-lock {
+    position: relative;
+    inline-size: 0.78rem;
+    block-size: 0.62rem;
+    margin-block-start: 0.28rem;
+    border: 1px solid currentColor;
+    border-radius: 0.14rem;
+}
+
+.auth-lock::before {
+    position: absolute;
+    inset: -0.34rem 0.12rem auto;
+    block-size: 0.35rem;
+    border: 1px solid currentColor;
+    border-block-end: 0;
+    border-radius: 0.35rem 0.35rem 0 0;
+    content: "";
+}
+
+.auth-input input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 2.55rem;
+    padding: 0.35rem 0.55rem 0.35rem 2rem;
+    border: 1px solid var(--etched-gold);
+    border-radius: 0.35rem;
+    background: #fff4dc;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+}
+
+.auth-input input::placeholder { opacity: 0; }
+.auth-input input[aria-invalid="true"] { border-color: var(--burgundy); }
+
+.auth-paper :is(a, button, input, summary):focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 2px;
+}
+
+.auth-help {
+    margin-block: 0.1rem;
+    font-size: 0.82rem;
+}
+
+.auth-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.auth-paper .errorlist {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    color: var(--burgundy-dark);
+    font-size: 0.88rem;
+    font-weight: bold;
+}
+
+.auth-form > .errorlist, .auth-messages, .auth-notice {
+    margin: 0 0 0.5rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--etched-gold);
+    border-radius: 0.35rem;
+    background: #fff4dc;
+    color: var(--burgundy-dark);
+    list-style-position: inside;
+}
+
+.auth-submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(0.3rem, 2cqi, 0.9rem);
+    min-block-size: 2.8rem;
+    margin-block-start: 0.45rem;
+    padding: 0.44rem 0.4rem;
+    border: 4px double var(--gold);
+    border-radius: 0.6rem 0.35rem;
+    background: var(--burgundy-dark);
+    color: var(--ivory);
+    font: inherit;
+    font-size: clamp(1rem, 3.5cqi, 1.45rem);
+    line-height: 1.15;
+    cursor: pointer;
+}
+
+.auth-submit:hover { background: var(--burgundy); }
+
+.auth-submit::before, .auth-submit::after {
+    flex: none;
+    color: var(--gold);
+    font-size: 0.85em;
+    content: "✻" / "";
+}
+
+.auth-footer {
+    margin: clamp(0.85rem, 2.5cqi, 1.3rem) 0 0;
+    text-align: center;
+    font-size: clamp(0.9rem, 2.75cqi, 1.1rem);
+}
+
+.auth-footer a {
+    color: var(--burgundy-dark);
+    text-underline-offset: 0.15em;
+}
+
+.auth-terms-link {
+    display: block;
+    inline-size: fit-content;
+    margin: 0.4rem auto 0;
+    font-size: 0.82rem;
+}
+
+.auth-page--terms {
+    padding-block: clamp(1rem, 5vw, 4rem);
+}
+
+.auth-page--terms .auth-frame {
+    inline-size: min(100%, 50rem);
+}
+
+.auth-page--terms .auth-heading h1 {
+    font-size: clamp(1.75rem, 6cqi, 3rem);
+}
+
+.auth-terms {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+.auth-terms h2 {
+    margin: 1.35em 0 0.4em;
+    color: var(--burgundy-dark);
+    font-size: clamp(1.18rem, 4cqi, 1.5rem);
+    line-height: 1.25;
+}
+
+.auth-terms p {
+    margin: 0 0 0.75em;
+}
+
+.auth-terms-signature {
+    margin-block-start: 1.5rem;
+    border-block-start: 1px solid var(--gold);
+    padding-block-start: 1rem;
+    text-align: center;
+}
+
+.auth-motion-toggle {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-block: 1rem 0;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #c9a45c8c;
+    border-radius: 0.3rem;
+    background: var(--burgundy-dark);
+    color: var(--champagne);
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
+.auth-motion-toggle input {
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin: 0;
+    accent-color: var(--gold);
+}
+
+.auth-motion-toggle:has(:focus-visible) {
+    outline: 2px solid var(--champagne);
+    outline-offset: 3px;
+}
+
+@media (min-width: 39.01rem) and (max-height: 53rem) {
+    .auth-page--register {
+        padding-block-start: 6.75rem;
+    }
+
+    .auth-page--register .auth-paper {
+        padding-block: 1.15rem;
+    }
+
+    .auth-page--register .auth-heading {
+        margin-block-end: 0.75rem;
+    }
+
+    .auth-page--register .auth-input input {
+        min-block-size: 2.25rem;
+    }
+}
+
+@media (max-width: 39rem) {
+    .auth-page {
+        padding-inline: clamp(0.625rem, 4vw, 1.25rem);
+        background-size: 15rem auto;
+    }
+}

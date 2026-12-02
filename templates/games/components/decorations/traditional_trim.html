@@ -1,0 +1,13 @@
+{% for frame in cell.composition.frames %}
+    <rect x="{{ frame.x }}" y="{{ frame.y }}" width="{{ frame.width }}" height="{{ frame.height }}"
+          fill="none" stroke="{{ cell.palette.accent }}" stroke-width="{{ frame.stroke_width }}"/>
+{% endfor %}
+{% for mote in cell.composition.motes %}
+    <g class="traditional-mote" transform="translate({{ mote.x }} {{ mote.y }}) scale({{ mote.scale }})">
+        {% if forloop.counter0|divisibleby:3 %}
+            {% include "games/components/decorations/star.html" with star_color=cell.palette.accent %}
+        {% else %}
+            <circle r="1.65" fill="{{ cell.palette.accent }}"/>
+        {% endif %}
+    </g>
+{% endfor %}

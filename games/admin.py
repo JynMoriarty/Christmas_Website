@@ -10,7 +10,7 @@ from django.utils.html import format_html
 from django.views.decorators.http import require_POST, require_safe
 
 from scoring.forms import ParticipantBonusForm
-from scoring.models import AnswerCorrection, ManualBonus, Submission
+from scoring.models import AnswerCorrection, ManualBonus, Submission, TrophyAward
 from scoring.queries import with_response_counts, with_scores
 from scoring.services import grant_bonus
 
@@ -622,6 +622,9 @@ class PlayerSeasonAdmin(ModelAdmin):
                 context["bonus_history"] = obj.manual_bonuses.select_related("granted_by")
             if not obj.calendar.is_finalized and bonus_admin.has_add_permission(request):
                 context["participant_bonus_form"] = ParticipantBonusForm()
+            if request.user.has_perm("scoring.view_trophyaward") or request.user.has_perm("scoring.change_trophyaward"):
+                context["trophy_history"] = obj.trophy_awards.select_related("trophy", "granted_by")
+            context["can_grant_trophy"] = not obj.calendar.is_finalized and obj.is_active and request.user.has_perm("scoring.add_trophyaward")
             context["playable_count"] = obj.calendar.days.playable().count()
         return super().render_change_form(request, context, add, change, form_url, obj)
 

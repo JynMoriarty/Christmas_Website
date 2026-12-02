@@ -95,6 +95,29 @@ a.calendar-cell:focus-visible {
     outline-offset: -3px;
 }
 
+.advent-page--player a.calendar-cell[href]::after {
+    position: absolute;
+    inset: 2px;
+    box-shadow: inset 0 0 0 2px #E8D19C, inset 0 0 0 3px #79532F;
+    background: #F5E9D21A;
+    opacity: 0;
+    transition: opacity 170ms ease-out;
+    pointer-events: none;
+    content: "";
+}
+
+.advent-page--player a.calendar-cell[href]:focus-visible::after {
+    opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .advent-page--player a.calendar-cell[href]:hover::after { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .advent-page--player a.calendar-cell[href]::after { transition: none; }
+}
+
 /* ==========================================
    NUMÉRO
    ========================================== */

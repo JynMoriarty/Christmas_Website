@@ -72,6 +72,7 @@ class ManagementTests(TestCase):
             response = self.client.get(self.board_url(), {"seed": 42})
             generate.assert_not_called()
         self.assertContains(response, 'class="cell-management-state"', count=24)
+        self.assertNotContains(response, "advent-frame--vintage")
         self.assertEqual(len(response.context["cells"]), 24)
         self.assertEqual(response.context["neutralized_count"], 2)
         self.assertEqual(response.context["playable_count"], 22)

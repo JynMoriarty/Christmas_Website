@@ -1,0 +1,27 @@
+{% include "games/components/decorations/scene_trim.html" %}
+{% with scene=cell.composition.scene %}
+<g class="scene-artwork" transform="translate({{ scene.x }} {{ scene.y }}) scale({{ scene.scale }})" stroke-linejoin="round">
+    <path d="M-84 52Q-66 46-39 51H40Q56 47 83 53Q53 65 0 60Q-53 65-84 52Z" fill="#DCC49A" stroke="#E8D19C" stroke-width=".85"/>
+    <path d="M29-22V-56H43V-8Z" fill="#94613C" stroke="#543A2B" stroke-width="1.3"/>
+    <path d="M26-57q8-6 19-1v5q-5 5-8 0q-6 4-11 1Z" fill="#F5E9D2"/>
+    <path d="M-57-10L0-58 57-10V51H-57Z" fill="#B98451" stroke="#543A2B" stroke-width="1.45"/>
+    <path d="M-63-11L0-64 63-11 58-5 0-52-58-5Z" fill="#79532F" stroke="#543A2B" stroke-width="1.45"/>
+    <path d="M-64-10L0-65 64-10M-58-4q6 8 12 0q6 8 12 0q6 8 12 0q5 8 11 0m22 0q6 8 11 0q6 8 12 0q6 8 12 0q6 8 12 0"
+          fill="none" stroke="#F5E9D2" stroke-width="3.1" stroke-linecap="round"/>
+    <path d="M-48 49V7H-22V49ZM22 49V7H48V49Z" fill="none" stroke="#D8A56D" stroke-width=".82" stroke-dasharray="1.6 3"/>
+    <path d="M-45 11h20v21h-20ZM25 11h20v21H25ZM-8-35h16v18H-8Z" fill="#E8D19C" stroke="#F5E9D2" stroke-width="2.35"/>
+    <path d="M-35 11v21m70-21v21M-45 21h20m50 0h20M0-35v18m-8-9H8" stroke="#79532F" stroke-width="1.1"/>
+    <path d="M-13 51V27Q-13 12 0 12Q13 12 13 27V51Z" fill="#68252F" stroke="#F5E9D2" stroke-width="2.2"/>
+    <path d="M-8 49V29Q-8 17 0 17Q8 17 8 29V49" fill="none" stroke="#C9A45C" stroke-width=".75" stroke-dasharray="1.7 2.6"/>
+    <circle cx="5" cy="36" r="1.6" fill="#E8D19C"/>
+    <path d="M-56 44q6 5 12 0q6 5 12 0q6 5 12 0m40 0q6 5 12 0q6 5 12 0q6 5 12 0" fill="none" stroke="#F5E9D2" stroke-width="1.5"/>
+    <g fill="#68252F" stroke="#F5E9D2" stroke-width=".7">
+        <circle cx="-18" cy="-25" r="2.6"/><circle cx="18" cy="-25" r="2.6"/>
+        <circle cx="-33" cy="-15" r="2.65"/><circle cx="33" cy="-15" r="2.65"/>
+    </g>
+    <path d="M-17 10q4-7 8 0q5-7 9 0q4-7 9 0q4-7 8 0" fill="none" stroke="#F5E9D2" stroke-width="1.35"/>
+    <g transform="translate(-76 29) rotate(-11) scale(.78)">{% include "games/components/decorations/candy_cane.html" %}</g>
+    <g transform="translate(76 29) rotate(11) scale(-.78 .78)">{% include "games/components/decorations/candy_cane.html" %}</g>
+</g>
+{% endwith %}
+{% include "games/components/decorations/centered_number.html" with number_color="#F5E9D2" %}

@@ -1,0 +1,47 @@
+<defs>
+    <path id="{{ cell.artwork_id }}-stitch" d="M-1.25-1.25L1.25 1.25M-1.25 1.25L1.25-1.25"
+          fill="none" stroke-width=".85" stroke-linecap="round"/>
+    <g id="{{ cell.artwork_id }}-snow">
+        {% for stitch in cell.composition.snow_stitches %}
+            <use href="#{{ cell.artwork_id }}-stitch" x="{{ stitch.x }}" y="{{ stitch.y }}"/>
+        {% endfor %}
+    </g>
+    <g id="{{ cell.artwork_id }}-star">
+        {% for stitch in cell.composition.star_stitches %}
+            <use href="#{{ cell.artwork_id }}-stitch" x="{{ stitch.x }}" y="{{ stitch.y }}"/>
+        {% endfor %}
+    </g>
+</defs>
+<g class="embroidered-bands" transform="translate({{ cell.number.x }} {{ cell.number.y }}) scale({{ cell.composition.scale }})">
+    {% for row in cell.composition.rows %}
+        <g class="embroidered-row" transform="translate(0 {{ row.y }})"
+           stroke="{% if row.alternate %}#153C2C{% else %}#68252F{% endif %}">
+            <line x1="-{{ row.spread }}" y1="-16" x2="{{ row.spread }}" y2="-16" stroke-width=".95" stroke-dasharray="2 2.3"/>
+            <line x1="-{{ row.spread }}" y1="16" x2="{{ row.spread }}" y2="16" stroke-width=".95" stroke-dasharray="2 2.3"/>
+            {% for x in row.positions %}
+                {% if forloop.counter0|divisibleby:2 %}
+                    <use href="#{{ cell.artwork_id }}-snow" x="{{ x }}"/>
+                {% else %}
+                    <use href="#{{ cell.artwork_id }}-star" x="{{ x }}" stroke="{% if row.alternate %}#68252F{% else %}#153C2C{% endif %}"/>
+                {% endif %}
+            {% endfor %}
+        </g>
+    {% endfor %}
+    <g class="paper-cartouche">
+        <path d="M-50 0L0-39 50 0 0 39Z" fill="{{ cell.palette.background }}" stroke="#B99859"
+              stroke-width=".9" stroke-dasharray="1 2.3"/>
+        <g stroke="#68252F">
+            {% for stitch in cell.composition.edge_stitches %}
+                <use href="#{{ cell.artwork_id }}-stitch" x="{{ stitch.x }}" y="{{ stitch.y }}"/>
+                <use href="#{{ cell.artwork_id }}-stitch" x="{{ stitch.x }}" y="-{{ stitch.y }}"/>
+            {% endfor %}
+        </g>
+        <g stroke="#153C2C">
+            <use href="#{{ cell.artwork_id }}-stitch" y="-35"/>
+            <use href="#{{ cell.artwork_id }}-stitch" y="35"/>
+            <use href="#{{ cell.artwork_id }}-stitch" x="-45"/>
+            <use href="#{{ cell.artwork_id }}-stitch" x="45"/>
+        </g>
+    </g>
+</g>
+{% include "games/components/decorations/centered_number.html" with number_color="#68252F" %}

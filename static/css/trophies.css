@@ -1,0 +1,17 @@
+.trophy-page .honour-panel { background:#153c2c; color:#f5e9d2; border-color:#c9a45c; }
+.trophy-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); text-align:center; gap:1rem; }
+.trophy-stats strong { display:block; font:400 clamp(1.5rem,4vw,2rem) var(--font-serif); color:#e8d19c; }
+.trophy-progress { display:block; width:100%; height:.65rem; margin:1rem 0 1.5rem; accent-color:#c9a45c; }
+.trophy-grid { list-style:none; padding:0; margin:1rem 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 14rem),1fr)); gap:1rem; }
+.trophy-card { min-width:0; overflow-wrap:anywhere; display:flex; flex-direction:column; align-items:center; text-align:center; padding:1rem .75rem; border:1px solid #b99859; background:#102f22; }
+.trophy-card.trophy-earned { background:#244b36; border:3px double #e8d19c; padding:calc(1rem - 2px) calc(.75rem - 2px); }
+.trophy-medal { display:block; width:clamp(72px,20vw,120px); max-width:100%; height:auto; margin-bottom:.5rem; }
+.trophy-card:not(.trophy-earned) .trophy-medal { filter:brightness(.82); }
+.trophy-card h2 { font:600 1.15rem var(--font-serif); margin:.3rem 0; }
+.trophy-card p { margin:.3rem 0; }
+.trophy-description { flex:1; font-size:.9rem; }
+.trophy-points { font-weight:700; color:#e8d19c; }
+.trophy-rule,.trophy-date { font-size:.78rem; color:#e8d19c; }
+.trophy-status { font-weight:600; border-top:1px solid #b99859; padding-top:.5rem; width:100%; }
+.trophy-earned .trophy-status { color:#f5e9d2; }
+@media(max-width:480px) { .trophy-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; } .trophy-card { padding:.65rem .4rem; } .trophy-card.trophy-earned { padding:calc(.65rem - 2px) calc(.4rem - 2px); } .trophy-card h2 { font-size:1rem; } }

@@ -2,7 +2,14 @@
 
 {% localize off %}
 
-<div class="advent-frame">
+<div class="advent-frame{% if vintage_frame %} advent-frame--vintage{% endif %}">
+
+    {% if vintage_frame %}
+        <span class="advent-frame-corner advent-frame-corner--top-left" aria-hidden="true"></span>
+        <span class="advent-frame-corner advent-frame-corner--top-right" aria-hidden="true"></span>
+        <span class="advent-frame-corner advent-frame-corner--bottom-right" aria-hidden="true"></span>
+        <span class="advent-frame-corner advent-frame-corner--bottom-left" aria-hidden="true"></span>
+    {% endif %}
 
     <div class="advent-frame-inner">
 

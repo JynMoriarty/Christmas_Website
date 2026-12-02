@@ -1,0 +1,31 @@
+{% include "games/components/decorations/scene_trim.html" %}
+{% with scene=cell.composition.scene %}
+<g class="scene-artwork" transform="translate({{ scene.x }} {{ scene.y }}) scale({{ scene.scale }})" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-68 39Q-63 50-50 50H53Q77 50 86 40Q95 28 84 29Q78 30 81 35M-59 44Q-47 48 55 47"
+          fill="none" stroke="#C9A45C" stroke-width="2.7"/>
+    <path d="M-46 20Q-49 38-29 41H43Q61 38 65 22M-28 39l-3 9m65-8l3 8" fill="none" stroke="#B99859" stroke-width="2.4"/>
+    <path d="M-80-27Q-87-43-78-49Q-69-55-64-45L-53-22Q-44-10-28-11H-5V16H-64Z"
+          fill="#68252F" stroke="#C9A45C" stroke-width="1.8"/>
+    <g transform="translate(-5 -41) scale(1.36)">
+        {% include "games/components/decorations/gifts.html" %}
+        <path d="M-42-6l8 5m-8-1l9 6m5-10l8 5m-9-1l9 6M-41 4l7 5m-6 0l6 5"
+              fill="none" stroke="#B99859" stroke-width=".7"/>
+        <path d="M21-13h7m6 0h6M21-9h7m6 0h6M21 0h7m6 0h6M21 4h7m6 0h6"
+              fill="none" stroke="#153C2C" stroke-width=".62"/>
+        <g fill="#79532F">
+            <circle cx="-9" cy="3" r=".75"/><circle cx="-5" cy="3" r=".75"/>
+            <circle cx="5" cy="3" r=".75"/><circle cx="9" cy="3" r=".75"/>
+        </g>
+    </g>
+    <path d="M-81-24Q-71-18-63-6Q-60 2-49 2H25Q42 2 49-15Q52-23 59-24Q67-25 80-20
+             Q71-18 69-7Q66 17 47 27Q37 33 12 34H-49Q-71 33-73 17Z"
+          fill="#68252F" stroke="#C9A45C" stroke-width="2.1"/>
+    <path d="M-74-12Q-64 10-47 10H29Q49 10 55-7Q61-18 69-18M-67 17Q-66 27-49 28H11Q45 28 57 9"
+          fill="none" stroke="#E8D19C" stroke-width="1.05"/>
+    <path d="M-46 20q12-8 23 0q8 7 19 0q11-8 22-1q7 5 14-1M-10 14l3 4 5 1-5 2-3 4-2-4-5-2 5-1Z"
+          fill="none" stroke="#C9A45C" stroke-width=".9"/>
+    <g transform="translate(-39 -57) scale(.58)">{% include "games/components/decorations/star.html" with star_color="#E8D19C" %}</g>
+    <g transform="translate(71 -44) scale(.84)">{% include "games/components/decorations/star.html" with star_color="#E8D19C" %}</g>
+</g>
+{% endwith %}
+{% include "games/components/decorations/centered_number.html" with number_color="#F5E9D2" %}

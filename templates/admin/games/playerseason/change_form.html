@@ -9,6 +9,7 @@
                 <ul class="flex flex-wrap gap-4">
                     <li>Score <strong>{{ original.score }}</strong></li>
                     <li>Solde <strong>{{ original.balance }}</strong></li>
+                    <li>Points de trophées <strong>{{ original.trophy_points }}</strong></li>
                     <li>Points de bonus <strong>{{ original.bonus_points }}</strong></li>
                     <li>Énigmes répondues <strong>{{ original.answered_day_count }} / {{ playable_count }}</strong></li>
                     <li>En attente de correction <strong>{{ original.pending_count }}</strong></li>
@@ -57,6 +58,13 @@
                             <li>Aucun bonus attribué.</li>
                         {% endfor %}
                     </ul>
+                </section>
+            {% endif %}
+            {% if trophy_history is not None or can_grant_trophy %}
+                <section class="border border-base-200 dark:border-base-800 rounded-default p-4">
+                    <h2 class="font-semibold text-important mb-3">Trophées</h2>
+                    {% if can_grant_trophy %}<a class="underline" href="{% url 'admin:scoring_trophyaward_add' %}?participation={{ original.pk }}">Attribuer un trophée</a>{% endif %}
+                    <ul>{% for award in trophy_history %}<li><a class="underline" href="{% url 'admin:scoring_trophyaward_change' award.pk %}">{{ award.trophy.name }} · +{{ award.points }} · {% if award.revoked_at %}Annulé{% else %}Attribué{% endif %}</a></li>{% empty %}<li>Aucun trophée affiché.</li>{% endfor %}</ul>
                 </section>
             {% endif %}
             {% if participant_bonus_form %}

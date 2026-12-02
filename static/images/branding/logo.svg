@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 60">
+  <rect x="1" y="1" width="58" height="58" rx="8" fill="#48151F" stroke="#C9A45C" stroke-width="1.4"/>
+  <rect x="5" y="5" width="50" height="50" rx="5" fill="none" stroke="#C9A45C" stroke-width=".65"/>
+  <text x="29" y="40" fill="#E8D19C" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-style="italic" letter-spacing="-2">AF</text>
+  <g fill="#E8D19C" font-family="Georgia, 'Times New Roman', serif">
+    <text x="72" y="27" font-size="16" letter-spacing="2.5">CHRISTMAS</text>
+    <text x="72" y="47" font-size="15" letter-spacing="4">GAMES</text>
+  </g>
+  <path d="M153 41h61m0 0 5-3 5 3-5 3Z" fill="none" stroke="#C9A45C" stroke-width=".8"/>
+</svg>

@@ -1,0 +1,8 @@
+{% include "games/components/decorations/traditional_trim.html" %}
+{% for ornament in cell.composition.ornaments %}
+    <g class="scene-flourish" transform="translate({{ ornament.x }} {{ ornament.y }}) scale({{ cell.composition.scale }})">
+        <path d="M-24 0Q-16-5-8 0Q-16 5-24 0ZM8 0Q16-5 24 0Q16 5 8 0Z" fill="none"
+              stroke="{{ cell.palette.accent }}" stroke-width=".85"/>
+        {% include "games/components/decorations/star.html" with star_color=cell.palette.accent %}
+    </g>
+{% endfor %}

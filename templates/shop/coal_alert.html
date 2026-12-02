@@ -1,0 +1,13 @@
+{% load static %}
+<section class="coal-alert" aria-labelledby="coal-alert-title" role="alert">
+    <img class="shop-inline-art" src="{% static 'images/shop/coal.svg' %}" alt="" width="80" height="67">
+<h2 id="coal-alert-title">Tu as reçu du Charbon !</h2>
+    <p>Un joueur anonyme t'a envoyé un cadeau — édition {{ coal_alert.target.calendar.year }}.</p>
+    {% if coal_alert.outcome == 'hit' %}<p><strong>−5 points au score</strong></p>
+    {% elif coal_alert.outcome == 'blocked' %}<p>Ton Bouclier a bloqué le malus.</p>
+    {% elif coal_alert.outcome == 'reflected' %}<p>Ton Miroir a renvoyé le malus.</p>{% endif %}
+    {% if coal_alert.message %}<blockquote>{{ coal_alert.message }}</blockquote>{% endif %}
+    <form method="post" action="{% url 'shop:acknowledge_coal' coal_alert.pk %}">
+        {% csrf_token %}<button type="submit">J'ai compris</button>
+    </form>
+</section>

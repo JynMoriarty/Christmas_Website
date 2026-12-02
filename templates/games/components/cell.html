@@ -11,6 +11,7 @@
         --cell-height: {{ cell.geometry.position.height }}%;
     "
     {% if cell.url %}href="{{ cell.url }}"{% else %}role="img"{% endif %}
+    {% if cell.url and cell.puzzle_title %}data-puzzle-title="{{ cell.puzzle_title }}"{% endif %}
     {% if cell.state %}data-state="{{ cell.state }}"{% endif %}
     {% if cell.answer_state %}data-answer-state="{{ cell.answer_state }}"{% endif %}
     aria-label="Case {{ cell.day_number }}{% if cell.state_label %} · {{ cell.state_label }}{% endif %}{% if cell.answer_label %} · {{ cell.answer_label }}{% endif %}"

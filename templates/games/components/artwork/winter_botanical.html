@@ -1,0 +1,11 @@
+<defs>
+    {% with sprig_id=cell.artwork_id|add:"-sprig" %}
+        {% include "games/components/decorations/engraved_sprig.html" with sprig_id=sprig_id only %}
+    {% endwith %}
+</defs>
+{% for sprig in cell.composition.sprigs %}
+    <use class="paper-sprig" href="#{{ cell.artwork_id }}-sprig"
+         transform="translate({{ sprig.x }} {{ sprig.y }}) rotate({{ sprig.rotation }}) scale({{ sprig.scale }}) scale({{ sprig.sx }} {{ sprig.sy }})"/>
+{% endfor %}
+{% include "games/components/decorations/oval_cartouche.html" with rim_color="#B99859" %}
+{% include "games/components/decorations/centered_number.html" with number_color="#F5E9D2" %}

@@ -1,0 +1,27 @@
+{% include "games/components/decorations/traditional_trim.html" %}
+{% with scene=cell.composition.scene %}
+    <g class="traditional-scene" transform="translate({{ scene.x }} {{ scene.y }}) scale({{ scene.scale }})">
+        <g stroke="#543A2B" stroke-linejoin="round">
+            <path d="M-47 58V-39Q-47-54-29-56L-21-65H21L29-56Q47-54 47-39V58Z" fill="#79532F" stroke-width="1.6"/>
+            <path d="M-52 60H52V70H-52Z M-44 53H44V62H-44Z" fill="#79532F" stroke-width="1.4"/>
+            <path d="M-20-63Q0-76 20-63L14-57H-14Z" fill="#9B6E41" stroke-width="1"/>
+        </g>
+        <path d="M-43 55V-37Q-43-51-29-51H29Q43-51 43-37V55M-48 64H48"
+              fill="none" stroke="#C9A45C" stroke-width="1.1"/>
+        <circle cy="-14" r="37" fill="#C9A45C" stroke="#543A2B" stroke-width="1.3"/>
+        <circle cy="-14" r="33" fill="#F5E9D2" stroke="#79532F" stroke-width="1"/>
+        <circle cy="-14" r="30.5" fill="none" stroke="#B99859" stroke-width=".62" stroke-dasharray=".7 3.1"/>
+        {% for hour in cell.composition.hours %}
+            <text class="clock-hour" x="{{ hour.x }}" y="{{ hour.y }}" font-family="Georgia, serif"
+                  font-size="6.8" fill="#543A2B" text-anchor="middle" dominant-baseline="central">{{ hour.label }}</text>
+        {% endfor %}
+        <path d="M0-11L-2-34-4-31M0-14L-9-27-10-23" fill="none" stroke="#543A2B"
+              stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"/>
+        <circle cy="-14" r="2.5" fill="#79532F"/>
+        <path d="M-17 48V33Q-17 24 0 23Q17 24 17 33V48Z" fill="#543A2B" stroke="#C9A45C" stroke-width="1"/>
+        <path d="M0 25V39" stroke="#E8D19C" stroke-width="1"/>
+        <circle cy="40" r="6" fill="#C9A45C" stroke="#A37C43" stroke-width=".75"/>
+        <path d="M-40 38q5-9 12-5q-3 8-10 9m78-4q-5-9-12-5q3 8 10 9" fill="none" stroke="#C9A45C" stroke-width=".8"/>
+    </g>
+{% endwith %}
+{% include "games/components/decorations/centered_number.html" with number_color="#543A2B" %}

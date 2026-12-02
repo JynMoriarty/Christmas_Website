@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Trophées · {{ calendar.year }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/leaderboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/trophies.css' %}">
+{% endblock %}
+{% block content %}
+<section class="honour-page trophy-page">
+    <header class="honour-heading">
+        <p class="honour-edition">Édition {{ calendar.year }}</p>
+        <h1>La galerie des trophées</h1>
+        <p>{{ calendar.title }}</p>
+        <span class="honour-divider" aria-hidden="true">✦</span>
+    </header>
+    <div class="honour-panel">
+        <div class="trophy-stats">
+            <div>Trophées obtenus <strong>{{ earned_count }} / {{ trophy_count }}</strong></div>
+            <div>Bonus remportés <strong>{{ earned_points }} pts</strong></div>
+        </div>
+        {% if trophy_count %}<progress class="trophy-progress" value="{{ earned_count }}" max="{{ trophy_count }}" aria-label="Progression des trophées"></progress>{% endif %}
+        <ul class="trophy-grid">
+            {% for entry in entries %}
+            <li class="trophy-card trophy-{{ entry.state }}">
+                {% with 'images/trophies/'|add:entry.illustration|add:'.svg' as artwork %}
+                <img class="trophy-medal" src="{% static artwork %}" width="120" height="120" alt="">
+                {% endwith %}
+                <h2>{{ entry.name }}</h2>
+                <p class="trophy-description">{{ entry.description }}</p>
+                <p class="trophy-points">+{{ entry.points }} points</p>
+                <p class="trophy-rule">{% if entry.single_winner %}Un seul gagnant{% else %}Une fois par joueur{% endif %}</p>
+                <p class="trophy-status">{{ entry.label }}</p>
+                {% if entry.granted_at %}<p class="trophy-date">Le {{ entry.granted_at|date:"j F Y" }}</p>{% endif %}
+            </li>
+            {% empty %}<li>Aucun trophée publié pour cette édition.</li>{% endfor %}
+        </ul>
+    </div>
+    <p class="honour-back"><a href="{% url 'games:player_calendar' calendar.year %}">← Retour au calendrier</a></p>
+</section>
+{% endblock %}

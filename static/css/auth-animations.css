@@ -1,0 +1,178 @@
+.auth-decoration {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+.auth-garland {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+}
+
+.auth-bough {
+    position: absolute;
+    inset-block-start: 0;
+    display: block;
+    inline-size: 39%;
+    block-size: auto;
+}
+
+.auth-bough--l { inset-inline-start: -4%; }
+.auth-bough--c { inset-inline-start: 30.5%; }
+.auth-bough--r { inset-inline-end: -4%; }
+.auth-bough--l .auth-lights { --offset: -0.9s; }
+.auth-bough--r .auth-lights { --offset: -2.1s; }
+
+.auth-lights circle {
+    fill: var(--champagne);
+    stroke: var(--gold);
+    stroke-width: 0.5;
+    opacity: 0.7;
+    animation: auth-light var(--duration) ease-in-out calc(var(--delay) + var(--offset, 0s)) infinite;
+}
+
+.auth-poinsettia {
+    display: none;
+    position: absolute;
+    inset-block-start: clamp(1.375rem, 3.1vw, 3.8rem);
+    inline-size: clamp(2.8rem, 6.5vw, 6.45rem);
+    block-size: auto;
+}
+
+.auth-page--register .auth-poinsettia { display: block; }
+.auth-poinsettia--left { inset-inline-start: 24%; }
+.auth-poinsettia--right { inset-inline-end: 23%; transform: rotate(26deg) scale(0.85); }
+
+.auth-ornament {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: clamp(0.5rem, 1.8vw, 2rem);
+    inset-inline-start: var(--hang);
+    inline-size: clamp(2.75rem, var(--width), 5.5rem);
+    block-size: auto;
+    transform-origin: center top;
+    animation: auth-sway var(--duration) ease-in-out var(--delay) infinite;
+}
+
+.auth-ornament > path {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.15;
+    stroke-opacity: 0.8;
+}
+
+.auth-ornament--ruby { --hang: 8%; --width: 5.7vw; --angle: 3deg; --duration: 6.8s; --delay: -4s; }
+.auth-ornament--green { --hang: 20%; --width: 4.8vw; --angle: -3.5deg; --duration: 8.7s; --delay: -1.5s; }
+.auth-ornament--ivory { --hang: 30%; --width: 4.25vw; --angle: 2.8deg; --duration: 7.3s; --delay: -5s; }
+.auth-ornament--gold { --hang: 66%; --width: 4.65vw; --angle: -3.2deg; --duration: 8.1s; --delay: -3s; }
+.auth-ornament--small { --hang: 77%; --width: 4.25vw; --angle: 3.2deg; --duration: 6s; --delay: -1s; inset-block-start: 2.7rem; }
+.auth-ornament--tip { --hang: 89%; --width: 5.2vw; --angle: -4deg; --duration: 9s; --delay: -6s; }
+
+.auth-gifts {
+    position: absolute;
+    inset-block-end: 0.65rem;
+    inline-size: min(22%, 19rem);
+    block-size: auto;
+}
+
+.auth-gifts--left { inset-inline-start: 1%; }
+.auth-gifts--right { inset-inline-end: 1%; }
+
+.auth-snow > span, .auth-stars > span {
+    position: absolute;
+    inset-inline-start: var(--x);
+}
+
+.auth-snow > span {
+    inset-block: 0;
+    inline-size: var(--size);
+    opacity: 0;
+    animation: auth-fall var(--duration) linear var(--delay) infinite;
+}
+
+.auth-snow > span::before {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: var(--size);
+    block-size: var(--size);
+    border-radius: 50%;
+    background: var(--ivory);
+    content: "";
+}
+
+.auth-snow > span:nth-child(3n)::before {
+    inset-block-start: -0.4rem;
+    block-size: auto;
+    border-radius: 0;
+    background: none;
+    color: var(--ivory);
+    font-size: calc(var(--size) + 0.3rem);
+    content: "✧";
+}
+
+.auth-stars > span {
+    inset-block-start: var(--y);
+    color: var(--gold);
+    opacity: 0.45;
+    font-size: clamp(0.7rem, 1.1vw, 1rem);
+    animation: auth-twinkle var(--duration) ease-in-out var(--delay) infinite;
+}
+
+@keyframes auth-light {
+    0%, 100% { opacity: 0.47; }
+    50% { opacity: 0.94; }
+}
+
+@keyframes auth-sway {
+    0%, 100% { transform: rotate(calc(-1 * var(--angle))); }
+    50% { transform: rotate(var(--angle)); }
+}
+
+@keyframes auth-fall {
+    from { transform: translate(-8px, 0); opacity: 0; }
+    15% { opacity: 0.69; }
+    85% { opacity: 0.69; }
+    to { transform: translate(var(--drift), 100%); opacity: 0; }
+}
+
+@keyframes auth-twinkle {
+    0%, 100% { opacity: 0.24; }
+    50% { opacity: 0.69; }
+}
+
+.auth-page:has(.auth-motion-toggle input:checked) .auth-decoration *,
+.site-theme:has(.site-motion-toggle input:checked) .auth-decoration * {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-decoration :is(.auth-lights circle, .auth-ornament, .auth-snow > span, .auth-stars > span) {
+        animation: none;
+    }
+    .auth-snow, .auth-motion-toggle, .site-theme .site-motion-toggle { display: none; }
+}
+
+@media (max-width: 54rem) {
+    .auth-gifts { inline-size: min(26%, 9.5rem); }
+    .auth-ornament--ivory, .auth-ornament--gold { display: none; }
+}
+
+@media (max-width: 39rem) {
+    .auth-bough--l, .auth-bough--r { display: none; }
+    .auth-bough--c { inset-inline-start: -1%; inline-size: 102%; }
+    .auth-ornament {
+        inset-block-start: 0;
+        inline-size: clamp(1.45rem, 5.9vw, 2.5rem);
+    }
+    .auth-ornament--ruby { --hang: 5%; }
+    .auth-ornament--tip { --hang: 88%; }
+    .auth-ornament--green, .auth-ornament--small { display: none; }
+    .auth-poinsettia--left { inset-inline-start: 14%; }
+    .auth-poinsettia--right { inset-inline-end: 13%; }
+    .auth-gifts { inline-size: clamp(3rem, 14vw, 6rem); inset-block-end: 0.25rem; }
+    .auth-snow > span:nth-child(n+9), .auth-stars > span:nth-child(even) { display: none; }
+}

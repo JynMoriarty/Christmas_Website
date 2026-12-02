@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Archives | Christmas{% endblock %}
+{% block title %}Archives{% endblock %}
 
 {% block content %}
 <section class="player-panel">
@@ -11,6 +11,7 @@
                 <h2>{{ edition.title }} · {{ edition.year }}</h2>
                 <a href="{% url 'games:player_calendar' edition.year %}">Consulter le calendrier</a>
                 · <a href="{% url 'games:leaderboard' edition.year %}">Consulter le classement</a>
+                · <a href="{% url 'games:trophy_gallery' edition.year %}">Consulter les trophées</a>
             </li>
         {% empty %}
             <li>Aucune participation archivée.</li>

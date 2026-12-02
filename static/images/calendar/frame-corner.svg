@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <g id="vine" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 11C12 3 18 2 23 6C30 12 24 15 20 12C17 10 20 7 22 9M9 10C24 16 30 4 43 4C50 4 53 10 45 12C41 13 39 9 43 8M30 8C40 1 46 1 52 5Q56 8 62 6" fill="none" stroke="#C9A45C" stroke-width="1.45"/>
+      <path d="M12 8Q12 2 19 2Q18 5 12 8ZM27 11Q32 7 36 11Q32 14 27 11ZM53 5Q57 1 62 3Q58 6 53 5Z" fill="#C9A45C"/>
+      <path d="M14 5L17 3M30 11H34M56 4l4-1" fill="none" stroke="#E8D19C" stroke-width=".65"/>
+    </g>
+  </defs>
+  <use href="#vine"/>
+  <use href="#vine" transform="matrix(0 1 1 0 0 0)"/>
+  <path d="M7 7C3 7 2 4 3 2C6 2 8 4 7 7C7 3 10 2 12 3C12 6 10 8 7 7C5 10 3 11 2 9C2 7 4 7 7 7Z" fill="#C9A45C"/>
+  <circle cx="7" cy="7" r="1.35" fill="#E8D19C"/>
+</svg>

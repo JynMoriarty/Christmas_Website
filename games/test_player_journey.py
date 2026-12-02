@@ -127,6 +127,7 @@ class PlayerJourneyTests(TestCase):
         cls.calendar = AdventCalendar.objects.create(
             year=2027,
             title="Édition publiée",
+            description="Bienvenue dans cette édition.",
             starts_at=cls.now - timedelta(days=2),
             ends_at=cls.now + timedelta(days=3),
             is_published=True,
@@ -245,6 +246,11 @@ class PlayerJourneyTests(TestCase):
             response = self.client.get(self.calendar_url())
             generate.assert_not_called()
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'class="advent-frame advent-frame--vintage"')
+        self.assertContains(response, 'class="advent-frame-corner ', count=4)
+        self.assertContains(response, "Bienvenue dans cette édition.")
+        self.assertNotContains(response, "Toutes les éditions")
+        self.assertNotContains(response, "Classement de l’édition")
         cells = {cell["day_number"]: cell for cell in response.context["cells"]}
         for day, state, url in (
             (self.open_day, "open", self.day_url(self.open_day)),
@@ -334,7 +340,9 @@ class PlayerJourneyTests(TestCase):
         self.assertContains(archives, self.calendar_url(self.archive))
         self.assertNotContains(archives, "Édition publiée")
         self.assertNotContains(archives, "Édition confidentielle")
-        self.assertEqual(self.client.get(self.calendar_url(self.archive)).status_code, 200)
+        archived_board = self.client.get(self.calendar_url(self.archive))
+        self.assertContains(archived_board, 'class="advent-frame advent-frame--vintage"')
+        self.assertEqual(len(archived_board.context["cells"]), 24)
         self.assertContains(self.client.get(self.day_url(self.archive_day)), "Réponse confidentielle")
         self.client.force_login(self.other)
         self.assertNotContains(self.client.get(reverse("archives")), "Édition archivée")
@@ -345,6 +353,9 @@ class PlayerJourneyTests(TestCase):
         self.client.force_login(self.staff)
         response = self.client.get(reverse("games:calendar_preview"), {"seed": 42})
         self.assertContains(response, "Prévisualisation administrateur")
+        self.assertContains(response, "Générer un calendrier")
+        self.assertContains(response, 'class="advent-frame advent-frame--vintage"')
+        self.assertNotContains(response, "advent-page--player")
         self.assertEqual(response.context["seed"], 42)
         self.assertEqual(len(response.context["cells"]), 24)
         self.assertNotContains(response, "data-state=")

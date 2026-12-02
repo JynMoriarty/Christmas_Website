@@ -1,5 +1,6 @@
 
 from django.urls import path
+from django.views.generic import TemplateView
 
 from .views import (
     home_view,
@@ -13,6 +14,7 @@ from .views import (
 urlpatterns = [
     path("", home_view, name="home"),
     path("archives/", archives_view, name="archives"),
+    path("cgu/", TemplateView.as_view(template_name="accounts/terms.html"), name="terms"),
 
     path(
         "register/",

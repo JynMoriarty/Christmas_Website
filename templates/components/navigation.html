@@ -1,0 +1,47 @@
+{% load static %}
+{% with route=request.resolver_match.view_name %}
+    {% firstof ranking_year calendar.year as edition_year %}
+    <header class="site-header" data-player-navigation>
+        <div class="site-header-inner">
+            <a class="site-brand" href="{% url 'home' %}">
+                <img src="{% static 'images/branding/logo.svg' %}" width="248" height="60" alt="AF CHRISTMAS GAMES">
+            </a>
+            <button type="button" class="site-menu-button" aria-controls="player-menu" aria-expanded="false" hidden>
+                <span aria-hidden="true">☰</span> Menu
+            </button>
+            <div class="site-menu" id="player-menu">
+                <nav class="site-nav" aria-label="Navigation principale">
+                    {% if user.is_authenticated %}
+                        {% if edition_year %}
+                            <a href="{% url 'games:player_calendar' edition_year %}"{% if route == 'games:player_calendar' %} aria-current="page"{% elif route == 'games:day_detail' or route == 'games:day_answer' %} aria-current="location"{% endif %}>Calendrier</a>
+                            <a href="{% url 'games:leaderboard' edition_year %}"{% if route == 'games:leaderboard' %} aria-current="page"{% endif %}>Classement</a>
+                            <a href="{% url 'shop:catalog' edition_year %}"{% if route == 'shop:catalog' %} aria-current="page"{% endif %}>Boutique</a>
+                            <a href="{% url 'games:trophy_gallery' edition_year %}"{% if route == 'games:trophy_gallery' %} aria-current="page"{% endif %}>Trophées</a>
+                        {% else %}
+                            <a href="{% url 'home' %}"{% if route == 'home' %} aria-current="page"{% endif %}>Calendrier</a>
+                        {% endif %}
+                        <a href="{% url 'archives' %}"{% if route == 'archives' %} aria-current="page"{% endif %}>Archives</a>
+                    {% else %}
+                        <a href="{% url 'login' %}">Connexion</a>
+                        <a href="{% url 'register' %}">Inscription</a>
+                    {% endif %}
+                </nav>
+
+                {% if user.is_authenticated %}
+                    <details class="site-account">
+                        <summary>{{ user.nickname }}</summary>
+                        <div class="site-account-actions">
+                            {% if user.is_staff and user.is_active %}
+                                <a href="{% url 'admin:index' %}">Administration</a>
+                            {% endif %}
+                            <form method="post" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button class="nav-button" type="submit">Déconnexion</button>
+                            </form>
+                        </div>
+                    </details>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+{% endwith %}

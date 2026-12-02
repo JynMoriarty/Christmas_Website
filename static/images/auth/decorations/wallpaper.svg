@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="260" viewBox="0 0 300 260">
+  <defs>
+    <g id="sprig" fill="none" stroke-linecap="round">
+      <path d="M-36 21Q-9 10 28-25" stroke="#8A4B52" stroke-width="1.2"/>
+      <path d="M-30 18l-13-19m18 16l-9-28m15 24l-7-31m14 26l-4-31m10 26l2-33m4 28l6-32m1 26l9-29m-3 22l14-26m-8 20l17-21m-11 14l18-15M-31 19l26 3m-20-7l32 1m-25-5l34-3m-27-2l35-6m-29 0l35-10m-29 3l35-14m-28 7l32-18m-25 12l28-19m-21 12l24-20" stroke="#7C4048" stroke-width=".85"/>
+    </g>
+    <g id="holly" fill="#5A242E" stroke="#86434B" stroke-width=".9">
+      <path d="M0 2Q-7-11-26-9Q-21-15-27-20Q-17-18-15-25Q-9-22-5-31Q-3-20 5-19Q1-13 6-10Z"/>
+      <path d="M0 2Q11-9 28-5Q24-11 30-16Q19-15 18-22Q13-18 8-24Q7-17 1-16Q5-11 0 2Z"/>
+      <path d="M-17-18L0 2 19-14" fill="none" stroke="#925057"/>
+      <circle cx="-3" cy="4" r="2.7"/><circle cx="2.5" cy="4" r="2.8"/><circle cy="8" r="2.4"/>
+    </g>
+    <g id="curl" fill="none" stroke="#87434B" stroke-linecap="round">
+      <path d="M0 24C-3 7-23 12-22-2C-22-12-7-15-6-6C-6 0-14 2-15-4M0 24C3 7 23 12 22-2C22-12 7-15 6-6C6 0 14 2 15-4M0 15C-3 3 7-6 0-19C-7-6 3 3 0 15Z"/>
+      <path d="M-4 22Q-13 13-29 16M4 22Q13 13 29 16" stroke-width=".7"/>
+    </g>
+    <path id="star" d="M0-5L1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/>
+    <g id="flake" fill="none" stroke="#A26062" stroke-width=".8" stroke-linecap="round">
+      <path id="spoke" d="M0 0V-10m-2.5 3L0-5l2.5-2"/>
+      <use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(120)"/>
+      <use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(240)"/>
+      <use href="#spoke" transform="rotate(300)"/>
+    </g>
+  </defs>
+  <rect width="300" height="260" fill="#48151F"/>
+  <path d="M0 0L150 130 300 0M0 260l150-130 150 130" fill="none" stroke="#68252F" stroke-opacity=".55" stroke-width=".85" stroke-dasharray="1.5 5"/>
+  <use href="#sprig" transform="translate(64 60) rotate(-8)"/>
+  <use href="#sprig" transform="translate(234 199) rotate(172)"/>
+  <use href="#holly" transform="translate(230 60) rotate(13)"/>
+  <use href="#holly" transform="translate(69 200) rotate(194)"/>
+  <use href="#curl" transform="translate(150 36)"/>
+  <use href="#curl" transform="translate(150 224) rotate(180)"/>
+  <use href="#curl" transform="translate(31 130) rotate(-90) scale(.76)"/>
+  <use href="#curl" transform="translate(269 130) rotate(90) scale(.76)"/>
+  <use href="#flake" transform="translate(150 130)"/>
+  <use href="#flake" transform="translate(105 149) scale(.55)"/>
+  <use href="#flake" transform="translate(195 111) scale(.55)"/>
+  <g fill="#C9A45C" opacity=".32">
+    <use href="#star" x="34" y="30"/><use href="#star" x="266" y="230"/>
+    <use href="#star" x="195" y="67"/><use href="#star" x="105" y="196"/>
+    <use href="#star" x="222" y="125"/><use href="#star" x="78" y="135"/>
+    <circle cx="121" cy="88" r="1.3"/><circle cx="180" cy="173" r="1.3"/>
+  </g>
+</svg>

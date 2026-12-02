@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="fir" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 0Q33 3 68-1T127-14" stroke="#543A2B" stroke-width="3"/>
+      <path d="M5 0Q36-3 68-5t61-10M11 2l-20-24m29 24L0-36m30 38L16-41m23 43L31-44m19 45L46-40m13 39L61-43m9 40l9-36m0 34l14-35m-6 32l19-29m-11 27l25-24m-16 22l26-20m-16 16l27-16M11 1L-9 23M20 2L4 36M30 2L17 39M39 2l-6 46M50 0l0 39M59-1l5 44M70-3l9 39m0-42l15 36M87-8l20 31M95-10l25 26m-16-29l28 20m-16-23l24 16" stroke="#153C2C" stroke-width="4"/>
+      <path d="M9 0l-13-21m20 22L1-29m21 30L12-41m18 42L24-37m13 38l-2-45m9 45l3-38m7 36l9-37m1 35l13-34m-4 32l17-32m-8 30l21-26m-13 24l26-24m-17 22l28-19m-17 16l28-17M8 1L1 23m15-21L8 30m15-28l-2 34m8-33l3 42m5-43l7 36m0-37l8 42m1-44l12 41m-3-43l15 36m-5-39l18 37m-9-40l20 30m-11-33l24 29m-15-32l26 23" stroke="#496047" stroke-width="1.4"/>
+      <path d="M4 1l4-17m15 17L16-29m21 30l1-27m14 25l10-22m4 19l16-22m-3 19l20-19M15 3l4 18m12-18l8 23m1-24l13 26m4-28l15 25m-3-29l16 23m0-29l21 24" stroke="#969471" stroke-opacity=".63" stroke-width=".75"/>
+    </g>
+    <g id="berries" fill="#9B383E" stroke="#48151F" stroke-width="1.2">
+      <path d="M-17-10Q-7-3 5 5M-10-10L-7 9M-7-5L4-5" fill="none" stroke="#97845F"/>
+      <circle cx="-8" cy="2" r="5.7"/><circle cx="4" cy="-5" r="5.8"/><circle cx="7" cy="7" r="6.2"/><circle cx="-3" cy="11" r="4.8"/>
+      <path d="M-10 0l2-.5M2-7l2 .1M5 5l2-.4M-5 10l1.5-.3" fill="none" stroke="#D68778" stroke-opacity=".65"/>
+    </g>
+    <g id="holly" fill="#203F30" stroke="#9A9062" stroke-width=".7">
+      <path d="M0 4Q-13 4-35-14Q-26-14-27-23Q-21-19-14-24Q-12-18-6-19Q-7-12 0 4Z"/>
+      <path d="M0 4Q14-9 36-13Q31-7 33 0Q26-1 23 6Q16 2 13 10Q7 7 0 4Z"/>
+      <path d="M-26-16L0 4 28-7" fill="none" stroke="#B29961" stroke-opacity=".75"/>
+      <use href="#berries" transform="translate(1 3) scale(.76)"/>
+    </g>
+    <path id="petal" d="M0 4Q-13-10-10-23Q-6-34 0-47Q3-33 9-24Q15-12 0 4Z"/>
+    <path id="vein" d="M0-3Q-1-21 0-38M0-12l-5-9m5 5l5-9m-5-2l-3-6" fill="none" stroke="#CA7771" stroke-width=".75"/>
+  </defs>
+  <symbol id="bough" viewBox="0 0 600 148">
+    <path d="M-8 13C95 9 111 66 239 73C375 89 499 13 610 15" fill="none" stroke="#543A2B" stroke-width="5"/>
+    <path d="M-5 30Q110 43 173 69T330 81Q466 47 610 28" fill="none" stroke="#B3995F" stroke-width="1"/>
+    <use href="#fir" transform="translate(-15 18) rotate(20) scale(1.07)"/>
+    <use href="#fir" transform="translate(38 15) rotate(44) scale(.95)"/>
+    <use href="#fir" transform="translate(115 37) rotate(25) scale(1.12)"/>
+    <use href="#fir" transform="translate(182 49) rotate(38) scale(.9)"/>
+    <use href="#fir" transform="translate(268 63) rotate(7) scale(1.08)"/>
+    <use href="#fir" transform="translate(343 55) rotate(19) scale(.87)"/>
+    <use href="#fir" transform="translate(401 48) rotate(-13) scale(1.12)"/>
+    <use href="#fir" transform="translate(471 31) rotate(14) scale(.94)"/>
+    <use href="#fir" transform="translate(542 18) rotate(5) scale(1.03)"/>
+    <use href="#fir" transform="translate(297 75) rotate(156) scale(.9)"/>
+    <use href="#fir" transform="translate(575 22) rotate(157) scale(.81)"/>
+    <use href="#berries" transform="translate(61 64) scale(.85)"/>
+    <use href="#holly" transform="translate(160 87) rotate(14)"/>
+    <use href="#berries" transform="translate(301 98)"/>
+    <use href="#holly" transform="translate(450 75) rotate(-13) scale(.84)"/>
+    <use href="#berries" transform="translate(552 52) scale(.76)"/>
+  </symbol>
+  <symbol id="poinsettia" viewBox="-55 -53 110 106">
+    <g fill="#6B242F" stroke="#43151E" stroke-width="1">
+      <use href="#petal" transform="rotate(20) scale(.98)"/>
+      <use href="#petal" transform="rotate(70) scale(1.04)"/>
+      <use href="#petal" transform="rotate(120) scale(.96)"/>
+      <use href="#petal" transform="rotate(170) scale(1.05)"/>
+      <use href="#petal" transform="rotate(219) scale(1.1)"/>
+      <use href="#petal" transform="rotate(269) scale(.96)"/>
+      <use href="#petal" transform="rotate(320) scale(1.08)"/>
+    </g>
+    <g fill="#9A4147" stroke="#68252F" stroke-width="1">
+      <use href="#petal" transform="rotate(0) scale(.8)"/>
+      <use href="#petal" transform="rotate(60) scale(.76)"/>
+      <use href="#petal" transform="rotate(118) scale(.72)"/>
+      <use href="#petal" transform="rotate(181) scale(.78)"/>
+      <use href="#petal" transform="rotate(246) scale(.7)"/>
+      <use href="#petal" transform="rotate(302) scale(.76)"/>
+    </g>
+    <use href="#vein" transform="scale(.8)"/><use href="#vein" transform="rotate(60) scale(.76)"/>
+    <use href="#vein" transform="rotate(118) scale(.72)"/><use href="#vein" transform="rotate(181) scale(.78)"/>
+    <use href="#vein" transform="rotate(246) scale(.7)"/><use href="#vein" transform="rotate(302) scale(.76)"/>
+    <g fill="#C9A45C" stroke="#543A2B" stroke-width=".6">
+      <circle cx="-4" cy="-2" r="2.8"/><circle cx="1" cy="-4" r="3.1"/>
+      <circle cx="5" cy="0" r="2.7"/><circle cx="0" cy="2" r="3.2"/><circle cx="-4" cy="4" r="2.3"/>
+    </g>
+  </symbol>
+</svg>

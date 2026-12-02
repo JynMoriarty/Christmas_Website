@@ -1,0 +1,37 @@
+{% include "games/components/decorations/traditional_trim.html" %}
+{% with scene=cell.composition.scene %}
+    <g class="traditional-scene" transform="translate({{ scene.x }} {{ scene.y }}) scale({{ scene.scale }})">
+        <g stroke="#543A2B" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M-26 25H26L22 59H4V36H-4V59H-22Z" fill="#153C2C"/>
+            <path d="M-23 51H-5V68Q-6 72-12 72H-30V66Q-30 61-23 60Z M5 51H23V60Q30 61 30 66V72H12Q6 72 5 68Z" fill="#543A2B"/>
+            <path d="M-30-14L-38-6V22Q-37 28-30 31Q-24 31-22 26L-23-2Z M30-14L38-6V22Q37 28 30 31Q24 31 22 26L23-2Z" fill="#68252F"/>
+            <path d="M-37 18H-24V25Q-30 31-36 25Z M37 18H24V25Q30 31 36 25Z" fill="#C9A45C"/>
+            <path d="M-25-17H25L27 30Q0 36-27 30Z" fill="#68252F"/>
+            <path d="M-23 18H23V23H-23Z" fill="#543A2B"/>
+            <rect x="-6.5" y="17" width="13" height="7" rx="1.3" fill="#C9A45C"/>
+            <path d="M-29-39Q-33-27-23-15L-16-19 15-19 23-15Q33-27 29-39Z" fill="#E3D2AD"/>
+            <path d="M-22-41H22V-24Q17-11 0-10Q-17-11-22-24Z" fill="#E6C99C"/>
+            <path d="M-25-42L-26-65Q0-74 26-65L25-42Z" fill="#543A2B"/>
+            <path d="M-31-45H31V-38H-31Z" fill="#68252F"/>
+            <path d="M-19-46V-61Q0-68 19-61V-46Z" fill="#68252F" stroke="#C9A45C" stroke-width=".9"/>
+        </g>
+        <path d="M-31-46Q-31-65-38-71Q-27-73-23-60" fill="#E8D19C" stroke="#79532F" stroke-width=".82"/>
+        <path d="M0-60L2-55 7-54 3-51 3-46 0-49-3-46-3-51-7-54-2-55Z" fill="#C9A45C"/>
+        <path d="M-15-34q3-2 6 0m24 0q-3-2-6 0M-2-32L-4-26H3" stroke="#79532F" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+        <g fill="#543A2B">
+            <circle cx="-12" cy="-31" r="1.65"/><circle cx="12" cy="-31" r="1.65"/>
+            <path d="M0-23Q-6-28-17-21Q-11-17 0-21Q11-17 17-21Q6-28 0-23Z"/>
+            <path d="M-7-16H7L5-12H-5Z"/>
+        </g>
+        <path d="M-25-14Q-31-14-37-9L-35-5H-25ZM25-14Q31-14 37-9L35-5H25Z" fill="#C9A45C"/>
+        <path d="M-20-11L-11-3V14M20-11L11-3V14M-22 27Q0 32 22 27M-17 37V49M17 37V49"
+              fill="none" stroke="#C9A45C" stroke-width="1.15"/>
+        <g fill="#E8D19C">
+            <circle cx="-7" cy="-3" r="1.5"/><circle cx="7" cy="-3" r="1.5"/>
+            <circle cx="-7" cy="4" r="1.5"/><circle cx="7" cy="4" r="1.5"/>
+            <circle cx="-7" cy="11" r="1.5"/><circle cx="7" cy="11" r="1.5"/>
+        </g>
+        <path d="M-30 75H30" fill="none" stroke="#79532F" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+{% endwith %}
+{% include "games/components/decorations/centered_number.html" with number_color="#543A2B" %}

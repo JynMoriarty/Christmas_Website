@@ -18,12 +18,17 @@ Calendrier de l'Avent {{ year }}
         href="{% static 'css/cells.css' %}"
     >
 
+    {% if not is_preview %}
+        <link rel="stylesheet" href="{% static 'css/calendar-opening.css' %}">
+        <script src="{% static 'js/calendar-opening.js' %}" defer></script>
+    {% endif %}
+
 {% endblock %}
 
 
 {% block content %}
 
-<section class="advent-page">
+<section class="advent-page{% if not is_preview %} advent-page--player{% endif %}">
 
     <header class="advent-header">
 
@@ -45,7 +50,7 @@ Calendrier de l'Avent {{ year }}
         </span>
         {% else %}
             {% if calendar.description %}<p>{{ calendar.description|linebreaksbr }}</p>{% endif %}
-            <p><a href="{% url 'home' %}">Toutes les éditions</a> · <a href="{% url 'games:leaderboard' year %}">Classement de l’édition</a></p>
+            <div class="advent-heading-ornament" aria-hidden="true">✦</div>
         {% endif %}
 
     </header>
@@ -73,7 +78,7 @@ Calendrier de l'Avent {{ year }}
     {% endif %}
 
 
-    {% include "games/components/calendar_board.html" %}
+    {% include "games/components/calendar_board.html" with vintage_frame=True %}
 
 
     {% if is_preview %}

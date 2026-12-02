@@ -1,0 +1,35 @@
+{% include "games/components/decorations/scene_trim.html" %}
+{% with flake_id=cell.artwork_id|add:"-village-flake" %}
+<defs>{% include "games/components/decorations/six_branch_snowflake.html" with flake_id=flake_id only %}</defs>
+{% endwith %}
+{% with scene=cell.composition.scene %}
+<g class="scene-artwork" transform="translate({{ scene.x }} {{ scene.y }}) scale({{ scene.scale }})">
+    {% if cell.composition.extensions %}{% include "games/components/decorations/winter_drifts.html" %}{% endif %}
+    <path d="M-87 7Q-54-42-15-22Q13-52 49-39Q69-33 88-2V23H-87Z" fill="#B9CAC1"/>
+    <path d="M-88 15Q-58-18-33-6Q0-19 32-10Q63-31 88 5V36H-88Z" fill="#D8E0D5"/>
+    <g color="#809A8B">
+        <use href="#{{ cell.artwork_id }}-village-flake" transform="translate(-66 -45) scale(.28)"/>
+        <use href="#{{ cell.artwork_id }}-village-flake" transform="translate(-28 -54) scale(.2)"/>
+        <use href="#{{ cell.artwork_id }}-village-flake" transform="translate(67 -48) rotate(15) scale(.27)"/>
+        {% for extension in cell.composition.extensions %}
+            <use href="#{{ cell.artwork_id }}-village-flake" transform="translate({{ extension.x }} -22) rotate(12) scale(.23)"/>
+        {% endfor %}
+    </g>
+    <g transform="translate(-74 18) scale(.64)">{% include "games/components/decorations/alpine_fir.html" %}</g>
+    <g transform="translate(72 17) scale(.74)">{% include "games/components/decorations/alpine_fir.html" %}</g>
+    <path d="M-87 20Q-57 10-27 19Q12 8 46 20Q74 14 88 27V50Q53 62 13 57Q-48 65-87 48Z" fill="#FBF6EC" stroke="#C4CFC5" stroke-width=".75"/>
+    <path d="M-15 26V-17H15V26Z" fill="#79532F" stroke="#543A2B" stroke-width="1.1"/>
+    <path d="M-19-15L0-48 19-15Z" fill="#68252F" stroke="#543A2B" stroke-width=".9"/>
+    <path d="M-21-16L0-51 21-16 17-15 0-43-17-14Z" fill="#FFF8E9"/>
+    <path d="M0-59v11m-3-7h6" fill="none" stroke="#79532F" stroke-width="1.25"/>
+    <path d="M-4 8V-4Q0-10 4-4V8Z M-4 24V18Q0 12 4 18v6Z" fill="#E8D19C" stroke="#543A2B" stroke-width=".85"/>
+    <path d="M0-7V8m-4-5h8" stroke="#79532F" stroke-width=".65"/>
+    {% for home in cell.composition.homes %}
+        <g class="village-home" transform="translate({{ home.x }} {{ home.y }}) scale({{ home.scale }})">
+            {% include "games/components/decorations/snowy_home.html" with wall=home.wall roof=home.roof only %}
+        </g>
+    {% endfor %}
+    <path d="M-44 46q19-4 36 1m12 3q26-7 51-4m-35 10q24-4 46-5" fill="none" stroke="#B5C4BB" stroke-width=".85" stroke-linecap="round"/>
+</g>
+{% endwith %}
+{% include "games/components/decorations/centered_number.html" with number_color="#543A2B" %}

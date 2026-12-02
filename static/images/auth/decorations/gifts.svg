@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <path d="M0 0H14V14H0Z" fill="#E8D19C"/>
+      <path d="M2 0V14m6-14V14m3-14V14" stroke="#894A48" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="plaid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#153C2C"/>
+      <path d="M4 0v22M0 5h22" stroke="#68252F" stroke-width="5"/>
+      <path d="M10 0v22m8-22v22M0 11h22m-22 7h22" stroke="#C9A45C" stroke-opacity=".64" stroke-width=".7"/>
+    </pattern>
+    <pattern id="floral" width="24" height="25" patternUnits="userSpaceOnUse">
+      <rect width="24" height="25" fill="#68252F"/>
+      <path d="M3 18q9-1 15-12m-9 9Q2 9 6 7q5 0 5 7m3-4q5 3 8-2q-3-2-7 0" fill="none" stroke="#BA8762" stroke-width="1"/>
+      <circle cx="19" cy="5" r="2.5" fill="#E8D19C"/>
+      <circle cx="4" cy="5" r="1" fill="#C9A45C"/>
+    </pattern>
+    <pattern id="stars" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#F5E9D2"/>
+      <path d="M6 1l1 4 4 1-4 1-1 4-1-4-4-1 4-1Zm10 11 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#A87948"/>
+    </pattern>
+    <g id="bow" stroke="#543A2B" stroke-width="1" stroke-linejoin="round">
+      <path d="M0 1q-13 2-21 12l7-2 3 6Q-7 10 2 3q11 2 19 14l-6-1-4 5Q9 10 0 1Z"/>
+      <path d="M0 0C-10-24-30-25-30-14Q-30-4 0 1C10-24 30-25 30-14Q30-4 0 1Z"/>
+      <path d="M-4-2q-12-9-21-11M4-2q12-9 21-11" fill="none" stroke="#E8D19C" stroke-opacity=".65"/>
+      <ellipse cy="-1" rx="5" ry="4"/>
+    </g>
+    <g id="ground" fill="none" stroke="#C9A45C" stroke-opacity=".56">
+      <path d="M4 248q56-5 116-3t120 0m-218 7 57-2m39 2 45-1m34-1 54 1M10 239l16-3m208 2 13 1"/>
+      <path d="M51 239q-19-10-32-27m16 18-18-6m15 3-4-14m17 22-14 2" stroke="#979271"/>
+    </g>
+  </defs>
+  <symbol id="left" viewBox="0 0 264 259">
+    <use href="#ground"/>
+    <g stroke="#543A2B" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M28 109l24-13 91 2-23 14Z" fill="#D9BB7F"/>
+      <path d="M120 112l23-14-1 123-22 17Z" fill="#87464C"/>
+      <path d="M28 109l92 3v126l-91-3Z" fill="url(#stripes)"/>
+      <path d="M68 110l19 1v126l-18-1Z" fill="#68252F"/>
+      <path d="M68 110l23-13 18 1-22 13Z" fill="#8E4148"/>
+      <path d="M30 124l89 3m-88 103 86 3" fill="none" stroke="#896334" stroke-width=".8"/>
+      <use href="#bow" transform="translate(79 109) rotate(-6)" fill="#68252F"/>
+      <path d="M123 153l24-13 83 2-21 14Z" fill="#627053"/>
+      <path d="M209 156l21-14v77l-19 21Z" fill="#294737"/>
+      <path d="M123 153l86 3 2 84-90-3Z" fill="url(#plaid)"/>
+      <path d="M157 154l13 1 2 84-13-1Z" fill="#C9A45C"/>
+      <path d="M157 154l24-13h14l-25 14Z" fill="#E8D19C"/>
+      <use href="#bow" transform="translate(164 154) scale(.72)" fill="#C9A45C"/>
+      <path d="M45 178l15-12 97 2-17 13Z" fill="#B36761"/>
+      <path d="M140 181l17-13 1 49-18 23Z" fill="#48151F"/>
+      <path d="M45 178l95 3v59l-96-2Z" fill="url(#floral)"/>
+      <path d="M80 179h13l-1 60-12-1Z" fill="#E8D19C"/>
+      <path d="M80 179l15-12h13l-15 12Z" fill="#D6AD67"/>
+      <use href="#bow" transform="translate(87 178) rotate(5) scale(.78)" fill="#C9A45C"/>
+    </g>
+  </symbol>
+  <symbol id="right" viewBox="0 0 264 259">
+    <use href="#ground" transform="translate(260) scale(-1 1)"/>
+    <g stroke="#543A2B" stroke-width="1.45" stroke-linejoin="round">
+      <path d="M138 115l19-13 77 4-16 13Z" fill="#BC746A"/>
+      <path d="M218 119l16-13v120l-13 12Z" fill="#48151F"/>
+      <path d="M138 115l80 4 3 119-83-3Z" fill="url(#floral)"/>
+      <path d="M168 117l15 1 2 119h-15Z" fill="#E8D19C"/>
+      <path d="M168 117l17-13h15l-17 14Z" fill="#C9A45C"/>
+      <use href="#bow" transform="translate(175 116) rotate(7) scale(.81)" fill="#C9A45C"/>
+      <path d="M31 163l21-13 103 2-16 13Z" fill="#D3B573"/>
+      <path d="M139 165l16-13 2 71-16 16Z" fill="#B38756"/>
+      <path d="M31 163l108 2 2 74-111-4Z" fill="url(#stars)"/>
+      <path d="M77 163l20 1 1 74-20-1Z" fill="#153C2C"/>
+      <path d="M77 163l19-12h19l-18 13Z" fill="#496047"/>
+      <use href="#bow" transform="translate(87 163) rotate(-8) scale(.92)" fill="#153C2C"/>
+      <path d="M134 188l17-11 67 2-15 13Z" fill="#A45F5D"/>
+      <path d="M203 192l15-13-1 48-14 13Z" fill="#6E3038"/>
+      <path d="M134 188l69 4v48l-68-3Z" fill="url(#stripes)"/>
+      <path d="M158 189l12 1v48l-12-1Z" fill="#68252F"/>
+      <path d="M158 189l16-11 12 1-16 11Z" fill="#68252F"/>
+      <use href="#bow" transform="translate(165 189) scale(.58)" fill="#68252F"/>
+    </g>
+  </symbol>
+</svg>

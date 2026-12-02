@@ -1,95 +1,42 @@
-
-{% load static %}
-
+{% load static shop_protection %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>
-        {% block title %}Christmas Website{% endblock %}
-    </title>
-
-    <link rel="stylesheet"
-          href="{% static 'css/style.css' %}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Accueil{% endblock %} | AF CHRISTMAS GAMES</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/branding/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/auth-animations.css' %}">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/coal-alert.css' %}">
+    <link rel="stylesheet" href="{% static 'css/shop-icons.css' %}">
     {% block extra_css %}{% endblock %}
+    <script src="{% static 'js/player-navigation.js' %}" defer></script>
 </head>
+<body class="site-theme">
+    <a class="site-skip" href="#contenu">Aller au contenu</a>
+    {% include "components/festive_background.html" %}
+    {% include "components/navigation.html" %}
 
-<body>
+    <main class="main-container" id="contenu" tabindex="-1">
+        {% for message in messages %}
+            <div class="message {{ message.tags }}" {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}role="alert"{% else %}role="status"{% endif %}>
+                {{ message }}
+            </div>
+        {% endfor %}
 
-    <header class="navbar">
-
-        <a href="{% url 'home' %}" class="brand">
-            🎄 Christmas
-        </a>
-
-        <nav class="nav-links">
-
-            {% if user.is_authenticated %}
-
-                <span class="nickname">
-                    {{ user.nickname }}
-                </span>
-                <a href="{% url 'archives' %}">Archives</a>
-
-                {% if ranking_year %}
-                    <a href="{% url 'games:leaderboard' ranking_year %}">Classement</a>
-                {% endif %}
-
-                {% if user.is_staff %}
-                    <a href="{% url 'admin:index' %}">
-                        Administration
-                    </a>
-                {% endif %}
-
-                <form method="post"
-                      action="{% url 'logout' %}">
-
-                    {% csrf_token %}
-
-                    <button type="submit" class="nav-button">
-                        Déconnexion
-                    </button>
-
-                </form>
-
-            {% else %}
-
-                <a href="{% url 'login' %}">
-                    Connexion
-                </a>
-
-                <a href="{% url 'register' %}">
-                    Inscription
-                </a>
-
-            {% endif %}
-
-        </nav>
-
-    </header>
-
-    <main class="main-container">
-
-        {% if messages %}
-            {% for message in messages %}
-                <div class="message {{ message.tags }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endif %}
-
-        {% block content %}
-        {% endblock %}
-
+        {% private_protection as protection %}
+        {% if protection %}<aside class="card" id="private-protection" data-expiry="{{ protection.expires_at|date:'c' }}">
+        <img class="shop-inline-art" src="{% static 'images/shop/' %}{{ protection.kind }}.svg" alt="" width="80" height="67">
+        <strong>{{ protection.get_kind_display }} actif — édition {{ protection.participation.calendar.year }}</strong>
+        <p>Protection secrète : <span id="protection-countdown">jusqu’au {{ protection.expires_at|date:'d/m/Y H:i' }}</span></p></aside>
+        <script src="{% static 'js/shop-protection.js' %}" defer></script>{% endif %}
+        {% pending_coal as coal_alert %}
+        {% if coal_alert %}{% include "shop/coal_alert.html" %}{% endif %}
+        {% block content %}{% endblock %}
     </main>
 
-    <footer class="footer">
-        Christmas Website
-    </footer>
-
+    {% include "components/footer.html" %}
 </body>
 </html>

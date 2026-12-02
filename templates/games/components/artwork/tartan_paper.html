@@ -1,0 +1,16 @@
+<defs>
+    <pattern id="{{ cell.artwork_id }}-pattern" width="46" height="46" patternUnits="userSpaceOnUse"
+             patternTransform="scale({{ cell.composition.scale }})">
+        <path d="M10 0V46M0 10H46" stroke="#48151F" stroke-width="15" opacity=".82"/>
+        <path d="M29 0V46M0 29H46" stroke="#153C2C" stroke-width="13" opacity=".78"/>
+        <path d="M27 0V46M31 0V46M0 27H46M0 31H46" stroke="#102B21" stroke-width=".42" opacity=".7"/>
+        <path d="M19 0V46M0 19H46M39 0V46M0 39H46" stroke="#C9A45C" stroke-width=".85"/>
+        <path d="M6 0V46M0 6H46" stroke="#F5E9D2" stroke-width=".6" opacity=".86"/>
+    </pattern>
+</defs>
+<rect width="{{ cell.width }}" height="{{ cell.height }}" fill="url(#{{ cell.artwork_id }}-pattern)"/>
+<g class="paper-cartouche" transform="translate({{ cell.number.x }} {{ cell.number.y }}) scale({{ cell.composition.scale }})">
+    <rect x="-45" y="-28" width="90" height="56" rx="6" fill="{{ cell.palette.background }}" stroke="#C9A45C" stroke-width="1.7"/>
+    <rect x="-40" y="-23" width="80" height="46" rx="3.5" fill="none" stroke="#C9A45C" stroke-width=".75"/>
+</g>
+{% include "games/components/decorations/centered_number.html" with number_color="#F5E9D2" %}

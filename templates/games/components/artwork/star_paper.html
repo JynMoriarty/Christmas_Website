@@ -1,0 +1,23 @@
+<defs>
+    <g id="{{ cell.artwork_id }}-star">
+        <path d="M0-13L2.3-3 8 0 2.3 3 0 13-2.3 3-8 0-2.3-3Z" fill="#79532F"/>
+        <path d="M0-9V9M-5 0H5M-1.1-1.5L1.1 1.5M1.1-1.5L-1.1 1.5"
+              stroke="#F5E9D2" stroke-width="0.54" fill="none"/>
+    </g>
+    <pattern id="{{ cell.artwork_id }}-pattern" width="48" height="50" patternUnits="userSpaceOnUse"
+             patternTransform="scale({{ cell.composition.scale }})">
+        <use href="#{{ cell.artwork_id }}-star" x="12" y="14"/>
+        <use href="#{{ cell.artwork_id }}-star" transform="translate(36 37) rotate(11) scale(.76)"/>
+        <g fill="#79532F">
+            <circle cx="35" cy="12" r="1.4"/><circle cx="13" cy="35" r="1"/>
+            <circle cx="4" cy="35" r="0.7"/><circle cx="26" cy="14" r="0.65"/>
+        </g>
+        <circle cx="17" cy="41" r="1.25" fill="#F5E9D2"/>
+    </pattern>
+</defs>
+<rect width="{{ cell.width }}" height="{{ cell.height }}" fill="url(#{{ cell.artwork_id }}-pattern)"/>
+<g class="paper-cartouche" transform="translate({{ cell.number.x }} {{ cell.number.y }}) scale({{ cell.composition.scale }})">
+    <path d="M-54 0L0-37 54 0 0 37Z" fill="{{ cell.palette.background }}" stroke="#79532F" stroke-width="1.65"/>
+    <path d="M-47 0L0-31 47 0 0 31Z" fill="none" stroke="#79532F" stroke-width="0.75"/>
+</g>
+{% include "games/components/decorations/centered_number.html" with number_color="#543A2B" %}

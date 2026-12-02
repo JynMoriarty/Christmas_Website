@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %}AF CHRISTMAS GAMES</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/branding/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth-animations.css' %}">
+</head>
+<body class="auth-page {% block theme %}{% endblock %}">
+    {% block decorations %}{% include "accounts/auth_decorations.html" %}{% endblock %}
+    <main class="auth-frame" aria-labelledby="auth-title">
+        <div class="auth-invitation">
+            <div class="auth-paper">
+                <header class="auth-heading">
+                    <p class="auth-brand">
+                        <span class="auth-monogram">AF</span>
+                        <span class="auth-wordmark">CHRISTMAS GAMES</span>
+                    </p>
+                    <div class="auth-flourish" aria-hidden="true"><span>✧</span></div>
+                    <h1 id="auth-title">{% block heading %}{% endblock %}</h1>
+                    <p class="auth-subtitle">{% block subtitle %}{% endblock %}</p>
+                </header>
+
+                {% if messages %}
+                    <ul class="auth-messages" role="status">
+                        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+
+                {% block content %}{% endblock %}
+
+                <footer class="auth-footer">
+                    {% block alternate %}{% endblock %}
+                    {% block terms_link %}
+                        <a class="auth-terms-link" href="{% url 'terms' %}">Conditions générales d'utilisation</a>
+                    {% endblock %}
+                </footer>
+                <div class="auth-flourish auth-flourish--bottom" aria-hidden="true"><span>✧</span></div>
+            </div>
+        </div>
+    </main>
+    {% block motion_control %}
+        <label class="auth-motion-toggle">
+            <input type="checkbox">
+            Suspendre les animations
+        </label>
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% include "games/components/decorations/scene_trim.html" %}
+{% with scene=cell.composition.scene %}
+<g class="scene-artwork" transform="translate({{ scene.x }} {{ scene.y }}) scale({{ scene.scale }})" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-87 62Q-61 58-45 61Q-12 64 14 61M29 64q29-5 55-1M-77 67l20-1" fill="none" stroke="#E8D19C" stroke-opacity=".65" stroke-width=".9"/>
+    <path d="M-38 3Q-25 14-37 29L-24 42-16 59H-24L-32 48-50 31-48 11
+             M30 3Q35 14 33 30L47 53 51 57H41L28 35 23 11"
+          fill="#B99859" stroke="#79532F" stroke-width="1"/>
+    <path d="M-54-7Q-64-16-74-10Q-65 3-54 3" fill="#E8D19C" stroke="#B99859" stroke-width="1.05"/>
+    <path d="M-56-8Q-48-16-36-15Q-23-12-7-11Q9-12 18-22L30-42Q38-50 45-44L53-40 69-35Q76-34 77-30
+             Q74-24 66-23L51-25 43-19 37 0Q31 12 22 15L18 29 23 50 29 57H20L15 52 9 30 11 16
+             Q-8 22-27 13L-35 14Q-37 24-50 31L-48 44-53 60H-62L-59 53-55 40-60 28Q-51 20-58 6Q-62-2-56-8Z"
+          fill="#E8D19C" stroke="#B99859" stroke-width="1.4"/>
+    <path d="M37-39Q27-46 28-53Q41-52 44-44M46-44Q47-52 57-51Q55-44 50-42"
+          fill="#E8D19C" stroke="#B99859" stroke-width="1.15"/>
+    <path d="M42-47Q36-58 37-73M40-56Q30-58 26-69M37-63Q43-66 46-73M33-61Q26-62 22-67
+             M48-46Q54-60 50-77M52-58Q62-60 66-71M51-65Q57-67 58-76M59-62Q68-62 72-67"
+          fill="none" stroke="#C9A45C" stroke-width="1.72"/>
+    <path d="M-57 55H-52L-53 60H-62ZM20 53H25L29 57H20Z" fill="#79532F"/>
+    <path d="M-50-5q9-7 17-3m-13 7q7-5 13-4m-8 7l8-3m-6 5l8-3m9-7q9 4 17 3m-15 0q8 4 14 3
+             M28-25q-3 7-8 10m12-7q-3 7-8 11m11-7q-4 10-9 13m9-7q-3 9-8 13M-45 21l-7 8m61-14l7-2m-1 25l4 12
+             M60-28l8 1m-34-16l5 2" fill="none" stroke="#9A7442" stroke-width=".82"/>
+    <circle cx="51" cy="-36" r="1.6" fill="#543A2B"/>
+    <path d="M74-32q-3 1-3 4l5-2Z" fill="#543A2B"/>
+    <g transform="translate(-65 -41) scale(.82)">{% include "games/components/decorations/star.html" with star_color="#E8D19C" %}</g>
+    <g transform="translate(-29 -52) scale(.55)">{% include "games/components/decorations/star.html" with star_color="#E8D19C" %}</g>
+    <g transform="translate(79 -50) scale(.62)">{% include "games/components/decorations/star.html" with star_color="#E8D19C" %}</g>
+</g>
+{% endwith %}
+{% include "games/components/decorations/centered_number.html" with number_color="#E8D19C" %}

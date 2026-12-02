@@ -1,0 +1,18 @@
+<defs>
+    {% with flake_id=cell.artwork_id|add:"-flake" %}
+        {% include "games/components/decorations/six_branch_snowflake.html" with flake_id=flake_id only %}
+    {% endwith %}
+</defs>
+{% for flake in cell.composition.flakes %}
+    <use class="paper-flake" href="#{{ cell.artwork_id }}-flake"
+         transform="translate({{ flake.x }} {{ flake.y }}) rotate({{ flake.rotation }}) scale({{ flake.scale }})"
+         color="{% if forloop.counter0|divisibleby:3 %}#E8D19C{% else %}#F5E9D2{% endif %}"/>
+{% endfor %}
+{% for point in cell.composition.dust %}
+    <circle transform="translate({{ point.x }} {{ point.y }}) scale({{ point.scale }})" r="2.2" fill="#C9A45C"/>
+{% endfor %}
+<g class="paper-cartouche" transform="translate({{ cell.number.x }} {{ cell.number.y }}) scale({{ cell.composition.scale }})">
+    <circle r="37" fill="{{ cell.palette.background }}" stroke="#E8D19C" stroke-width="1.65"/>
+    <circle r="32" fill="none" stroke="#E8D19C" stroke-width=".88" stroke-dasharray=".45 2.3" stroke-linecap="round"/>
+</g>
+{% include "games/components/decorations/centered_number.html" with number_color="#F5E9D2" %}

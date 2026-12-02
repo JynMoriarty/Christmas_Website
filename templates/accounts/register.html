@@ -1,86 +1,21 @@
 
-{% extends "base.html" %}
+{% extends "accounts/auth_base.html" %}
 
-{% block title %}Inscription | Christmas{% endblock %}
+{% block title %}Inscription | {% endblock %}
+{% block theme %}auth-page--register{% endblock %}
+{% block heading %}Votre invitation{% endblock %}
+{% block subtitle %}Rejoignez les festivités de Noël.{% endblock %}
 
 {% block content %}
-
-<div class="auth-layout">
-
-    <section class="auth-intro">
-
-        <span class="christmas-icon">🎄</span>
-
-        <span class="edition">ÉDITION 2026</span>
-
-        <h1>La magie de Noël commence ici.</h1>
-
-        <p>
-            24 jours. Des énigmes. Des amis.
-            Un gagnant.
-        </p>
-
-    </section>
-
-    <section class="auth-card">
-
-        <h2>Créer un compte</h2>
-
-        <p class="subtitle">
-            Rejoins l'aventure de Noël.
-        </p>
-
-        {% if registration_open %}
-
-            <form method="post" class="auth-form">
-
-                {% csrf_token %}
-
-                {{ form.non_field_errors }}
-
-                {% for field in form %}
-
-                    <div class="form-group">
-
-                        {{ field.label_tag }}
-                        {{ field }}
-                        {{ field.errors }}
-
-                    </div>
-
-                {% endfor %}
-
-                <p class="form-help">
-                    Utilise un mot de passe d'au moins
-                    12 caractères.
-                </p>
-
-                <button type="submit" class="primary-button">
-                    Rejoindre l'aventure
-                </button>
-
-            </form>
-
-        {% else %}
-
-            <div class="message">
-                Les inscriptions sont actuellement fermées.
-            </div>
-
-        {% endif %}
-
-        <p class="auth-footer">
-
-            Déjà un compte ?
-
-            <a href="{% url 'login' %}">
-                Se connecter
-            </a>
-
-        </p>
-
-    </section>
-
-</div>
-
+    {% if registration_open %}
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {% include "accounts/auth_fields.html" %}
+            <button type="submit" class="auth-submit">Accepter l’invitation</button>
+        </form>
+    {% else %}
+        <p class="auth-notice" role="status">Les inscriptions sont actuellement fermées.</p>
+    {% endif %}
 {% endblock %}
+
+{% block alternate %}Déjà inscrit ? <a href="{% url 'login' %}">Se connecter</a>{% endblock %}

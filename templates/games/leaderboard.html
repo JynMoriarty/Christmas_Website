@@ -1,23 +1,59 @@
 {% extends "base.html" %}
-
+{% load static %}
 {% block title %}Classement · {{ calendar.year }}{% endblock %}
-
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/leaderboard.css' %}">{% endblock %}
 {% block content %}
-<section class="player-panel">
-    <p><a href="{% url 'games:player_calendar' calendar.year %}">← Retour au calendrier</a></p>
-    <h1>Classement · {{ calendar.year }}</h1>
-    <p>{{ calendar.title }}</p>
-    <p>Ton score <strong>{{ own_totals.score }}</strong> · Ton solde <strong>{{ own_totals.balance }}</strong></p>
-    <p>Énigmes auxquelles tu as répondu <strong>{{ answered_days }} / {{ playable_days }}</strong></p>
-    <table class="leaderboard">
-        <thead>
-            <tr><th scope="col">Rang</th><th scope="col">Pseudo</th><th scope="col">Score</th></tr>
-        </thead>
-        <tbody>
+<section class="honour-page">
+    <header class="honour-heading">
+        <p class="honour-edition">Édition {{ calendar.year }}</p>
+        <h1>Tableau d’honneur</h1>
+        <p>{{ calendar.title }}</p>
+        <span class="honour-divider" aria-hidden="true">✦</span>
+    </header>
+    <div class="honour-panel">
+        <div class="honour-stats">
+            <div>Ton score <strong>{{ own_totals.score }}</strong></div>
+            <div>Ton solde <strong>{{ own_totals.balance }}</strong></div>
+            <div>Énigmes répondues <strong>{{ answered_days }} / {{ playable_days }}</strong></div>
+        </div>
+        {% if ranking %}
+        <ol class="honour-podium" aria-label="Les premières places">
             {% for entry in ranking %}
-                <tr><td>{{ entry.rank }}</td><td>{{ entry.nickname }}</td><td>{{ entry.score }}</td></tr>
+                {% if entry.rank <= 3 %}
+                <li class="honour-place honour-place-{{ entry.rank }}">
+                    <svg class="honour-crown" viewBox="0 0 64 46" aria-hidden="true" focusable="false">
+                        <path d="M5 12L12 37Q32 43 52 37L59 12L44 24L32 5L20 24Z" fill="var(--crown-metal)" stroke="var(--crown-edge)" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M12 32Q32 38 52 32L52 37Q32 43 12 37Z" fill="var(--crown-light)" stroke="var(--crown-edge)"/>
+                        <path d="M32 17L37 24L32 31L27 24Z" fill="#68252f" stroke="var(--crown-edge)"/>
+                        <path d="M16 29L20 27M44 27L48 29" fill="none" stroke="var(--crown-edge)" stroke-linecap="round"/>
+                        <g fill="var(--crown-light)" stroke="var(--crown-edge)">
+                            <circle cx="5" cy="12" r="3"/><circle cx="32" cy="5" r="3"/><circle cx="59" cy="12" r="3"/>
+                        </g>
+                    </svg>
+                    <span class="honour-medal" aria-label="Rang {{ entry.rank }}">{{ entry.rank }}</span>
+                    <strong>{{ entry.nickname }}</strong>
+                    <span>{{ entry.score }} pts</span>
+                </li>
+                {% endif %}
             {% endfor %}
-        </tbody>
-    </table>
+        </ol>
+        {% endif %}
+        <table class="leaderboard honour-table">
+            <caption>Classement complet</caption>
+            <thead><tr><th scope="col">Rang</th><th scope="col">Pseudo</th><th scope="col">Score</th></tr></thead>
+            <tbody>
+            {% for entry in ranking %}
+                <tr{% if entry.nickname == request.user.nickname %} class="honour-own"{% endif %}>
+                    <td>{{ entry.rank }}</td>
+                    <th scope="row">{{ entry.nickname }}{% if entry.nickname == request.user.nickname %} <span class="honour-you">(toi)</span>{% endif %}</th>
+                    <td>{{ entry.score }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3">Aucun participant pour le moment.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="honour-back"><a href="{% url 'games:player_calendar' calendar.year %}">← Retour au calendrier</a></p>
 </section>
 {% endblock %}

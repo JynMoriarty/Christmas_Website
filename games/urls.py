@@ -16,7 +16,9 @@ urlpatterns = [
     path("<int:year>/", views.player_calendar, name="player_calendar"),
     path("<int:year>/join/", views.join_edition, name="join_edition"),
     path("<int:year>/ranking/", views.leaderboard, name="leaderboard"),
+    path("<int:year>/trophies/", views.trophy_gallery, name="trophy_gallery"),
     path("<int:year>/day/<int:day_number>/", views.day_detail, name="day_detail"),
+    path("<int:year>/day/<int:day_number>/bonus/", views.day_bonus, name="day_bonus"),
     path("<int:year>/day/<int:day_number>/answer/", views.day_answer, name="day_answer"),
     path("<int:year>/day/<int:day_number>/image/", views.day_image, name="day_image"),
 

@@ -16,8 +16,10 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
 from scoring.forms import PlayerAnswerForm
-from scoring.models import FIRST_ATTEMPT, Submission
-from scoring.queries import with_correction_points, with_scores
+from scoring.models import FIRST_ATTEMPT, Submission, Trophy, TrophyAward
+from django.utils import timezone
+from scoring.queries import latest_attempts, with_correction_points, with_scores
+from shop.services import puzzle_options, use_puzzle_bonus
 from scoring.services import submit_answer
 
 from .layout import generate_calendar_layout
@@ -125,6 +127,8 @@ def _player_cell(cell, day, year, submissions):
     else:
         state, label = "locked", "À venir"
     cell = {**cell, "state": state, "state_label": label, "url": url}
+    if url and day is not None:
+        cell["puzzle_title"] = day.title
     if day is not None and day.pk in submissions:
         graded = submissions[day.pk] is not None
         cell["answer_state"] = "graded" if graded else "pending"
@@ -135,13 +139,12 @@ def _player_cell(cell, day, year, submissions):
 
 
 def _player_submissions(user, *, year):
-    return Submission.objects.filter(
+    return latest_attempts(Submission.objects.filter(
         participation__user=user,
         participation__calendar__year=year,
         participation__is_active=True,
-        attempt_number=FIRST_ATTEMPT,
         day__is_neutralized=False,
-    )
+    ))
 
 
 def _player_calendar_for(user, year, *, include_board=False):
@@ -161,7 +164,7 @@ def player_calendar(request, year):
     days = {
         day.day_number: day
         for day in calendar.days.only(
-            "calendar", "day_number", "is_published", "is_neutralized", "starts_at", "ends_at",
+            "calendar", "day_number", "title", "is_published", "is_neutralized", "starts_at", "ends_at",
         )
     }
     submissions = dict(
@@ -231,7 +234,8 @@ def _render_day(request, day, *, form=None, confirmation=None, confirmation_toke
 
     submission = _player_submissions(request.user, year=year).filter(day=day).first()
     correction = submission.corrections.first() if submission else None
-    if available and not submission:
+    options, targets, doubled, attempt = puzzle_options(request.user, day)
+    if available and (not submission or submission.attempt_number < attempt):
         form = form if form is not None else PlayerAnswerForm(day)
     else:
         form = None
@@ -262,6 +266,7 @@ def _render_day(request, day, *, form=None, confirmation=None, confirmation_toke
         "submission": submission,
         "correction": correction,
         "answer_form": form,
+        "bonus_options": options, "copy_targets": targets, "doubled": doubled, "potential_points": day.points * (2 if doubled else 1),
         "confirmation": confirmation,
         "confirmation_token": confirmation_token,
     })
@@ -288,7 +293,7 @@ def day_answer(request, year, day_number):
         data = {"answer": confirmed["answer"]}
         if action == "confirm":
             try:
-                _, created = submit_answer(user=request.user, day=day, data=data)
+                _, created = submit_answer(user=request.user, day=day, data=data, attempt_number=confirmed.get("attempt", 1))
             except ValidationError as error:
                 messages.error(request, error.messages[0])
             else:
@@ -303,7 +308,7 @@ def day_answer(request, year, day_number):
     if not form.is_valid():
         return _render_day(request, day, form=form)
     token = signing.dumps(
-        {"user": request.user.pk, "day": day.pk, "answer": form.cleaned_data["answer"]},
+        {"user": request.user.pk, "day": day.pk, "answer": form.cleaned_data["answer"], "attempt": puzzle_options(request.user, day)[3]},
         salt=ANSWER_CONFIRMATION_SALT,
     )
     return _render_day(
@@ -334,3 +339,55 @@ def day_image(request, year, day_number):
     except FileNotFoundError as error:
         raise Http404 from error
     return FileResponse(image, content_type=content_type)
+
+
+@never_cache
+@login_required
+@require_safe
+def trophy_gallery(request, year):
+    calendar = _player_calendar_for(request.user, year)
+    participation = get_object_or_404(calendar.players, user=request.user, is_active=True)
+    awards = TrophyAward.objects.filter(trophy__calendar=calendar, revoked_at__isnull=True)
+    own = {award.trophy_id: award for award in awards.filter(participation=participation)}
+    claimed = set(awards.values_list("trophy_id", flat=True))
+    now = timezone.now()
+    entries = []
+    icons = {"sherlock-holmes", "the-flash", "precoce", "the-ender", "ducobu", "cresus", "le-fan", "james-bond", "la-menace"}
+    for trophy in Trophy.objects.filter(calendar=calendar, is_published=True):
+        award = own.get(trophy.pk)
+        if award:
+            state, label = "earned", "Obtenu"
+        elif trophy.single_winner and trophy.pk in claimed:
+            state, label = "claimed", "Déjà attribué"
+        elif calendar.is_finalized or (trophy.ends_at and now >= trophy.ends_at):
+            state, label = "closed", "Terminé"
+        elif not trophy.is_active or (trophy.starts_at and now < trophy.starts_at):
+            state, label = "upcoming", "À venir"
+        else:
+            state, label = "available", "À débloquer"
+        entries.append({
+            "name": trophy.name, "description": "Une condition mystérieuse…" if trophy.is_secret else trophy.description,
+            "points": award.points if award else trophy.points, "state": state, "label": label,
+            "illustration": trophy.illustration if trophy.illustration in icons else "generic",
+            "granted_at": award.granted_at if award else None,
+            "single_winner": trophy.single_winner,
+        })
+    return render(request, "games/trophies.html", {
+        "calendar": calendar, "entries": entries,
+        "earned_count": sum(entry["state"] == "earned" for entry in entries),
+        "trophy_count": len(entries), "earned_points": sum(entry["points"] for entry in entries if entry["state"] == "earned"),
+    })
+
+
+@never_cache
+@login_required
+@require_POST
+def day_bonus(request, year, day_number):
+    day = _get_player_day(request.user, year, day_number)
+    try:
+        use_puzzle_bonus(user=request.user, day=day, kind=request.POST.get('kind'), target_id=request.POST.get('target') or None)
+    except (ValidationError, ValueError) as error:
+        messages.error(request, error.messages[0] if isinstance(error, ValidationError) else 'Cible invalide.')
+    else:
+        messages.success(request, 'Bonus utilisé.')
+    return redirect('games:day_detail', year=year, day_number=day_number)
