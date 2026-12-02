@@ -1,0 +1,19 @@
+{% extends "games/studio_artwork/face.svg" %}
+{% block definitions %}
+<radialGradient id="{{ p }}-paper" cx=".41" cy=".4" r=".78"><stop stop-color="#f3e9ce"/><stop offset=".7" stop-color="#e2cca8"/><stop offset="1" stop-color="#b49878"/></radialGradient>
+<pattern id="{{ p }}-pulp" width="23" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".41" fill="#8d6a5e"/><path d="M5 13l4-1m8-7 4-1m-7 8 1 2" stroke="#8f7764" stroke-width=".52" opacity=".54"/></pattern>
+<g id="{{ p }}-leaf">
+  <path d="M0 0Q-14-15-6-31q6 0 8-6 16 20-2 37Z" fill="currentColor" stroke="#465854" stroke-width=".8"/><path d="M0 0q2-14 0-31m0 12-6-8m7 7 5-5m-5 9-7-5m6 9 6-7" fill="none" stroke="#bdbb8d" stroke-width=".74"/>
+</g>
+{% endblock %}
+{% block surface %}<rect width="100%" height="100%" fill="url(#{{ p }}-paper)"/><rect width="100%" height="100%" fill="url(#{{ p }}-pulp)" opacity=".43"/>{% endblock %}
+{% block detail %}<path d="M-14 15q17-12 25-31m-21 25-5-10m12 4q8 0 14-5m-8-3 1-9" stroke="#506551" fill="none" stroke-width="1.35"/><g fill="#9a5c52" stroke="#744d49" stroke-width=".55"><circle cx="-14" cy="-3" r="3.5"/><circle cx="12" cy="-3" r="3.4"/><circle cx="11" cy="-16" r="3.25"/></g>{% endblock %}
+{% block subject %}
+<path d="M41 164Q66 103 94 80q23-28 31-56M61 134q32-12 57-46M67 125Q40 95 45 67m34 47q45-17 64-22" fill="none" stroke="#655d48" stroke-width="2.15"/>
+<g color="#879376"><use href="#{{ p }}-leaf" transform="translate(48 92) rotate(-28)"/><use href="#{{ p }}-leaf" transform="translate(73 113) rotate(-51)"/><use href="#{{ p }}-leaf" transform="translate(82 92) rotate(-15) scale(.86)"/><use href="#{{ p }}-leaf" transform="translate(105 67) rotate(50) scale(.89)"/><use href="#{{ p }}-leaf" transform="translate(116 45) rotate(34) scale(.82)"/><use href="#{{ p }}-leaf" transform="translate(64 134) rotate(70) scale(.77)"/><use href="#{{ p }}-leaf" transform="translate(101 108) rotate(38) scale(.84)"/></g>
+<use href="#{{ p }}-detail" transform="translate(134 79) rotate(16)"/><use href="#{{ p }}-detail" transform="translate(43 70) rotate(-62) scale(.72)"/>
+<path d="M28 143q21-39 71-53M21 147q17-37 30-45" fill="none" stroke="#8c7962" stroke-width=".55" stroke-dasharray="2 2"/>
+<g fill="#685c51" font-family="Georgia,serif" font-style="italic"><text x="21" y="36" font-size="8">Flora nivis</text><text x="24" y="45" font-size="5">folio hibernale</text><text x="119" y="123" font-size="6">ramus</text></g>
+<path d="M22 49h28m65 76 13-2M62 161q18 3 34-2M61 166h27" stroke="#9b8066" stroke-width=".65" fill="none"/>
+{% endblock %}
+{% block inscription %}<path d="M-22-13H16l9 9v16h-47Z" fill="#ede1bf" stroke="#977862" stroke-width="1"/><path d="M16-13v9h9m-4 12h-38" stroke="#9c7d64" fill="none" stroke-width=".7"/><text class="studio-day-number" y="8" text-anchor="middle" font-size="31" font-family="Georgia,serif" font-style="italic" fill="#584734">{{ day }}</text>{% endblock %}

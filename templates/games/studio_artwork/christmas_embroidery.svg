@@ -1,0 +1,21 @@
+{% extends "games/studio_artwork/face.svg" %}
+{% block definitions %}
+<pattern id="{{ p }}-linen" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#e3ddc0"/><path d="M.5 0v5m2-5v5m2-5v5" stroke="#c6bb9d" stroke-width=".45"/><path d="M0 1h5m-5 2h5" stroke="#fff4d2" stroke-width=".75"/></pattern>
+<linearGradient id="{{ p }}-fold" x2="1" y2=".15"><stop stop-color="#6d5d57" stop-opacity=".25"/><stop offset=".46" stop-color="#fff1ce" stop-opacity="0"/><stop offset="1" stop-color="#7f6960" stop-opacity=".23"/></linearGradient>
+<g id="{{ p }}-knot"><path d="M-2-2 2 2m-4 0 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M-1.6 1.7 1.5-1.2" stroke="#f8d5b4" stroke-width=".36" opacity=".72"/></g>
+<g id="{{ p }}-sprig">
+  <use href="#{{ p }}-knot"/><use href="#{{ p }}-knot" y="-6"/><use href="#{{ p }}-knot" y="-12"/>
+  <use href="#{{ p }}-knot" x="-6" y="-6"/><use href="#{{ p }}-knot" x="6" y="-6"/><use href="#{{ p }}-knot" x="-12" y="-12"/><use href="#{{ p }}-knot" x="12" y="-12"/>
+</g>
+{% endblock %}
+{% block surface %}<rect width="100%" height="100%" fill="url(#{{ p }}-linen)"/><rect width="100%" height="100%" fill="url(#{{ p }}-fold)"/>{% endblock %}
+{% block detail %}<use href="#{{ p }}-sprig" color="#31594f" transform="rotate(45)"/><use href="#{{ p }}-sprig" color="#8e3042" transform="rotate(225)"/>{% endblock %}
+{% block subject %}
+<path d="M17 45H183M17 156h166" stroke="#8a3d4c" stroke-width="2.3" stroke-dasharray="2 3.5"/>
+<path d="M20 51l10 9 10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9 10-9M20 150l10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9" stroke="#3c6553" stroke-width="2" stroke-dasharray="1.2 2" fill="none"/>
+<path d="M100 64l35 35-35 35-35-35Z" fill="#eee4c7" stroke="#873445" stroke-width="1.7" stroke-dasharray="2 2.7"/>
+<g color="#943d4e"><use href="#{{ p }}-sprig" transform="translate(100 43) rotate(180)"/><use href="#{{ p }}-sprig" transform="translate(100 157)"/><use href="#{{ p }}-sprig" transform="translate(64 100) rotate(-90)"/><use href="#{{ p }}-sprig" transform="translate(136 100) rotate(90)"/></g>
+<g color="#325e53"><use href="#{{ p }}-detail" x="39" y="98"/><use href="#{{ p }}-detail" x="161" y="98"/><use href="#{{ p }}-sprig" transform="translate(55 38) rotate(180) scale(.8)"/><use href="#{{ p }}-sprig" transform="translate(145 38) rotate(180) scale(.8)"/><use href="#{{ p }}-sprig" transform="translate(55 162) scale(.8)"/><use href="#{{ p }}-sprig" transform="translate(145 162) scale(.8)"/></g>
+<path d="M18 179h164M18 22h164" stroke="#a87d63" stroke-width="1.2" stroke-dasharray="4 2"/>
+{% endblock %}
+{% block inscription %}<text class="studio-day-number" y="9" text-anchor="middle" font-size="32" font-family="monospace" font-weight="bold" fill="#7f263e" stroke="#a04753" stroke-width=".85" stroke-dasharray="1 1.3">{{ day }}</text>{% endblock %}

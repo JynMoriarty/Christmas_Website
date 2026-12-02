@@ -1,0 +1,23 @@
+{% extends "games/studio_artwork/face.svg" %}
+{% block definitions %}
+<linearGradient id="{{ p }}-patina" x2=".9" y2="1"><stop stop-color="#071f20"/><stop offset=".54" stop-color="#164a42"/><stop offset="1" stop-color="#082a2b"/></linearGradient>
+<linearGradient id="{{ p }}-leaf" x2=".7" y2="1"><stop stop-color="#83aa7d"/><stop offset=".45" stop-color="#3c8c68"/><stop offset=".48" stop-color="#245e50"/><stop offset="1" stop-color="#123932"/></linearGradient>
+<radialGradient id="{{ p }}-berry" cx=".31" cy=".24"><stop stop-color="#ffc194"/><stop offset=".31" stop-color="#bc503e"/><stop offset="1" stop-color="#66232c"/></radialGradient>
+<pattern id="{{ p }}-etch" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M1 5l2-3m5 10 3-4M0 12l2-2" fill="none" stroke="#bca77a" opacity=".26" stroke-width=".52"/></pattern>
+<g id="{{ p }}-blade">
+  <path d="M0 0Q-5-15-14-20q8-4 0-14 12 0 11-12 10 6 15-7 6 10 21 2-2 12 7 15-9 6-5 12-12 2-13 12Q10-12 0 0Z" fill="url(#{{ p }}-leaf)" stroke="#c18b61" stroke-width=".9"/>
+  <path d="M1-2Q9-24 30-45M5-12-7-26m16 6-3-16m7 11 15-4M19-33l-1-10m4 8 12-4M4-10l12-4" fill="none" stroke="#d7bb82" stroke-width=".76"/>
+</g>
+{% endblock %}
+{% block surface %}<rect width="100%" height="100%" fill="url(#{{ p }}-patina)"/><rect width="100%" height="100%" fill="url(#{{ p }}-etch)"/>{% endblock %}
+{% block detail %}<use href="#{{ p }}-blade" transform="translate(-11 10) scale(.51)"/><circle cx="1" cy="3" r="4.5" fill="url(#{{ p }}-berry)"/><circle cx="7" cy="7" r="3.6" fill="url(#{{ p }}-berry)"/>{% endblock %}
+{% block subject %}
+<path d="M8 13Q43 5 64 21 21 14 20 57c-2 43 26 77 61 91 39 17 81 4 111-28M8 179q30 13 79 10c53-3 48-36 25-35-37 2-34 37 13 26 27-6 49-30 69-28" fill="none" stroke="#b77c58" stroke-width="1.6"/>
+<path d="M26 182C55 159 54 130 52 106S83 49 101 21m-48 123q34-37 75-37m-68 15Q30 102 22 84m41-15q-1-31-23-43" fill="none" stroke="#e1aa78" stroke-width="2.3"/>
+<use href="#{{ p }}-blade" transform="translate(63 82) rotate(-66) scale(.92)"/><use href="#{{ p }}-blade" transform="translate(72 67) rotate(5) scale(.96)"/>
+<use href="#{{ p }}-blade" transform="translate(53 125) rotate(-84) scale(1.18)"/><use href="#{{ p }}-blade" transform="translate(58 130) rotate(51) scale(1.27)"/>
+<use href="#{{ p }}-blade" transform="translate(45 163) rotate(114) scale(.91)"/><use href="#{{ p }}-blade" transform="translate(89 159) rotate(103) scale(.87)"/>
+<g fill="url(#{{ p }}-berry)" stroke="#72302b"><circle cx="63" cy="98" r="7"/><circle cx="72" cy="91" r="5.8"/><circle cx="71" cy="104" r="6.4"/><circle cx="107" cy="127" r="5.2"/><circle cx="116" cy="130" r="5.6"/><circle cx="112" cy="136" r="4.2"/></g>
+<path d="M118 103q13-21 40-22 24-1 28 15 2 10-8 12-8 1-9-5-1-5 4-6m-16 25q20 0 28 11" stroke="#cd925f" fill="none" stroke-width="1"/>
+{% endblock %}
+{% block inscription %}<path d="M-26 16Q-18 18-13 14m26 0q6 5 14-2M-24-12q4-8 13-7m21 0q9-1 14 6" fill="none" stroke="#e0a575" stroke-width=".9"/><text class="studio-day-number" y="9" text-anchor="middle" font-size="34" font-style="italic" font-family="Georgia,serif" fill="#ffe5b5">{{ day }}</text>{% endblock %}

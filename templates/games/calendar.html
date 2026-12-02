@@ -23,12 +23,20 @@ Calendrier de l'Avent {{ year }}
         <script src="{% static 'js/calendar-opening.js' %}" defer></script>
     {% endif %}
 
+    {% if not is_preview %}
+        <link rel="stylesheet" href="{% static 'css/artwork-studio-house.css' %}">
+        <link rel="stylesheet" href="{% static 'css/artwork-studio-house-motion.css' %}">
+        <script src="{% static 'js/artwork-studio-house.js' %}" defer></script>
+    {% endif %}
+
 {% endblock %}
 
 
 {% block content %}
 
-<section class="advent-page{% if not is_preview %} advent-page--player{% endif %}">
+<section class="advent-page{% if not is_preview %} advent-page--player{% endif %}{% if not is_preview %} house-preview{% endif %}">
+
+    {% if not is_preview %}{% include "games/studio_house/sky.html" only %}{% endif %}
 
     <header class="advent-header">
 
@@ -78,8 +86,15 @@ Calendrier de l'Avent {{ year }}
     {% endif %}
 
 
-    {% include "games/components/calendar_board.html" with vintage_frame=True %}
+    {% if not is_preview %}
+        {% include "games/studio_house/board.html" with cells=cells artwork="artistic" show_story_figures=show_story_figures only %}
+    {% else %}
+        {% include "games/components/calendar_board.html" with vintage_frame=True %}
+    {% endif %}
 
+    {% if not is_preview %}
+        {% include "games/components/calendar_opening.html" %}
+    {% endif %}
 
     {% if is_preview %}
     <footer class="advent-footer">

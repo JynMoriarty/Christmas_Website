@@ -1,0 +1,53 @@
+<g id="studio-house-foundation">
+    <defs>
+        <radialGradient id="studio-house-snow-drift">
+            <stop stop-color="#ecdcd4" stop-opacity=".93"/>
+            <stop offset=".61" stop-color="#e0d6d1" stop-opacity=".64"/>
+            <stop offset="1" stop-color="#b7c4d2" stop-opacity="0"/>
+        </radialGradient>
+        <g id="studio-house-gift">
+            <path d="M-22-23H21v27h-43Z" fill="currentColor" stroke="#4d2d3b" stroke-width="1.5"/>
+            <path d="M-22-23l8-7h43l-8 7Zm43 0 8-7V-3l-8 7Z" fill="currentColor" stroke="#4d2d3b" stroke-width="1.25"/>
+            <path d="M21-23l8-7V-3l-8 7Z" fill="#322738" opacity=".38"/>
+            <path d="M-5-27H4V4h-9Zm-17 10h43v5h-43Z" fill="#ddb382"/>
+            <path d="M-22-22h43m-43 24h43" fill="none" stroke="#f7d2a0" opacity=".56"/>
+            <path d="M0-28q-21-9-16-15 6-6 16 15 7-19 15-16 9 4-15 16Z" fill="none" stroke="#e5b675" stroke-width="2.3"/>
+            <path d="M0-29q-3 11-11 11m11-11q6 9 13 5" fill="none" stroke="#e8bd89" stroke-width="1.4"/>
+        </g>
+    </defs>
+    <ellipse cx="780" cy="1189" rx="859" ry="110" fill="url(#studio-house-snow-drift)"/>
+    <path d="M25 1203q83-29 181-34m1139 2q95-4 182 19" fill="none" stroke="#f3dfd2" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="785" cy="1191" rx="647" ry="34" fill="#7b6e85" opacity=".34"/>
+    <path d="M111 1132h1338v46H111Z" fill="url(#studio-house-stone)" stroke="#57444d" stroke-width="3"/>
+    <path d="M111 1133h1338v9H111Z" fill="#9b7f78" stroke="#6b515a" stroke-width="2"/>
+    <path d="M111 1132q30-8 62-1 11 1 31-2 22-2 40 2 28 6 50 0 29-5 53 0 26 8 61 0 23-4 54 1 18 5 47 0 39-7 83-1 23 4 55-2 29-1 51 4 36 5 74 0 49-10 90-2 23 6 51 0 28-6 58 0 33 7 62 1 16-5 46-2 40 6 69-1 36-4 77 1 26 6 70 0 31-8 67 0 36 6 68-2 35-3 71 3v10q-38 8-65 1-12-4-30 0-22 3-43-1-12-3-24 2-32 4-68-1-18-3-45 2-18 4-52-2-41-5-66 1-31 5-68-1-37-5-75 1-31 5-63-1-32-4-67 1-54 3-92-2-25-4-55 2-24 7-58 0-36-7-59 1-40 5-72-3-28-5-66 2-31 5-76-2-48-4-74 3-57-3-90 0-41 2-70-2-25-5-51 1-32 6-54-1-22-7-51 1-23 6-51-2Z" fill="url(#studio-house-snow)"/>
+
+    <path d="M640 1158h280l32 17v14l24 14v13H584v-13l24-14v-14Z" fill="#745e6b" stroke="#695360" stroke-width="3"/>
+    <path d="M640 1158h280l32 17H608Zm-32 32h344l24 13H584Z" fill="url(#studio-house-snow)"/>
+    <path d="M608 1176h344m-367 28h390" stroke="#bba0a1" stroke-width="3" fill="none"/>
+    <path d="M639 1161q61-4 97 0 45 2 65-1 50-4 121 1m-308 33q42-3 98 0t94 0q69-3 140 0" stroke="#fff0d9" stroke-width="2" fill="none"/>
+
+    <ellipse cx="320" cy="1209" rx="289" ry="37" fill="url(#studio-house-snow-drift)"/>
+    <ellipse cx="1250" cy="1206" rx="270" ry="48" fill="url(#studio-house-snow-drift)"/>
+    <path d="M59 1223q29-9 62-5m266-3q45-7 85-2m612 3q36-8 61-4m201 12q24-6 56-1" fill="none" stroke="#fbe6d6" stroke-width="2.8" stroke-linecap="round"/>
+
+    {% include "games/studio_house/elf_slot.html" with name="foundation" transform="translate(1205 1096)" figure="gifts" scale=1.27 show_story_figures=show_story_figures only %}
+
+    <g transform="translate(304 1194)">
+        <ellipse cx="2" cy="2" rx="61" ry="8" fill="#807088" opacity=".48"/>
+        <use href="#studio-house-gift" color="#45736a" transform="translate(-23 -9) rotate(-8) scale(1.1)"/>
+        <use href="#studio-house-gift" color="#ad575c" transform="translate(18 -2) rotate(7) scale(1.2)"/>
+        <use href="#studio-house-gift" color="#8d6d9d" transform="translate(23 -35) rotate(-8) scale(.7)"/>
+        <use href="#studio-house-gift" color="#b28054" transform="translate(-51 1) rotate(-9) scale(.64)"/>
+    </g>
+    <g transform="translate(1231 1197)">
+        <ellipse cx="0" cy="2" rx="71" ry="8" fill="#807088" opacity=".48"/>
+        <use href="#studio-house-gift" color="#b3656d" transform="translate(-22 -4) rotate(-7) scale(1.22)"/>
+        <use href="#studio-house-gift" color="#47786f" transform="translate(28 -1) rotate(7) scale(1.04)"/>
+        <use href="#studio-house-gift" color="#c1915f" transform="translate(13 -33) rotate(8) scale(.74)"/>
+        <use href="#studio-house-gift" color="#7e769e" transform="translate(-60 3) rotate(-13) scale(.62)"/>
+    </g>
+    {% if show_story_figures %}
+        <use href="#studio-house-gift" color="#876d91" transform="translate(1279 1244) rotate(7) scale(.68)" aria-hidden="true"/>
+    {% endif %}
+</g>

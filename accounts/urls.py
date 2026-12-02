@@ -1,5 +1,6 @@
 
 from django.urls import path
+from django.views.decorators.cache import never_cache
 from django.views.generic import TemplateView
 
 from .views import (
@@ -14,7 +15,7 @@ from .views import (
 urlpatterns = [
     path("", home_view, name="home"),
     path("archives/", archives_view, name="archives"),
-    path("cgu/", TemplateView.as_view(template_name="accounts/terms.html"), name="terms"),
+    path("cgu/", never_cache(TemplateView.as_view(template_name="accounts/terms.html")), name="terms"),
 
     path(
         "register/",

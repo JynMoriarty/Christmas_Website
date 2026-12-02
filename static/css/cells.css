@@ -114,6 +114,11 @@ a.calendar-cell:focus-visible {
     .advent-page--player a.calendar-cell[href]:hover::after { opacity: 1; }
 }
 
+.site-theme:has(.site-motion-toggle input:checked) .advent-page--player a.calendar-cell[href]::after,
+:root[data-motion-paused] .advent-page--player a.calendar-cell[href]::after {
+    transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .advent-page--player a.calendar-cell[href]::after { transition: none; }
 }

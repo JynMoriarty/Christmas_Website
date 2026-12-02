@@ -15,6 +15,7 @@ from scoring.queries import with_response_counts, with_scores
 from scoring.services import grant_bonus
 
 from .forms import AnswerChoiceInlineFormSet
+from .figure_visibility_admin import visibility_page
 from .design.generator import generate_calendar_design
 from .layout import generate_calendar_layout
 from unfold.admin import ModelAdmin, TabularInline
@@ -190,6 +191,7 @@ class AdventCalendarAdmin(ModelAdmin):
 
     def get_urls(self):
         return [
+            path("lutins/", self.admin_site.admin_view(self.figure_visibility), name="games_adventcalendar_figure_visibility"),
             path(
                 "<int:object_id>/board/",
                 self.admin_site.admin_view(self.management_board),
@@ -197,6 +199,9 @@ class AdventCalendarAdmin(ModelAdmin):
             ),
             *super().get_urls(),
         ]
+
+    def figure_visibility(self, request):
+        return visibility_page(request, self.admin_site)
 
     @admin.display(description="Calendrier")
     def management_link(self, obj):

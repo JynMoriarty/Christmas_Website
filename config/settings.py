@@ -387,6 +387,12 @@ UNFOLD = {
                         "link": reverse_lazy("games:calendar_preview"),
                         "permission": lambda request: request.user.is_staff,
                     },
+                    {
+                        "title": "Lutins cachés",
+                        "icon": "visibility",
+                        "link": reverse_lazy("admin:games_adventcalendar_figure_visibility"),
+                        "permission": "games.figure_visibility.may_view_visibility",
+                    },
                 ],
             },
 

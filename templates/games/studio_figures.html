@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load story_figures %}
+
+{% block title %}Galerie des personnages{% endblock %}
+
+{% block content %}
+<section aria-labelledby="scene-gallery-title">
+    <p><a href="{% url 'games:artwork_studio' %}">← Retour à l’atelier</a></p>
+    <h1 id="scene-gallery-title">Galerie des personnages</h1>
+    <ul class="scene-figure-grid">
+        {% for key, figure in figures %}
+            <li>
+                {% story_figure key %}
+                <h2>{{ figure.location }}</h2>
+                <p>Lettre {{ figure.letter }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

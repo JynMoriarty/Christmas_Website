@@ -1,0 +1,21 @@
+{% load l10n %}
+{% localize off %}
+<div class="house-panorama">
+    <div class="house-viewport">
+        {% include "games/studio_house/landscape.html" only %}
+        <div class="house-stage">
+            {% include "games/studio_house/scene.html" with show_story_figures=show_story_figures only %}
+            <div class="advent-board house-board" role="group" aria-label="Calendrier de l'Avent">
+                {% for cell in cells %}
+                    {% if artwork == "artistic" %}
+                        {% include "games/studio_artwork/house_cell.html" with cell=cell only %}
+                    {% else %}
+                        {% include "games/components/cell.html" with cell=cell only %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="house-snow-layer house-snow-layer--near" aria-hidden="true"></div>
+{% endlocalize %}

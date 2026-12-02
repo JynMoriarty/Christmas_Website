@@ -1,0 +1,19 @@
+{% load l10n %}{% localize off %}
+<svg xmlns="http://www.w3.org/2000/svg" class="studio-new-svg" viewBox="0 0 {{ width }} {{ height }}"
+     role="img" aria-label="Case {{ day }} · {{ title }}" data-artwork-theme="{{ theme }}">
+    <defs>
+        {% block definitions %}{% endblock %}
+        <g id="{{ p }}-detail">{% block detail %}{% endblock %}</g>
+    </defs>
+    {% block surface %}{% endblock %}
+    <g data-artwork-subject="{{ theme }}" transform="translate({{ art_x }} {{ art_y }}) scale({{ art_scale }})">
+        {% block subject %}{% endblock %}
+    </g>
+    {% for x, y in accents %}
+        <use href="#{{ p }}-detail" transform="translate({{ x }} {{ y }}) scale({{ accent_scale }})"/>
+    {% endfor %}
+    <g data-artwork-inscription="{{ theme }}" transform="translate({{ number_x }} {{ number_y }}) scale({{ number_scale }})">
+        {% block inscription %}{% endblock %}
+    </g>
+</svg>
+{% endlocalize %}

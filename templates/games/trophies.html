@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static story_figures %}
 {% block title %}Trophées · {{ calendar.year }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/leaderboard.css' %}">
@@ -8,10 +8,12 @@
 {% block content %}
 <section class="honour-page trophy-page">
     <header class="honour-heading">
-        <p class="honour-edition">Édition {{ calendar.year }}</p>
-        <h1>La galerie des trophées</h1>
-        <p>{{ calendar.title }}</p>
-        <span class="honour-divider" aria-hidden="true">✦</span>
+        <div>
+            <p class="honour-edition">Édition {{ calendar.year }}</p>
+            <h1>La galerie des trophées</h1>
+            <p>{{ calendar.title }}</p>
+            <span class="honour-divider" aria-hidden="true">✦</span>
+        </div>
     </header>
     <div class="honour-panel">
         <div class="trophy-stats">
@@ -19,6 +21,7 @@
             <div>Bonus remportés <strong>{{ earned_points }} pts</strong></div>
         </div>
         {% if trophy_count %}<progress class="trophy-progress" value="{{ earned_count }}" max="{{ trophy_count }}" aria-label="Progression des trophées"></progress>{% endif %}
+        <div class="scene-ledge scene-ledge--trophies">{% visible_story_figure "trophies" calendar %}</div>
         <ul class="trophy-grid">
             {% for entry in entries %}
             <li class="trophy-card trophy-{{ entry.state }}">

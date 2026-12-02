@@ -1,0 +1,39 @@
+<g id="studio-house-dormers">
+    <defs>
+        <g id="studio-house-dormer">
+            <ellipse cy="-45" rx="122" ry="83" fill="url(#studio-house-glow)" opacity=".65"/>
+            <path d="M-88 4v-67l88-69 88 69V4Z" fill="#211e2b" opacity=".76" transform="translate(8 5)"/>
+            <path d="M-79 4v-68l79-68 79 68V4Z" fill="url(#studio-house-wood)" stroke="#382331" stroke-width="4"/>
+            <path d="M-79 4v-68l79-68 79 68V4Z" fill="url(#studio-house-grain)"/>
+            <path d="M-95-62q46-29 95-82 49 53 95 82l-7 10Q37-80 0-124q-37 44-88 72Z" fill="url(#studio-house-trim)" stroke="#452c36" stroke-width="3"/>
+            <path d="M-96-65q57-40 85-77 4-9 10-9 6 0 13 12 38 43 85 75l-10 3q-44-26-87-74-28 36-67 63-17 3-25 10Z" fill="url(#studio-house-snow)" stroke="#ebd9c9" stroke-width="1.3"/>
+            <path d="M-85-68q42-29 79-70m13 4q35 39 74 65" fill="none" stroke="#fff0d7" stroke-width="2" stroke-linecap="round"/>
+            <path d="M-37 1v-48q0-26 37-51 37 25 37 51V1Z" fill="#211c28" stroke="#a57861" stroke-width="6"/>
+            <path class="house-motion house-window-light" d="M-29 0v-47q0-22 29-42 29 20 29 42V0Z" fill="url(#studio-house-glass)" stroke="#975b51" stroke-width="2"/>
+            <path d="M0-88V0m-29-47h58m-58 24h58m-58-25q17-4 29-22 12 18 29 22M-17-47V0m34-47V0" fill="none" stroke="#654247" stroke-width="2.3"/>
+            <path d="M-16-19q8-13 16 0 8-13 16 0" fill="none" stroke="#fff1ba" opacity=".8"/>
+            <path d="M-88 0h176l-7 11H-81Z" fill="url(#studio-house-trim)" stroke="#4e3540" stroke-width="2"/>
+            <path d="M-80 0q19-5 30-1t24 0q10-5 24 0t28 0q10-4 28 0t26 1" fill="none" stroke="#f2e4cf" stroke-width="3"/>
+            <use href="#studio-house-scroll" transform="translate(-74 -24) scale(.55)"/>
+            <use href="#studio-house-scroll" transform="translate(74 -24) scale(-.55 .55)"/>
+            <use href="#studio-house-holly" transform="translate(0 -111) scale(.65)"/>
+        </g>
+    </defs>
+    {% include "games/studio_house/elf_slot.html" with name="dormer" transform="translate(338 156)" figure="dormer" scale=1.28 show_story_figures=show_story_figures only %}
+    <use href="#studio-house-dormer" transform="translate(335 268) scale(.95)"/>
+    <use href="#studio-house-dormer" transform="translate(1225 268) scale(.95)" style="--window-period: 10s; --window-delay: -6.2s"/>
+
+    <g transform="translate(780 176)">
+        <circle class="house-motion house-window-light house-window-halo" r="93" fill="url(#studio-house-glow)" opacity=".84"/>
+        <path d="M0-60q27 11 40 29 19 16 19 34 0 20-20 39-16 18-39 21-23-3-39-21Q-59 23-59 3q0-18 19-34 13-18 40-29Z" fill="#22212a" stroke="#291e2a" stroke-width="8"/>
+        <path d="M0-59q27 11 40 29 19 16 19 34 0 20-20 39-16 18-39 21-23-3-39-21Q-59 24-59 4q0-18 19-34 13-18 40-29Z" fill="url(#studio-house-trim)" stroke="#9d6e53" stroke-width="2"/>
+        <circle cy="3" r="43" fill="url(#studio-house-glass)" stroke="#6a4547" stroke-width="4"/>
+        <circle cy="3" r="35" fill="none" stroke="#f1cb8b" stroke-width="1.4"/>
+        <path d="M0-37q6 27 17 24 23-6 23 16 0 22-23 16Q6 16 0 43-6 16-17 19-40 25-40 3t23-16Q-6-10 0-37Z" fill="#e6ad79" stroke="#8b5550" stroke-width="2.4"/>
+        <path d="M0-35v76M-39 3h78M-26-24l52 54m0-54-52 54" stroke="#824e4b" stroke-width="2"/>
+        <path d="M0-14 5-2 16 3 5 8 0 20-5 8-16 3-5-2Z" fill="#fff0ad" stroke="#975c4a" stroke-width="1.4"/>
+        <g fill="#773f46" stroke="#edc380"><circle cy="-49" r="3.7"/><circle cx="49" cy="4" r="3.7"/><circle cy="54" r="3.7"/><circle cx="-49" cy="4" r="3.7"/></g>
+        <use href="#studio-house-sprig" transform="translate(-45 43) rotate(-28) scale(.65)"/>
+        <use href="#studio-house-sprig" transform="translate(45 43) scale(-.65 .65) rotate(-28)"/>
+    </g>
+</g>

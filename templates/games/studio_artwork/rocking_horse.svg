@@ -1,0 +1,22 @@
+{% extends "games/studio_artwork/face.svg" %}
+{% block definitions %}
+<radialGradient id="{{ p }}-paint"><stop stop-color="#bdc1a5"/><stop offset="1" stop-color="#768e80"/></radialGradient>
+<linearGradient id="{{ p }}-wood" x2=".6" y2="1"><stop stop-color="#f2d49b"/><stop offset=".45" stop-color="#cf9766"/><stop offset="1" stop-color="#9b5f49"/></linearGradient>
+<pattern id="{{ p }}-grain" width="31" height="19" patternUnits="userSpaceOnUse"><path d="M-1 3q11-3 19 0t17 0M-3 10q14-2 21 0t18 0m-27 4q7-4 13 0-7 3-13 0Z" fill="none" stroke="#744e43" stroke-width=".64" opacity=".42"/></pattern>
+<path id="{{ p }}-carving" d="M43 106q-20-9-19-29 14 10 23 7 9-7 26-6l16 2q14-17 21-27l9-15 9 5 4 10 19 15-7 10-19-5-7 12q13 14 13 31l12 18-7 5-18-12-10-20q-18 9-42 3l-11 19-11 1 4-10 6-17Z"/>
+{% endblock %}
+{% block surface %}<rect width="100%" height="100%" fill="url(#{{ p }}-paint)"/><rect width="100%" height="100%" fill="url(#{{ p }}-grain)" opacity=".43"/>{% endblock %}
+{% block detail %}<path d="M-19-9q12 10 38 0m-36 16q8 8 22 7 9 0 14-5" fill="none" stroke="#edcb92" stroke-width="2"/><path d="M-5-11q9-7 14 1-4 8-13 11-4-2-1-11Z" fill="#9a574e" stroke="#6c5149"/>{% endblock %}
+{% block subject %}
+<path d="M24 158q52 37 119 1" stroke="#617163" stroke-width="12" fill="none" opacity=".43"/>
+<path d="M21 148q57 41 123 0l5 7q-64 44-132 1Zm23 3 8-21 7 2-3 23m67-1-7-21 7-2 12 20" fill="#985f50" stroke="#704848" stroke-width="1.8"/>
+<path d="M23 151q57 36 120 0m-96-4 8-13m78 17-7-12" fill="none" stroke="#e6b284" stroke-width="1.2"/>
+<use href="#{{ p }}-carving" fill="url(#{{ p }}-wood)" stroke="#704a47" stroke-width="1.75"/><use href="#{{ p }}-carving" fill="url(#{{ p }}-grain)"/>
+<path d="M49 91q-17-4-20-11m61 5q17-27 28-36l3 13-10 20m22-29-6-11" stroke="#6f584d" fill="none" stroke-width="1.7"/>
+<path d="M58 79q21-4 37 4l-5 20-27-5-6-10Z" fill="#87495b" stroke="#5d494e" stroke-width="1.6"/>
+<path d="M62 85q15-3 29 2m-28 6 26 6m14-19 4 27m23-57-7 13 14 11" fill="none" stroke="#f0cea1" stroke-width="1.25"/>
+<path d="M56 105q-7-7-11-3m54-4q8-5 12 0m-65 19-3 5m91 8 4 4m-16-71 16 4" fill="none" stroke="#a96d52" stroke-width="1.2"/>
+<circle cx="129" cy="61" r="1.9" fill="#4d3b41"/><path d="M141 72l4 1" stroke="#5e3d43"/>
+<path d="M28 64q15-8 31 1m110 29-8 8m-8-2 2 5M78 62l12-3" fill="none" stroke="#ded7ae" stroke-width="1.4" stroke-linecap="round"/>
+{% endblock %}
+{% block inscription %}<path d="M-25-8q2-6 9-8h32q7 2 9 8v20q-4 5-14 5h-22q-10 0-14-5Z" fill="#e2b580" stroke="#79524c" stroke-width="1.4"/><path d="M-25-8q2-6 9-8h32q7 2 9 8v20q-4 5-14 5h-22q-10 0-14-5Z" fill="url(#{{ p }}-grain)"/><circle cx="-21" cy=".5" r="1.25" fill="#76544a"/><circle cx="21" cy=".5" r="1.25" fill="#76544a"/><text class="studio-day-number" y="10" text-anchor="middle" font-size="32" font-family="Georgia,serif" font-weight="bold" fill="#503642">{{ day }}</text>{% endblock %}

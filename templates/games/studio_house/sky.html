@@ -1,0 +1,79 @@
+<div class="house-atmosphere" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" class="house-sky" viewBox="0 0 1920 700" preserveAspectRatio="xMidYMin slice">
+        <defs>
+            <pattern id="studio-sky-small-stars" width="367" height="233" patternUnits="userSpaceOnUse" patternTransform="rotate(-11)">
+                <g fill="#f3dfba" opacity=".72">
+                    <circle cx="17" cy="16" r=".8"/><circle cx="90" cy="68" r="1"/><circle cx="183" cy="31" r="1.2"/>
+                    <circle cx="262" cy="82" r=".9"/><circle cx="327" cy="15" r=".65"/><circle cx="318" cy="134" r=".95"/>
+                    <circle cx="216" cy="189" r="1.2"/><circle cx="44" cy="174" r=".76"/><circle cx="162" cy="117" r=".81"/>
+                    <circle cx="123" cy="210" r=".74"/><circle cx="346" cy="206" r="1.05"/><circle cx="241" cy="116" r=".65"/>
+                </g>
+                <path d="M73 125v4m-2-2h4m214-66v5m-2-2.5h4M14 91v3m-1.5-1.5h3" stroke="#bbd2de" opacity=".55" stroke-width=".8"/>
+            </pattern>
+            <radialGradient id="studio-sky-star-glow">
+                <stop stop-color="#ffecd0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd2aa" stop-opacity="0"/>
+            </radialGradient>
+            <g id="studio-sky-bright-star">
+                <circle r="13" fill="url(#studio-sky-star-glow)" opacity=".37"/>
+                <path d="M0-7Q1-1 6 0 1 1 0 7-1 1-6 0-1-1 0-7Z" fill="#fff1d6"/>
+                <circle r="1.66" fill="#fff7e5"/>
+            </g>
+            <radialGradient id="studio-sky-cloud-shade">
+                <stop stop-color="#9897ad" stop-opacity=".31"/><stop offset="1" stop-color="#a4b0c2" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="studio-sky-meteor" x2="1" y2="1">
+                <stop stop-color="#cfdeee" stop-opacity="0"/><stop offset="1" stop-color="#fff1cf"/>
+            </linearGradient>
+        </defs>
+
+        <path d="M0 0H1920V700H0Z" fill="url(#studio-sky-small-stars)"/>
+        <g>
+            <use class="house-motion house-star" href="#studio-sky-bright-star" x="237" y="149"/>
+            <use class="house-motion house-star" href="#studio-sky-bright-star" x="435" y="106"/>
+            <use class="house-motion house-star" href="#studio-sky-bright-star" x="601" y="217"/>
+            <use class="house-motion house-star" href="#studio-sky-bright-star" x="766" y="207"/>
+            <use class="house-motion house-star" href="#studio-sky-bright-star" x="1092" y="158"/>
+            <use class="house-motion house-star" href="#studio-sky-bright-star" x="1195" y="245"/>
+            <use class="house-motion house-star" href="#studio-sky-bright-star" x="1397" y="132"/>
+            <use class="house-motion house-star" href="#studio-sky-bright-star" x="1641" y="257"/>
+            <use class="house-motion house-star" href="#studio-sky-bright-star" x="1850" y="101"/>
+        </g>
+
+        <g fill="url(#studio-sky-cloud-shade)">
+            <path class="house-motion house-cloud" d="M-73 343q96-56 210-48 59-46 162-30 41 9 67 23 142-7 220 47-101 5-175 10-162 38-302 9-109 10-182-11Z"/>
+            <path class="house-motion house-cloud house-cloud--high" d="M1134 181q72-26 142-20 46-24 117-17 36 3 69 15 129-8 224 22-108 15-219 12-125 23-246 6-58-4-87-18Z"/>
+            <path class="house-motion house-cloud house-cloud--low" d="M1207 406q73-36 188-35 55-35 131-29 44 4 79 19 93-10 159 7 90 6 195 37-97 12-219 11-152 32-329 5-106 10-204-15Z"/>
+        </g>
+
+        <g transform="translate(496 141)">
+            <path class="house-motion house-meteor" d="M0 0q45 19 105 61l-2 2Q51 27 0 0Z" fill="url(#studio-sky-meteor)"/>
+        </g>
+        <g transform="translate(1268 113)">
+            <path class="house-motion house-meteor house-meteor--late" d="M0 0q52 23 125 74l-2 2Q64 36 0 0Z" fill="url(#studio-sky-meteor)"/>
+        </g>
+    </svg>
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="house-moon" viewBox="0 0 192 192">
+        <defs>
+            <radialGradient id="studio-sky-moon-halo">
+                <stop stop-color="#ffe6c1" stop-opacity=".54"/><stop offset=".43" stop-color="#f3d6bf" stop-opacity=".22"/>
+                <stop offset="1" stop-color="#ddcbd5" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="studio-sky-moon-light" cx=".37" cy=".34" r=".71">
+                <stop stop-color="#fff3d5"/><stop offset=".71" stop-color="#f5dbb4"/><stop offset="1" stop-color="#c8adad"/>
+            </radialGradient>
+        </defs>
+        <circle cx="96" cy="96" r="96" fill="url(#studio-sky-moon-halo)"/>
+        <circle id="studio-sky-moon" cx="96" cy="96" r="40" fill="url(#studio-sky-moon-light)"/>
+        <g fill="#ab8294" opacity=".24">
+            <path d="M107 62q19 5 26 23l-11 4-10-7-12 1-5-10Z"/>
+            <path d="M117 97q10-9 17 4a40 40 0 0 1-35 34l1-12 8-6-3-8Z"/>
+            <path d="M72 83q11-12 16 2l-8 6-9 2-4-4Z"/>
+            <circle cx="91" cy="99" r="4.6"/><circle cx="82" cy="117" r="3.4"/>
+        </g>
+        <path d="M71 70q20-16 38-11M64 107l3 6" stroke="#fff3df" stroke-linecap="round" fill="none" opacity=".57"/>
+    </svg>
+
+    <div class="house-snow-layer house-snow-layer--far"></div>
+    <div class="house-snow-layer house-snow-layer--middle"></div>
+</div>

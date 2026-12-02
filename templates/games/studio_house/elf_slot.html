@@ -1,0 +1,7 @@
+{% load story_figures %}
+{# Le décor qui suit le point d’ancrage masque une partie du dessin par ordre de peinture SVG. #}
+{% if show_story_figures %}
+<g id="studio-house-elf-{{ name }}" data-elf-slot="{{ name }}" transform="{{ transform }}">
+    {% if figure %}{% story_figure figure scale %}{% endif %}
+</g>
+{% endif %}

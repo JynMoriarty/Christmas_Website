@@ -1,0 +1,29 @@
+{% extends "games/studio_artwork/face.svg" %}
+{% block definitions %}
+<radialGradient id="{{ p }}-plaza" cx=".45" cy=".54" r=".74"><stop stop-color="#e4eee4"/><stop offset=".63" stop-color="#88a3ab"/><stop offset="1" stop-color="#41667d"/></radialGradient>
+<linearGradient id="{{ p }}-drifts" x2=".65" y2="1"><stop stop-color="#fff5de"/><stop offset="1" stop-color="#aabdc6"/></linearGradient>
+<pattern id="{{ p }}-footprints" width="48" height="31" patternUnits="userSpaceOnUse"><path d="M5 8l3-1m14 16 2-1m19-17 1-1" fill="none" stroke="#344f69" stroke-width=".62" opacity=".29"/></pattern>
+<g id="{{ p }}-facade">
+  <path d="M0-25 31-27v31H0Z" fill="currentColor" stroke="#4b5158"/>
+  <path d="M31-27 43-33v28L31 4Z" fill="#547680" stroke="#4b5158"/>
+  <path d="M-5-23 14-49l24 24-6 4-18-20L0-21Z" fill="#efeee3" stroke="#9dafb5"/>
+  <path d="m14-49 16-8 19 20-12 12Z" fill="url(#{{ p }}-drifts)" stroke="#9dafb5"/>
+  <path d="m20-48 12-5m-6 11 11-6m-8 11 12-6m-7 12 12-8" stroke="#a59c9a" fill="none" stroke-width=".65"/>
+  <path d="M5-17h7v9H5Zm13 0h7v9h-7Zm-7 9h8V4h-8Z" fill="#fac375" stroke="#695865" stroke-width="1.1"/>
+  <path d="M8.5-17v9m13-9v9M0-5h10m10 0h10M8-20h19" fill="none" stroke="#606277" stroke-width=".65"/>
+</g>
+{% endblock %}
+{% block surface %}<rect width="100%" height="100%" fill="url(#{{ p }}-plaza)"/><rect width="100%" height="100%" fill="url(#{{ p }}-footprints)"/>{% endblock %}
+{% block detail %}<path d="M0 18v-26m-5 8 2-9h6l2 9Z" stroke="#416173" stroke-width="1.8" fill="#ffc47d"/><path d="M-10 19h20m-16-28 6-5 6 5" fill="none" stroke="#dfebde" stroke-width="1.6"/>{% endblock %}
+{% block subject %}
+<path d="M26 69 105 44 181 84 173 144 96 177 19 131Z" fill="#4d6678" opacity=".64"/>
+<path d="M19 79 103 49l77 35-5 45-77 34-78-40Z" fill="url(#{{ p }}-drifts)" stroke="#d8e0d8" stroke-width="1.8"/>
+<path d="M21 114 93 139l81-40m-107 52 23-37 36-49M42 77l37 20" fill="none" stroke="#b29e91" stroke-width="8" opacity=".65"/>
+<path d="M25 116 94 140l67-34m-91 42 22-36 31-43" fill="none" stroke="#f3ead6" stroke-width="2" stroke-dasharray="3 4"/>
+<use href="#{{ p }}-facade" transform="translate(44 112) scale(.92)" color="#ab786b"/><use href="#{{ p }}-facade" transform="translate(82 90) scale(.68)" color="#dfab80"/>
+<use href="#{{ p }}-facade" transform="translate(118 108) scale(.9)" color="#7d9b8a"/><use href="#{{ p }}-facade" transform="translate(109 141) scale(.69)" color="#a5798a"/>
+<path d="M46 145 53 126l-4 16h4l-4 5 6-2-3 5H39Zm110-11 7-21 2 11 5 6-4-1 6 7Z" fill="#547568"/>
+<path d="M32 130h22m87 13h13m-79-11 14 6m-8 13 20 7" stroke="#fff3dc" fill="none" stroke-width="1.5" stroke-linecap="round"/>
+<use href="#{{ p }}-detail" transform="translate(91 126) scale(.52)"/><use href="#{{ p }}-detail" transform="translate(151 114) scale(.43)"/>
+{% endblock %}
+{% block inscription %}<path d="M-25-13Q0-21 25-13l-5 28q-20-5-40 0Z" fill="#314e61" stroke="#fbdfac" stroke-width="1.4"/><path d="M-19-13l-1 6m38-6 1 6" stroke="#f3bc73"/><text class="studio-day-number" y="9" text-anchor="middle" font-size="30" font-family="Georgia,serif" fill="#ffecc4">{{ day }}</text>{% endblock %}

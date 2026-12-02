@@ -1,0 +1,25 @@
+{% extends "games/studio_artwork/face.svg" %}
+{% block definitions %}
+<linearGradient id="{{ p }}-paper" x2=".82" y2="1"><stop stop-color="#eed9a8"/><stop offset=".46" stop-color="#be986a"/><stop offset="1" stop-color="#8f6450"/></linearGradient>
+<linearGradient id="{{ p }}-bronze" x2="1" y2=".25"><stop stop-color="#513327"/><stop offset=".28" stop-color="#d3a06a"/><stop offset=".44" stop-color="#f0cd93"/><stop offset=".62" stop-color="#a46a43"/><stop offset="1" stop-color="#53312a"/></linearGradient>
+<pattern id="{{ p }}-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M1 0v5" stroke="#512f2a" stroke-width=".55" opacity=".5"/></pattern>
+<g id="{{ p }}-bell">
+  <path d="M-30 37q16-18 16-49 1-19 14-22 15 2 15 22 0 31 16 49Z" fill="url(#{{ p }}-bronze)" stroke="#4b2c27" stroke-width="1.8"/>
+  <path d="M-30 37q16-18 16-49 1-19 14-22 15 2 15 22 0 31 16 49Z" fill="url(#{{ p }}-hatch)"/>
+  <path d="M-30 37Q0 26 31 37L29 43Q0 51-29 43Z" fill="#6a422c" stroke="#442c24" stroke-width="1.3"/>
+  <path d="M-29 36Q0 29 29 36M-22 24q22-7 44 0m-37-12q14-4 30 0m-25-33q11-6 20 0M-26 40Q0 34 26 40" fill="none" stroke="#f4d396" stroke-width="1.05"/>
+  <path d="M-5 10q-9-5-5-10 4-6 11 3 7-9 11-3 3 5-7 11M0-15V10m-8-21 8 5 8-5" fill="none" stroke="#6c432f" stroke-width="1.2"/>
+  <path d="M-4 42q-4 8 4 10 8-2 4-10" fill="#9b613a" stroke="#4d322a"/>
+</g>
+{% endblock %}
+{% block surface %}<rect width="100%" height="100%" fill="url(#{{ p }}-paper)"/><rect width="100%" height="100%" fill="url(#{{ p }}-hatch)" opacity=".51"/>{% endblock %}
+{% block detail %}<path d="M-24 9q19-23 37-14 11 5 6 11-4 6-11 2m-27-5-3-10q10 1 12 8m5-1 4-11q7 4 6 10" fill="none" stroke="#6d4936" stroke-width="1.5"/>{% endblock %}
+{% block subject %}
+<path d="M15 44V16h44m78 0h49v24M15 154v28h34m103 0h34v-28" fill="none" stroke="#664231" stroke-width="1.3"/>
+<path d="M25 49q8-24 35-22m84 0q23 5 30 20m-141 104q7 12 22 15" fill="none" stroke="#85543a" stroke-width="1.1" stroke-dasharray="1 2"/>
+<use href="#{{ p }}-bell" transform="translate(113 88) rotate(21) scale(.91)"/><use href="#{{ p }}-bell" transform="translate(64 101) rotate(-20) scale(1.1)"/>
+<path d="M91 54q-36-3-39-20-2-16 14-9 11 5 25 26 9-27 27-28 15-2 11 12-5 18-34 21 14 7 22 21l-14-4-3 11-9-27-18 21-2-11-13 4q15-13 33-17Z" fill="#642b36" stroke="#542936" stroke-width="1.2"/>
+<path d="M60 31q15 3 29 19m6 1q14-18 25-21m-30 24 5-2" fill="none" stroke="#d69a7d" stroke-width="1.65"/>
+<use href="#{{ p }}-detail" transform="translate(63 165) rotate(12)"/>
+{% endblock %}
+{% block inscription %}<path d="M-26-2q5-16 22-17 15-2 24 8m-43 15Q-19 16 0 18q14 0 24-13" fill="none" stroke="#684732" stroke-width="1"/><path d="M-28-4h5m45 9h6" stroke="#654734"/><text class="studio-day-number" y="9" text-anchor="middle" font-size="33" font-family="Georgia,serif" font-style="italic" fill="#3c2328" stroke="#e5c88f" stroke-width=".7" paint-order="stroke">{{ day }}</text>{% endblock %}

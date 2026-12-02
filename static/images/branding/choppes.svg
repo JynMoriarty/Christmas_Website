@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 88">
+  <defs><g id="mug" stroke-linejoin="round"><path d="M-16-10h-10q-7 0-7 9v15q0 8 8 8h9" fill="none" stroke="#c9a45c" stroke-width="5"/><rect x="-17" y="-23" width="34" height="58" rx="5" fill="#d6a34f" stroke="#e8d19c" stroke-width="2"/><path d="M-9-10v35M0-10v35M9-10v35" stroke="#f8dc96" stroke-width="3" stroke-linecap="round"/><path d="M-17-17q-10-8 0-15 6-8 14-2 10-8 18 1 10 2 4 13-5 7-12 2-8 6-14 0-6 5-10 1Z" fill="#fff4dc" stroke="#c9a45c" stroke-width="1.5"/></g></defs>
+  <use href="#mug" transform="translate(38 47) rotate(23)"/><use href="#mug" transform="translate(82 47) rotate(-23) scale(-1 1)"/>
+  <path d="M60 4v9M47 7l5 8M73 7l-5 8" stroke="#e8d19c" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

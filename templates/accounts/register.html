@@ -1,10 +1,12 @@
 
 {% extends "accounts/auth_base.html" %}
+{% load story_figures %}
 
 {% block title %}Inscription | {% endblock %}
 {% block theme %}auth-page--register{% endblock %}
 {% block heading %}Votre invitation{% endblock %}
 {% block subtitle %}Rejoignez les festivités de Noël.{% endblock %}
+{% block invitation_detail %}{% visible_story_figure "register" %}{% endblock %}
 
 {% block content %}
     {% if registration_open %}

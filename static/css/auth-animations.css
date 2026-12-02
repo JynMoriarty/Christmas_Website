@@ -1,3 +1,9 @@
+.site-theme:has(.site-motion-toggle input:checked),
+.auth-page:has(.auth-motion-toggle input:checked),
+:root[data-motion-paused] {
+    --site-motion-state: paused;
+}
+
 .auth-decoration {
     position: absolute;
     z-index: -1;
@@ -31,8 +37,11 @@
     fill: var(--champagne);
     stroke: var(--gold);
     stroke-width: 0.5;
-    opacity: 0.7;
-    animation: auth-light var(--duration) ease-in-out calc(var(--delay) + var(--offset, 0s)) infinite;
+    opacity: 0.78;
+}
+
+.auth-lights circle:nth-child(3n + 1) {
+    animation: auth-light calc(var(--duration) * 1.8) ease-in-out calc(var(--delay) + var(--offset, 0s)) infinite;
 }
 
 .auth-poinsettia {
@@ -55,7 +64,7 @@
     inline-size: clamp(2.75rem, var(--width), 5.5rem);
     block-size: auto;
     transform-origin: center top;
-    animation: auth-sway var(--duration) ease-in-out var(--delay) infinite;
+    animation: auth-sway calc(var(--duration) * 1.55) ease-in-out var(--delay) infinite;
 }
 
 .auth-ornament > path {
@@ -91,7 +100,7 @@
     inset-block: 0;
     inline-size: var(--size);
     opacity: 0;
-    animation: auth-fall var(--duration) linear var(--delay) infinite;
+    animation: auth-fall calc(var(--duration) * 1.45) linear var(--delay) infinite;
 }
 
 .auth-snow > span::before {
@@ -119,41 +128,38 @@
     color: var(--gold);
     opacity: 0.45;
     font-size: clamp(0.7rem, 1.1vw, 1rem);
-    animation: auth-twinkle var(--duration) ease-in-out var(--delay) infinite;
+    animation: auth-twinkle calc(var(--duration) * 1.75) ease-in-out var(--delay) infinite;
 }
 
 @keyframes auth-light {
-    0%, 100% { opacity: 0.47; }
-    50% { opacity: 0.94; }
+    0%, 100% { opacity: 0.68; }
+    50% { opacity: 0.9; }
 }
 
 @keyframes auth-sway {
-    0%, 100% { transform: rotate(calc(-1 * var(--angle))); }
-    50% { transform: rotate(var(--angle)); }
+    0%, 100% { transform: rotate(calc(-.45 * var(--angle))); }
+    50% { transform: rotate(calc(.45 * var(--angle))); }
 }
 
 @keyframes auth-fall {
     from { transform: translate(-8px, 0); opacity: 0; }
-    15% { opacity: 0.69; }
-    85% { opacity: 0.69; }
+    20%, 78% { opacity: 0.47; }
     to { transform: translate(var(--drift), 100%); opacity: 0; }
 }
 
 @keyframes auth-twinkle {
-    0%, 100% { opacity: 0.24; }
-    50% { opacity: 0.69; }
+    0%, 100% { opacity: 0.38; }
+    50% { opacity: 0.62; }
 }
 
-.auth-page:has(.auth-motion-toggle input:checked) .auth-decoration *,
-.site-theme:has(.site-motion-toggle input:checked) .auth-decoration * {
-    animation-play-state: paused;
+.auth-decoration :is(.auth-lights circle, .auth-ornament, .auth-snow > span, .auth-stars > span) {
+    animation-play-state: var(--site-motion-state, running);
 }
 
 @media (prefers-reduced-motion: reduce) {
     .auth-decoration :is(.auth-lights circle, .auth-ornament, .auth-snow > span, .auth-stars > span) {
         animation: none;
     }
-    .auth-snow, .auth-motion-toggle, .site-theme .site-motion-toggle { display: none; }
 }
 
 @media (max-width: 54rem) {
@@ -174,5 +180,5 @@
     .auth-poinsettia--left { inset-inline-start: 14%; }
     .auth-poinsettia--right { inset-inline-end: 13%; }
     .auth-gifts { inline-size: clamp(3rem, 14vw, 6rem); inset-block-end: 0.25rem; }
-    .auth-snow > span:nth-child(n+9), .auth-stars > span:nth-child(even) { display: none; }
+    .auth-snow > span:nth-child(n+7), .auth-stars > span:nth-child(even) { display: none; }
 }

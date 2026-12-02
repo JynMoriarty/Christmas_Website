@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 99.5">
+  <defs>
+    <path id="cane" d="M0 43V-38a12 12 0 0 1 24 0v9" fill="none"/>
+    <g id="striped-cane" stroke-linejoin="round">
+      <use href="#cane" stroke="#987344" stroke-width="16" stroke-linecap="round"/>
+      <use href="#cane" stroke="#fff4dc" stroke-width="12" stroke-linecap="round"/>
+      <use href="#cane" stroke="#a72c39" stroke-width="12" stroke-dasharray="8 10" stroke-linecap="butt"/>
+    </g>
+  </defs>
+  <use href="#striped-cane" transform="translate(60 60) rotate(43)"/>
+  <use href="#striped-cane" transform="translate(60 60) rotate(-43) scale(-1 1)"/>
+</svg>

@@ -1,10 +1,12 @@
 
 {% extends "accounts/auth_base.html" %}
+{% load story_figures %}
 
 {% block title %}Connexion | {% endblock %}
 {% block theme %}auth-page--login{% endblock %}
 {% block heading %}Bienvenue{% endblock %}
 {% block subtitle %}Retrouvez la magie de votre calendrier.{% endblock %}
+{% block invitation_detail %}{% visible_story_figure "login" %}{% endblock %}
 
 {% block content %}
     <form method="post" class="auth-form">

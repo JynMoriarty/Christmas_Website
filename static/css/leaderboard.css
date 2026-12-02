@@ -1,5 +1,6 @@
-.honour-page { max-width: 62rem; margin: 0 auto; }
-.honour-heading { text-align: center; margin-bottom: 1.5rem; }
+.honour-page { width: 100%; margin: 0 auto; }
+.honour-panel, .honour-back { max-width: 62rem; margin-inline: auto; }
+.honour-heading { text-align: left; margin-bottom: 1.5rem; }
 .honour-heading h1 { font: 400 clamp(1.9rem, 5vw, 3rem)/1.2 var(--font-serif); margin: .35rem 0; }
 .honour-heading p { margin: .3rem 0; }
 .honour-edition { color: var(--champagne); text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; }
@@ -46,3 +47,9 @@
     .honour-crown { width: 3rem; }
     .honour-place-1 .honour-crown { width: 3.6rem; }
 }
+
+.honour-heading .festive-title-icon { display: inline-block; width: clamp(3rem, 12vw, 5.5rem); height: auto; vertical-align: middle; margin-inline-end: .2em; }
+
+.honour-heading h1 { display: flex; align-items: baseline; gap: .55rem; }
+.honour-heading .festive-title-icon { flex: none; width: clamp(3rem, 10vw, 5rem); margin: 0; }
+.honour-heading .honour-divider { justify-content: flex-start; margin-inline: 0; }

@@ -1,0 +1,25 @@
+<defs>
+    <linearGradient id="{{ p }}-velvet" x2=".7" y2="1"><stop stop-color="#6eb7ad"/><stop offset=".47" stop-color="#347b81"/><stop offset="1" stop-color="#25495d"/></linearGradient>
+    <linearGradient id="{{ p }}-metal" x2=".55" y2="1"><stop stop-color="#fae6a9"/><stop offset=".36" stop-color="#e1b66d"/><stop offset=".73" stop-color="#a07555"/><stop offset="1" stop-color="#704653"/></linearGradient>
+</defs>
+<ellipse cx="54" cy="135" rx="38" ry="4" fill="#203346" opacity=".24"/>
+<path d="M27 112h45l-3 20-16 1-4-13-6 13H27Z" fill="#333f56" stroke="#253447" stroke-width="2"/>
+<path d="M32 125q-9 2-12 9 7 4 20 1l3-8m13 0 13-2q10 2 14 9-12 4-26 1" fill="#563b48" stroke="#343348" stroke-width="1.5"/>
+<path d="M19 76q17-16 38-14 20 2 24 17l-6 10-6-3 6 34q-26 7-55 0l10-28-9 4-11-8Z" fill="url(#{{ p }}-velvet)" stroke="#263b52" stroke-width="2.3"/>
+<path d="M29 82q20 13 40-1m-32 7-6 25m29-20 3 25m-32-8 27 3" fill="none" stroke="#b7c8a5" stroke-width="1.15" stroke-dasharray="2 2.6"/>
+<path d="M25 42q-10-3-10 4 0 9 13 15m42-17q13-7 15 2 0 9-12 16" fill="#cd917d" stroke="#65465a" stroke-width="1.45"/>
+<path d="M23 36q9-23 28-23 24-1 24 32 1 20-11 28-31 12-41-37Z" fill="#e1aa87" stroke="#694654" stroke-width="1.6"/>
+<path d="M23 42q-9-25 9-33 12-8 30-5 14 4 22 17-17-7-24 2 7 4 15 15-21-9-39 7Z" fill="url(#{{ p }}-velvet)" stroke="#2f4e61" stroke-width="2.15"/>
+<path d="M27 31q12-19 31-19m7 4 6 2m-43 21q12-8 24-8" fill="none" stroke="#d1ce9e" stroke-width="1.05"/>
+<circle cx="81" cy="21" r="4" fill="url(#{{ p }}-metal)" stroke="#685164"/>
+<path d="M33 48q4-4 9-2m12 0 9 1m-15 3-4 9 5 1m-8 6q10 4 17-4" fill="none" stroke="#6e4352" stroke-width="1.55" stroke-linecap="round"/>
+<g class="scene-motion scene-motion--blink" fill="#2a3145"><ellipse cx="39" cy="51" rx="2.25" ry="2.85"/><ellipse cx="59" cy="52" rx="2.1" ry="3"/></g>
+<circle cx="59" cy="52" r="8" fill="none" stroke="#ddb481" stroke-width="1.4"/><path d="M66 55l6 8" stroke="#ba9070"/>
+<g class="scene-motion scene-motion--wave">
+    <path d="m61 85 29-26 10 9-27 29Z" fill="url(#{{ p }}-metal)" stroke="#514459" stroke-width="1.55"/>
+    <path d="m83 65 10 9m-27 6 10 10m15-29 5 5 4-2" stroke="#88674f" fill="none" stroke-width="1.4"/>
+    <ellipse cx="94" cy="61" rx="9" ry="5" transform="rotate(39 94 61)" fill="#a8d1c1" stroke="#6d5660" stroke-width="1.35"/>
+</g>
+<path d="M75 65v18" stroke="#ebc189" stroke-width="1.7"/>
+<circle cx="81" cy="91" r="17" fill="#285767" stroke="#ecc98e" stroke-width="1.8"/><circle cx="81" cy="91" r="14" fill="none" stroke="#8dad9c" stroke-width=".7"/>
+<text class="scene-letter" x="81" y="100" font-size="26" fill="#fff2bb">{{ letter }}</text>

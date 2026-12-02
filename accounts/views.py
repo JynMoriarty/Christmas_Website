@@ -24,7 +24,7 @@ def current_edition():
         is_published=True, is_finalized=False, ends_at__gt=now,
     ).defer("board_design")
     return (
-        published.filter(starts_at__lte=now).first()
+        AdventCalendar.objects.running_at(now).defer("board_design").first()
         or published.filter(starts_at__gt=now).order_by("starts_at", "year").first()
     )
 
@@ -63,6 +63,7 @@ def archives_view(request):
     return render(request, "accounts/archives.html", {"editions": editions})
 
 
+@never_cache
 @sensitive_post_parameters("invitation_code", "password1", "password2")
 @require_http_methods(["GET", "POST"])
 def register_view(request):

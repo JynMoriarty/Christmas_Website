@@ -1,0 +1,45 @@
+<g id="studio-house-facade">
+    <defs>
+        <g id="studio-house-side-bay">
+            <path d="M79 513V459l42-63 42 63v54Z" fill="url(#studio-house-enamel)" stroke="#33222b" stroke-width="3"/>
+            <path d="M65 461q24-19 51-70l5-11 5 11q27 50 51 70l-12 8q-24-18-44-59-20 41-44 59Z" fill="url(#studio-house-trim)" stroke="#33222b" stroke-width="2"/>
+            <path d="M69 452q32-32 47-67 2-8 7-7 6 9 9 18 18 35 44 57l-9 1q-28-17-46-60-18 43-43 59Z" fill="url(#studio-house-snow)"/>
+            <path d="M74 476h94v636H74Z" fill="url(#studio-house-wood)" stroke="#331f28" stroke-width="4"/>
+            <path d="M75 476h93v636H75Z" fill="url(#studio-house-grain)"/>
+            <path d="M83 483v600m76-600v600M89 508h65m-65 293h65m-65 242h65" stroke="#ad7257" stroke-width="2" fill="none"/>
+            <g id="studio-house-bay-window">
+                <ellipse cx="121" cy="509" rx="69" ry="72" fill="url(#studio-house-glow)"/>
+                <path d="M93 561v-50q0-34 28-49 28 15 28 49v50Z" fill="#2c2027" stroke="#b47f5d" stroke-width="4"/>
+                <path class="house-motion house-window-light" d="M100 553v-41q0-28 21-41 21 13 21 41v41Z" fill="url(#studio-house-glass)" stroke="#d9a36c" stroke-width="2"/>
+                <path d="M121 474v79m-21-40h42m-42 20h42m-42-21 21-25 21 25" fill="none" stroke="#633f42" stroke-width="2"/>
+                <path d="M88 555h66v7H88Z" fill="url(#studio-house-trim)" stroke="#532e35" stroke-width="2"/>
+            </g>
+            <use href="#studio-house-bay-window" y="241" style="--window-delay: -4.5s"/>
+            <use href="#studio-house-bay-window" y="472" style="--window-period: 14s; --window-delay: -7.3s"/>
+            <path d="M75 582h93m-93 12h93m-93 228h93m-93 12h93m-93 219h93" fill="none" stroke="#d19b6e" stroke-width="2"/>
+            <use href="#studio-house-scroll" transform="translate(102 613) scale(.75)"/>
+            <use href="#studio-house-scroll" transform="translate(141 842) scale(-.75 .75)"/>
+        </g>
+        <g id="studio-house-pilaster">
+            <path d="M-26 0h52l-3 25-6 8v756l8 20h-50l8-20V33l-6-8Z" fill="url(#studio-house-wood)" stroke="#2d1e27" stroke-width="3"/>
+            <path d="M-15 37h30v744h-30Z" fill="url(#studio-house-enamel)" stroke="#1f2f31" stroke-width="2"/>
+            <path d="M-11 40v736m5-731v726m12-726v726m5-731v736" stroke="#8c786c" fill="none"/>
+            <path d="M0 62v698M-17 33h34m-39-12h44m-44 768h44m-47 14h50" stroke="#cf9368" fill="none" stroke-width="2"/>
+            <path d="M-24 5h48v14h-48ZM-22 790h44v9h-44Z" fill="url(#studio-house-trim)" stroke="#6c4544"/>
+            <path d="M0 45l6 8-6 9-6-9Zm0 714 6 8-6 9-6-9Z" fill="#b88863"/>
+        </g>
+    </defs>
+
+    <path d="M101 305H1459L1442 1144H118Z" fill="#21202b" opacity=".53"/>
+    <path d="M131 303H1429V1142H131Z" fill="url(#studio-house-wood)" stroke="#281c28" stroke-width="8"/>
+    <path d="M131 303H1429V1142H131Z" fill="url(#studio-house-grain)"/>
+    <use href="#studio-house-side-bay"/>
+    <use href="#studio-house-side-bay" transform="translate(1560) scale(-1 1)" style="--window-period: 12s; --window-delay: -3.8s"/>
+
+    <!-- La feuillure demeure derrière les cases HTML, dont la boîte commence en (180, 328). -->
+    <path d="M173 321H1387V1135H173Z" fill="#302022" stroke="#1f1923" stroke-width="7"/>
+    <path d="M142 318H181M1379 318H1418M142 1127H181m1198 0h39" fill="none" stroke="#d9a375" stroke-width="3"/>
+    {% include "games/studio_house/elf_slot.html" with name="pilaster" transform="translate(1430 706)" show_story_figures=show_story_figures only %}
+    <use href="#studio-house-pilaster" transform="translate(160 320)"/>
+    <use href="#studio-house-pilaster" transform="translate(1400 320)"/>
+</g>

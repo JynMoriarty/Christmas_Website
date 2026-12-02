@@ -1,0 +1,23 @@
+{% extends "games/studio_artwork/face.svg" %}
+{% block definitions %}
+<pattern id="{{ p }}-plaid" width="58" height="58" patternUnits="userSpaceOnUse">
+  <rect width="58" height="58" fill="#60293a"/>
+  <path d="M8 0v58m36-58v58" stroke="#3f3549" stroke-width="15"/><path d="M0 8h58M0 44h58" stroke="#304650" stroke-width="15" opacity=".74"/>
+  <path d="M21 0v58m10-58v58M0 21h58M0 31h58" stroke="#a65e70" stroke-width="1.6"/><path d="M26 0v58M0 26h58" stroke="#eeb989" stroke-width="1.15"/>
+  <path d="M1 0v58m53-58v58M0 1h58M0 54h58" stroke="#271d38" stroke-width="2.4" opacity=".9"/>
+</pattern>
+<pattern id="{{ p }}-weft" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .7h4m-4 1.9h4" stroke="#efd0ac" stroke-width=".46" opacity=".24"/><path d="M1 0v4m2-4v4" stroke="#170f22" stroke-width=".69" opacity=".5"/></pattern>
+<linearGradient id="{{ p }}-cloth" x2=".95" y2=".23"><stop stop-color="#efdab1"/><stop offset=".46" stop-color="#e8c7a4"/><stop offset="1" stop-color="#b8907e"/></linearGradient>
+{% endblock %}
+{% block surface %}<rect width="100%" height="100%" fill="url(#{{ p }}-plaid)"/><rect width="100%" height="100%" fill="url(#{{ p }}-weft)"/>{% endblock %}
+{% block detail %}<path d="M-22-7q17 8 44-6m-44 10q17 8 44-6m-44 10q17 8 44-6m-44 10q17 8 44-6" fill="none" stroke="#d4a984" stroke-width="1.1" opacity=".74" stroke-dasharray="2 2.5"/>{% endblock %}
+{% block subject %}
+<path d="M-10 141q66-45 110-41 48 2 108-40" fill="none" stroke="#291b30" stroke-width="30" opacity=".29"/>
+<path d="M-10 128q66-45 110-41 48 2 108-40" fill="none" stroke="#f2c5a7" stroke-width="12" opacity=".12"/>
+<path d="M43 84q1-10 9-11l95-3q5 1 6 10l5 42-10 9-96 3-14-9Z" fill="#211a31" opacity=".72"/>
+<path d="M39 83q3-9 11-11l94-4q8 2 9 11l2 43-10 7-96 2-12-8Z" fill="url(#{{ p }}-cloth)" stroke="#5d3d52" stroke-width="1.3"/>
+<path d="M39 83q3-9 11-11l94-4q8 2 9 11l2 43-10 7-96 2-12-8Z" fill="url(#{{ p }}-weft)"/>
+<path d="M46 83q2-5 7-6l89-4 6 6 2 41-6 4-93 2-9-5Z" stroke="#735269" stroke-width="1.6" stroke-dasharray="2 2.6" fill="none"/>
+<path d="m58 97 5-9 5 8-5 8Zm74 1 5-9 5 8-5 8Z" fill="#795367"/><path d="M49 121l6 1m92-43-4-3" stroke="#f5e5c4"/>
+{% endblock %}
+{% block inscription %}<text class="studio-day-number" y="9" text-anchor="middle" font-size="35" font-family="'Courier New',monospace" font-weight="bold" fill="#553148" stroke="#774155" stroke-width=".6" stroke-dasharray="1 1.5">{{ day }}</text>{% endblock %}

@@ -1,11 +1,11 @@
 {% extends "accounts/auth_base.html" %}
+{% load story_figures %}
 
 {% block title %}Conditions générales d'utilisation | {% endblock %}
 {% block theme %}auth-page--terms{% endblock %}
 {% block heading %}Conditions générales d'utilisation{% endblock %}
 {% block subtitle %}Règlement officiel du Haut Conseil des Lutins{% endblock %}
 {% block decorations %}{% endblock %}
-{% block motion_control %}{% endblock %}
 {% block terms_link %}{% endblock %}
 {% block alternate %}<a href="{% url 'home' %}">Retour à l'accueil</a>{% endblock %}
 
@@ -64,6 +64,7 @@
             <p>Fait au pôle Nord, sous l'autorité suprême du Haut Conseil des Lutins.</p>
             <p><strong>Joyeux Noël à tous !</strong></p>
             <p><em>La direction d'AF CHRISTMAS GAMES</em></p>
+            {% visible_story_figure "terms" %}
         </div>
     </article>
 {% endblock %}

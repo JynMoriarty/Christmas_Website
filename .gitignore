@@ -49,3 +49,8 @@ tmp/
 # OS
 .DS_Store
 Thumbs.db
+
+# Rapports de tests locaux
+/rapport-tests.txt
+
+rapport-tests*.txt

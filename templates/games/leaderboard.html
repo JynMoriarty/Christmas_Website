@@ -1,14 +1,16 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static story_figures %}
 {% block title %}Classement · {{ calendar.year }}{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/leaderboard.css' %}">{% endblock %}
 {% block content %}
 <section class="honour-page">
     <header class="honour-heading">
-        <p class="honour-edition">Édition {{ calendar.year }}</p>
-        <h1>Tableau d’honneur</h1>
-        <p>{{ calendar.title }}</p>
-        <span class="honour-divider" aria-hidden="true">✦</span>
+        <div>
+            <p class="honour-edition">Édition {{ calendar.year }}</p>
+            <h1>Classement <img class="festive-title-icon" src="{% static 'images/branding/candy-heraldry.svg' %}" alt="" width="88" height="88"></h1>
+            <p>{{ calendar.title }}</p>
+            <span class="honour-divider" aria-hidden="true">✦</span>
+        </div>
     </header>
     <div class="honour-panel">
         <div class="honour-stats">
@@ -38,6 +40,7 @@
             {% endfor %}
         </ol>
         {% endif %}
+        <div class="scene-ledge scene-ledge--ranking">{% visible_story_figure "ranking" calendar %}</div>
         <table class="leaderboard honour-table">
             <caption>Classement complet</caption>
             <thead><tr><th scope="col">Rang</th><th scope="col">Pseudo</th><th scope="col">Score</th></tr></thead>

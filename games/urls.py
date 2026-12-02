@@ -1,12 +1,16 @@
 from django.urls import path
 
 from . import views
+from .artwork_studio import artwork_studio, figure_gallery, house_preview
 
 
 app_name = "games"
 
 
 urlpatterns = [
+    path("studio/", artwork_studio, name="artwork_studio"),
+    path("studio/house/", house_preview, name="artwork_studio_house"),
+    path("studio/figures/", figure_gallery, name="artwork_studio_figures"),
 
     path(
         "preview/",

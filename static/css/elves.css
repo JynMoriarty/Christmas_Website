@@ -1,0 +1,163 @@
+.scene-figure {
+    pointer-events: none;
+}
+
+svg.scene-figure {
+    display: block;
+    inline-size: var(--figure-width, clamp(3.65rem, 8vw, 5rem));
+    max-inline-size: 100%;
+    block-size: auto;
+    flex: none;
+}
+
+.scene-letter {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+.scene-heading:has(> .scene-figure) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .65rem;
+    align-items: center;
+}
+
+.auth-brand:has(> .scene-figure) {
+    position: relative;
+    min-block-size: 3.75rem;
+    padding-inline: 3.1rem;
+    --figure-width: clamp(3.45rem, 10vw, 4.1rem);
+}
+
+.auth-brand > .scene-figure {
+    position: absolute;
+    inset-block-start: .45rem;
+    inset-inline-end: 0;
+}
+
+.auth-page--register .auth-brand > .scene-figure {
+    inset-block-start: .65rem;
+    inset-inline: -.25rem auto;
+    --figure-width: clamp(3.45rem, 8vw, 3.85rem);
+}
+
+.auth-terms-signature .scene-figure { margin: .25rem clamp(.5rem, 10%, 4.5rem) .35rem auto; }
+
+.puzzle-intro > .scene-figure { align-self: end; --figure-width: clamp(3.65rem, 7vw, 4.6rem); }
+
+.scene-ledge { display: none; }
+
+:is(.scene-ledge, .scene-ledge--shop):has(> .scene-figure) {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: .75rem;
+}
+
+:is(.scene-ledge, .scene-ledge--shop) > .scene-figure {
+    margin-block-end: -.4rem;
+}
+
+.scene-ledge--ranking:has(> .scene-figure) {
+    margin-inline-start: auto;
+    max-inline-size: 10rem;
+    border-block-end: 1px solid #b99859;
+}
+
+.scene-ledge--trophies:has(> .scene-figure) {
+    justify-content: flex-start;
+    margin-block-end: .5rem;
+    border-block-end: 1px solid #b99859;
+}
+
+.scene-ledge--archives:has(> .scene-figure) {
+    inline-size: min(100%, 8.5rem);
+    margin-inline-start: auto;
+    border-block-end: 1px solid #a88354;
+    --figure-width: clamp(3.65rem, 7vw, 4.15rem);
+}
+
+.scene-ledge--shop:has(> .scene-figure) {
+    justify-content: space-between;
+    margin-block-end: .75rem;
+    border-block-end: 1px solid #b99859;
+}
+
+.scene-figure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+    margin: 1.35rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.scene-figure-grid > li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: .45rem;
+    padding: 1.15rem .75rem;
+    border: 1px solid #c19b63;
+    border-radius: .4rem;
+    background: radial-gradient(ellipse at 50% 35%, #f9eed8, #e2c8a5);
+    color: #48252e;
+    text-align: center;
+    --figure-width: 7rem;
+}
+
+.scene-figure-grid :is(h2, p) { margin: 0; }
+.scene-figure-grid h2 { font-size: .95rem; }
+.scene-figure-grid p { font-size: .9rem; }
+
+.scene-motion {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: var(--figure-motion) calc(var(--figure-period, 8s) * 1.6) ease-in-out infinite var(--figure-delay, 0s);
+    animation-play-state: var(--site-motion-state, running);
+}
+
+.scene-motion--blink { --figure-motion: scene-blink; }
+.scene-motion--cap { --figure-motion: scene-cap; transform-origin: 50% 90%; }
+.scene-motion--swing { --figure-motion: scene-swing; transform-origin: center top; }
+.scene-motion--breathe { --figure-motion: scene-breathe; transform-origin: center bottom; }
+.scene-motion--wave { --figure-motion: scene-wave; transform-origin: 25% 85%; }
+.scene-motion--ribbon { --figure-motion: scene-ribbon; transform-origin: 15% 25%; }
+
+@keyframes scene-blink {
+    0%, 72%, 75%, 100% { transform: scaleY(1); }
+    73.5% { transform: scaleY(.18); }
+}
+
+@keyframes scene-cap {
+    0%, 100% { transform: rotate(-.55deg); }
+    44% { transform: rotate(.85deg); }
+    68% { transform: rotate(.2deg); }
+}
+
+@keyframes scene-swing {
+    0%, 100% { transform: rotate(-.8deg); }
+    47% { transform: rotate(1.25deg); }
+}
+
+@keyframes scene-breathe {
+    0%, 100% { transform: scaleY(1); }
+    43% { transform: scaleY(1.009); }
+}
+
+@keyframes scene-wave {
+    0%, 29%, 76%, 100% { transform: rotate(0); }
+    41%, 62% { transform: rotate(-1.8deg); }
+    51% { transform: rotate(1deg); }
+}
+
+@keyframes scene-ribbon {
+    0%, 100% { transform: rotate(-.65deg); }
+    36% { transform: rotate(1.5deg); }
+    73% { transform: rotate(.4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scene-motion { animation: none; }
+}

@@ -1,0 +1,25 @@
+{% extends "games/studio_artwork/face.svg" %}
+{% block definitions %}
+<linearGradient id="{{ p }}-walnut" x2=".9" y2="1"><stop stop-color="#49332f"/><stop offset=".38" stop-color="#7a5340"/><stop offset="1" stop-color="#3c2c32"/></linearGradient>
+<linearGradient id="{{ p }}-cut" x2="0" y2="1"><stop stop-color="#e0b680"/><stop offset=".34" stop-color="#bf885c"/><stop offset="1" stop-color="#7d5039"/></linearGradient>
+<pattern id="{{ p }}-annual-rings" width="61" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path d="M-5 7q28-7 48-2t28-2M-8 17q24-4 41 1 16 3 39-2M16 11q9-4 16 1-8 3-16-1Z" fill="none" stroke="#ddb992" stroke-width=".67" opacity=".32"/><path d="M-4 24q20-5 39-1t34 0" stroke="#352735" opacity=".52" fill="none"/></pattern>
+<g id="{{ p }}-scale"><path d="M-14-4Q0-14 14-4 11 2 0 8-11 2-14-4Z" fill="url(#{{ p }}-cut)" stroke="#482e2d" stroke-width="1.15"/><path d="M-11-4q11-6 22 0M-7-2q7-4 14 0M-5 1q6-2 10 0" stroke="#6f4d38" stroke-opacity=".64" stroke-width=".68" fill="none"/></g>
+<g id="{{ p }}-cone">
+  <path d="M0-42q-23 18-24 42 1 22 24 38 23-16 24-38 0-26-24-42Z" fill="#5d3a32" stroke="#d7ae75" stroke-width="1.3"/>
+  <use href="#{{ p }}-scale" transform="translate(0 -29) scale(.59)"/><use href="#{{ p }}-scale" transform="translate(-6 -20) rotate(-14) scale(.72)"/><use href="#{{ p }}-scale" transform="translate(6 -19) rotate(14) scale(.72)"/>
+  <use href="#{{ p }}-scale" transform="translate(-11 -8) rotate(-15) scale(.82)"/><use href="#{{ p }}-scale" transform="translate(11 -8) rotate(15) scale(.82)"/><use href="#{{ p }}-scale" transform="translate(0 -6) scale(.89)"/>
+  <use href="#{{ p }}-scale" transform="translate(-11 5) rotate(-19) scale(.82)"/><use href="#{{ p }}-scale" transform="translate(11 5) rotate(19) scale(.82)"/><use href="#{{ p }}-scale" y="8"/>
+  <use href="#{{ p }}-scale" transform="translate(-7 18) rotate(-16) scale(.75)"/><use href="#{{ p }}-scale" transform="translate(7 18) rotate(16) scale(.75)"/><use href="#{{ p }}-scale" transform="translate(0 26) scale(.78)"/>
+</g>
+{% endblock %}
+{% block surface %}<rect width="100%" height="100%" fill="url(#{{ p }}-walnut)"/><rect width="100%" height="100%" fill="url(#{{ p }}-annual-rings)"/>{% endblock %}
+{% block detail %}<path d="M-23 5 0-14 23 5 0 15Z" fill="#bd8a64" stroke="#dfb48b"/><path d="M-19 5 0-8 19 5 0 10Z" fill="#8b9a78" stroke="#503f35"/>{% endblock %}
+{% block subject %}
+<path d="M25 59 111 17l67 45v77l-71 40-83-47Z" fill="#433333" stroke="#bd9467" stroke-width="1.4"/>
+<path d="M25 59 111 17l67 45-75 44Z" fill="#a27c5b"/><path d="M24 132 25 59l78 47 4 73Z" fill="#79573f"/><path d="M103 106l75-44v77l-71 40Z" fill="#704a39"/>
+<path d="M25 59 111 17l67 45v77l-71 40-83-47Z" fill="url(#{{ p }}-annual-rings)"/>
+<path d="M45 94q40-23 106-46m-47 23q4-17 6-30m5 33 26-2m-68 8q-9-20-23-21m30 17q10-18 11-30m-33 42-10 16m77-42 22-17" stroke="#4c5040" stroke-width="4.2" fill="none"/>
+<path d="M45 93q44-22 108-46m-75 28 12-30m-27 36L48 59m45 16 15-30m-4 28 34-4m-80 21-10 13" stroke="#adb087" stroke-width="1.2" fill="none"/>
+<use href="#{{ p }}-cone" transform="translate(128 105) rotate(23) scale(1.04)"/><use href="#{{ p }}-cone" transform="translate(92 91) rotate(-29) scale(.72)"/>
+{% endblock %}
+{% block inscription %}<path d="M-23-12 0-17 23-12v23L0 17l-23-6Z" fill="#d6ad7f" stroke="#513936" stroke-width="1.25"/><path d="M-25-12 0-17 23-12m-44 22 21 5 21-5" fill="none" stroke="#efc692" stroke-width=".8"/><text class="studio-day-number" y="9" text-anchor="middle" font-size="33" font-family="Georgia,serif" fill="#4b2f33">{{ day }}</text>{% endblock %}

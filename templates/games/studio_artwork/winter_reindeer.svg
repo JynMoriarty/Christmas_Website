@@ -1,0 +1,26 @@
+{% extends "games/studio_artwork/face.svg" %}
+{% block definitions %}
+<radialGradient id="{{ p }}-apse"><stop stop-color="#3c4566"/><stop offset=".76" stop-color="#293047"/><stop offset="1" stop-color="#182337"/></radialGradient>
+<linearGradient id="{{ p }}-blue" x2=".78" y2="1"><stop stop-color="#8ad8c2"/><stop offset=".43" stop-color="#5a9fba"/><stop offset="1" stop-color="#464a91"/></linearGradient>
+<linearGradient id="{{ p }}-red" x2=".8" y2="1"><stop stop-color="#ed987d"/><stop offset=".49" stop-color="#b34b65"/><stop offset="1" stop-color="#863660"/></linearGradient>
+<linearGradient id="{{ p }}-honey" x2=".45" y2="1"><stop stop-color="#ffe2a0"/><stop offset=".55" stop-color="#da9f6e"/><stop offset="1" stop-color="#a66255"/></linearGradient>
+<pattern id="{{ p }}-waves" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M-3 4q8-3 19 0m-19 7q7-4 18-2" fill="none" stroke="#f7e5cb" stroke-width=".48" opacity=".29"/></pattern>
+{% endblock %}
+{% block surface %}<rect width="100%" height="100%" fill="url(#{{ p }}-apse)"/><rect width="100%" height="100%" fill="url(#{{ p }}-waves)" opacity=".4"/>{% endblock %}
+{% block detail %}<path d="M0-25Q-20-9-19 8v9h38V8Q20-9 0-25Z" fill="url(#{{ p }}-blue)" stroke="#181f35" stroke-width="2"/><path d="M0-17 9 1 0 13-9 1Z" fill="url(#{{ p }}-red)" stroke="#27233a" stroke-width="1.4"/>{% endblock %}
+{% block subject %}
+<path d="M100 10Q30 43 28 95v85h144V95q-2-52-72-85Z" fill="url(#{{ p }}-blue)" stroke="#d8aa80" stroke-width="2.55"/>
+<g stroke="#1d2238" stroke-width="2.65" stroke-linejoin="round">
+  <path d="M100 12Q40 43 31 79l33-12 22-17ZM100 12q60 31 69 67l-33-12-22-17Z" fill="url(#{{ p }}-red)"/>
+  <path d="M100 12v128M31 79l65 54m74-54-71 61m-69-28 38 28 32-14 37 14 33-28m-141 52 47-11 25 12 22-12 48 11" fill="none"/>
+  <path d="M39 129l24-22 29 14-19 21-26 8Z" fill="#c77e73"/><path d="m63 107 32-8 10 20-13 2Z" fill="#efba7e"/>
+  <path d="m95 99 16-18 14 8-8 25-12 5Z" fill="url(#{{ p }}-honey)"/><path d="m111 81 10-10 15 7 7 11-18 1Z" fill="#efc48c"/>
+  <path d="m125 90 18-1-3 11-23 14Z" fill="#b57467"/><path d="m51 145 2 24 8 1 6-30m33-20 9 45 8-1-1-49" fill="url(#{{ p }}-honey)"/>
+  <path d="M29 153q23-12 48 3v22H29Zm142 0q-23-12-48 3v22h48Z" fill="url(#{{ p }}-red)"/>
+  <path d="M100 19 113 42l-13 15-13-15Z" fill="#e1b881"/>
+</g>
+<path d="M123 75q-7-11-11-27m7 18 7-18m-11 13-11-5m24 21q8-12 13-27m-5 12 10-6m-8 5-3-14" fill="none" stroke="#272439" stroke-width="3.15" stroke-linecap="round"/>
+<circle cx="130" cy="82" r="2" fill="#352539"/><path d="M33 98q7-49 55-73m23 0q48 24 55 73m-132 73h132" fill="none" stroke="#ebc898" stroke-width="1.75" opacity=".77"/>
+<path d="M100 10Q30 43 28 95v85h144V95q-2-52-72-85Z" fill="url(#{{ p }}-waves)"/>
+{% endblock %}
+{% block inscription %}<path d="M0-19 25-7 20 14 0 21-20 14-25-7Z" fill="#344e70" stroke="#211f35" stroke-width="2.8"/><path d="m-22-7 22-10 22 10" fill="none" stroke="#81b4ba" stroke-width=".8"/><text class="studio-day-number" y="9" text-anchor="middle" font-size="33" font-family="Georgia,serif" fill="#ffe5a8">{{ day }}</text>{% endblock %}

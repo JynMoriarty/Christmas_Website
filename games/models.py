@@ -27,6 +27,9 @@ def advent_image_path(instance, filename):
 class AdventCalendarQuerySet(models.QuerySet):
     snapshot_fields = frozenset({"is_published", "is_finalized", "layout_seed", "board_design"})
 
+    def running_at(self, instant):
+        return self.filter(is_published=True, is_finalized=False, starts_at__lte=instant, ends_at__gt=instant)
+
     def _check_snapshot_fields(self, fields):
         if self.snapshot_fields.intersection(fields):
             raise ValueError("Modifiez la publication, la clôture ou le plateau avec AdventCalendar.save().")
@@ -326,6 +329,35 @@ class AdventCalendar(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.year})"
+
+
+class StoryFigureVisibility(models.Model):
+    class Mode(models.TextChoices):
+        HIDDEN = "hidden", "Masqués"
+        VISIBLE = "visible", "Visibles"
+        SCHEDULED = "scheduled", "Programmés"
+
+    calendar = models.OneToOneField(
+        AdventCalendar, on_delete=models.CASCADE, related_name="figure_visibility", verbose_name="Édition",
+    )
+    mode = models.CharField(max_length=9, choices=Mode, default=Mode.HIDDEN, verbose_name="Mode de visibilité")
+    reveal_at = models.DateTimeField(null=True, blank=True, verbose_name="Date et heure de révélation")
+
+    def clean(self):
+        super().clean()
+        if self.mode == self.Mode.SCHEDULED and self.reveal_at is None:
+            raise ValidationError({"reveal_at": "Indique une date et une heure pour programmer la révélation."})
+
+    class Meta:
+        verbose_name = "Visibilité des lutins"
+        verbose_name_plural = "Visibilité des lutins"
+        default_permissions = ("view", "change")
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(mode__in=("hidden", "visible")) | models.Q(mode="scheduled", reveal_at__isnull=False),
+                name="story_figure_visibility_valid_schedule",
+            ),
+        ]
 
 
 # ==========================================

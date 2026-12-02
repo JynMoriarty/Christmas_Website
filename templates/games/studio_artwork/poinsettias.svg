@@ -1,0 +1,26 @@
+{% extends "games/studio_artwork/face.svg" %}
+{% block definitions %}
+<radialGradient id="{{ p }}-soot" cx=".33" cy=".31" r=".75"><stop stop-color="#582d30"/><stop offset=".62" stop-color="#2d202c"/><stop offset="1" stop-color="#1e1826"/></radialGradient>
+<linearGradient id="{{ p }}-bract" x2=".34" y2="1"><stop stop-color="#dd846d"/><stop offset=".28" stop-color="#b45157"/><stop offset=".75" stop-color="#7b2c43"/><stop offset="1" stop-color="#511e37"/></linearGradient>
+<linearGradient id="{{ p }}-sage" x2=".9" y2="1"><stop stop-color="#627260"/><stop offset="1" stop-color="#243c38"/></linearGradient>
+<pattern id="{{ p }}-canvas" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 2h9m-9 4h9m2-6v9m4-9v9" stroke="#bf8977" stroke-width=".39" opacity=".27"/></pattern>
+<g id="{{ p }}-petal">
+  <path d="M0 1Q-16-14-13-30q2-10 13-18 13 9 15 24 0 14-15 25Z" fill="url(#{{ p }}-bract)" stroke="#823844" stroke-width=".6"/>
+  <path d="M0 0Q2-21 0-45m0 22-8-10m9 12 8-10M1-14l-8-8m7 9 7-8" stroke="#f2a083" stroke-opacity=".51" fill="none" stroke-width=".79"/>
+</g>
+<g id="{{ p }}-flower">
+  <use href="#{{ p }}-petal" transform="rotate(8)"/><use href="#{{ p }}-petal" transform="rotate(62) scale(.89)"/><use href="#{{ p }}-petal" transform="rotate(111) scale(1.04)"/><use href="#{{ p }}-petal" transform="rotate(173) scale(.86)"/><use href="#{{ p }}-petal" transform="rotate(221)"/><use href="#{{ p }}-petal" transform="rotate(284) scale(.97)"/><use href="#{{ p }}-petal" transform="rotate(329) scale(.73)"/>
+  <g fill="#c5a869" stroke="#694b45" stroke-width=".7"><circle cx="-4" cy="-2" r="3.3"/><circle cx="2" cy="-4" r="3.05"/><circle cx="5" cy="1" r="2.7"/><circle cx="-1" cy="3" r="3.35"/></g>
+  <path d="M-6-3l2-1m4-1 2-1m-4 8h1" stroke="#ffe3a6" stroke-linecap="round"/>
+</g>
+{% endblock %}
+{% block surface %}<rect width="100%" height="100%" fill="url(#{{ p }}-soot)"/><rect width="100%" height="100%" fill="url(#{{ p }}-canvas)"/>{% endblock %}
+{% block detail %}<use href="#{{ p }}-flower" transform="rotate(30) scale(.42)"/>{% endblock %}
+{% block subject %}
+<path d="M42 166q18-42 51-77 23-29 80-53M80 125q5-35-30-55m47 29q37 14 62 6" fill="none" stroke="#85745a" stroke-width="2.4"/>
+<path d="M84 99Q43 89 25 96q12 39 53 31m9-23q25-40 38-43 9 32-24 49m-28 24q-3 44-52 48 12-35 52-48m54-41q28-23 58-9-14 28-50 30Z" fill="url(#{{ p }}-sage)" stroke="#3a4640"/>
+<path d="M30 99q30 14 46 22m14-9 32-45m-94 107 44-35m64-34 43-18" fill="none" stroke="#a2a284" stroke-width=".82" opacity=".61"/>
+<use href="#{{ p }}-flower" transform="translate(74 76) rotate(-18) scale(1.09)"/><use href="#{{ p }}-flower" transform="translate(124 48) rotate(15) scale(.74)"/><use href="#{{ p }}-flower" transform="translate(98 125) rotate(11) scale(.72)"/>
+<path d="M119 168q21 5 42-3m-111-30q-10 4-16 13m128-30q17 1 23 8" stroke="#a57468" stroke-width="1" opacity=".69" fill="none"/>
+{% endblock %}
+{% block inscription %}<text class="studio-day-number" y="10" text-anchor="middle" font-size="39" font-family="Georgia,serif" font-style="italic" fill="#ffe4b8" stroke="#442332" stroke-width="1.25" paint-order="stroke">{{ day }}</text>{% endblock %}

@@ -1,0 +1,172 @@
+.house-stage[data-house-offscreen],
+.house-landscape[data-house-offscreen] {
+    --site-motion-state: paused;
+}
+
+.house-snow-layer {
+    position: fixed;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+}
+
+.house-snow-layer::before {
+    position: absolute;
+    inset: calc(-1 * var(--snow-tile)) -3rem 0;
+    background-image: url("../images/studio-house/snowfall.svg");
+    background-size: var(--snow-tile) var(--snow-tile);
+    background-position: var(--snow-start);
+    animation: house-snowfall var(--snow-period) linear infinite var(--snow-delay);
+    content: "";
+}
+
+.house-snow-layer--far {
+    --snow-tile: 285px;
+    --snow-start: 34px 12px;
+    --snow-period: 36s;
+    --snow-delay: -9s;
+    --snow-drift: 11px;
+    opacity: .38;
+}
+
+.house-snow-layer--middle {
+    --snow-tile: 419px;
+    --snow-start: -109px 24px;
+    --snow-period: 28s;
+    --snow-delay: -5.4s;
+    --snow-drift: -20px;
+    opacity: .52;
+}
+
+.house-snow-layer--near {
+    z-index: 2;
+    --snow-tile: 587px;
+    --snow-start: 192px -44px;
+    --snow-period: 24s;
+    --snow-delay: -13s;
+    --snow-drift: 29px;
+    opacity: .38;
+}
+
+.house-star {
+    opacity: .79;
+}
+
+.house-star:where(:nth-child(odd)) { animation: house-starlight 12.8s ease-in-out infinite -4.7s; }
+.house-star:where(:nth-child(3n + 2)) { animation: house-starlight 16.1s ease-in-out infinite -8.3s; }
+
+.house-cloud { animation: house-cloud-drift 103s ease-in-out infinite alternate -24s; }
+.house-cloud--high { animation-duration: 127s; animation-delay: -62s; animation-direction: alternate-reverse; }
+.house-cloud--low { animation-duration: 116s; animation-delay: -11s; }
+
+.house-meteor {
+    opacity: 0;
+    animation: house-meteor-trail 53s linear infinite -24s;
+}
+
+.house-meteor--late { animation-duration: 71s; animation-delay: -32s; }
+
+.house-smoke-wisp {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: house-smoke calc(var(--smoke-period, 11s) * 1.3) linear infinite calc(var(--smoke-delay, 0s) * 1.3);
+}
+
+.house-lantern-halo {
+    --light-low: .79;
+    --light-high: 1;
+    animation: house-warm-light calc(var(--lantern-period, 6.4s) * 1.65) ease-in-out infinite var(--lantern-delay, -.9s);
+}
+
+.house-window-light {
+    --light-low: .9;
+    --light-high: 1;
+    animation: house-warm-light var(--window-period, 12.7s) ease-in-out infinite var(--window-delay, -1.4s);
+}
+
+.house-window-halo {
+    --light-low: .77;
+    --light-high: .94;
+    --window-period: 16.2s;
+    --window-delay: -4.6s;
+}
+
+.house-eave > use:where(:nth-child(3n + 1)) {
+    --light-low: .89;
+    --light-high: 1;
+    animation: house-warm-light var(--eave-period, 13.1s) ease-in-out infinite var(--eave-delay, -1.8s);
+}
+
+.house-eave > use:nth-child(2n) { --eave-period: 17.2s; --eave-delay: -10.3s; }
+.house-eave > use:nth-child(n + 7) { --eave-period: 15.3s; --eave-delay: -6.4s; }
+
+.house-fir-lights {
+    --light-low: .9;
+    --light-high: 1;
+    animation: house-warm-light 16.8s ease-in-out infinite var(--fir-delay, -4s);
+}
+
+.house-fir-tip {
+    transform-box: fill-box;
+    transform-origin: 50% 72%;
+    animation: house-fir-sway calc(var(--fir-period, 8.6s) * 1.5) ease-in-out infinite var(--fir-delay, -2.8s);
+}
+
+.house-fir-tip--upper { animation-direction: reverse; animation-delay: calc(var(--fir-delay, -2.8s) - 3.2s); }
+
+.house-motion, .house-eave > use, .house-snow-layer::before {
+    animation-play-state: var(--site-motion-state, running);
+}
+
+@keyframes house-snowfall {
+    0% { transform: translateY(0); }
+    54% { transform: translate(var(--snow-drift), calc(var(--snow-tile) * .54)); }
+    100% { transform: translateY(var(--snow-tile)); }
+}
+
+@keyframes house-starlight {
+    0%, 100% { opacity: .64; }
+    44% { opacity: .91; }
+}
+
+@keyframes house-cloud-drift {
+    from { transform: translateX(-34px); opacity: .72; }
+    to { transform: translateX(59px); opacity: .89; }
+}
+
+@keyframes house-meteor-trail {
+    0%, 89% { opacity: 0; transform: translate(-42px, -24px); }
+    90% { opacity: .58; }
+    93%, 100% { opacity: 0; transform: translate(116px, 67px); }
+}
+
+@keyframes house-smoke {
+    0% { opacity: 0; transform: translate(0, 0) scale(.23); }
+    23% { opacity: .62; }
+    50% { opacity: .43; transform: translate(11px, -46px) scale(.88); }
+    100% { opacity: 0; transform: translate(47px, -118px) scale(1.46); }
+}
+
+@keyframes house-warm-light {
+    0%, 100% { opacity: var(--light-high); }
+    29% { opacity: var(--light-low); }
+    61% { opacity: var(--light-high); }
+    78% { opacity: calc((var(--light-low) + var(--light-high)) / 2); }
+}
+
+@keyframes house-fir-sway {
+    0%, 100% { transform: rotate(-.22deg); }
+    37% { transform: rotate(.39deg); }
+    68% { transform: rotate(.07deg); }
+}
+
+@media (max-width: 600px) {
+    .house-snow-layer--far { --snow-tile: 357px; }
+    .house-snow-layer--middle { --snow-tile: 493px; }
+    .house-snow-layer--near, .house-meteor--late { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .house-motion, .house-eave > use, .house-snow-layer::before { animation: none; }
+}

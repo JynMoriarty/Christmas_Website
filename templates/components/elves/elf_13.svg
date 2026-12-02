@@ -1,0 +1,20 @@
+<defs>
+    <linearGradient id="{{ p }}-cloth" x2=".75" y2="1"><stop stop-color="#8b8a9c"/><stop offset=".52" stop-color="#5c617d"/><stop offset="1" stop-color="#42465e"/></linearGradient>
+    <linearGradient id="{{ p }}-ivory" x2=".72" y2="1"><stop stop-color="#fff0c3"/><stop offset="1" stop-color="#cda581"/></linearGradient>
+    <pattern id="{{ p }}-stitch" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M1 4l2-3m2 5 1-2" stroke="#d2b9a1" opacity=".45" stroke-width=".57"/></pattern>
+</defs>
+<ellipse cx="52" cy="135" rx="39" ry="4" fill="#342e4a" opacity=".22"/>
+<path d="M36 112h32l-4 15 12 8H54l-4-13-8 14H20l-1-4 14-6Z" fill="#55465b" stroke="#39344b" stroke-width="1.8"/>
+<path d="M28 71q23-10 39-3 14 8 19 20l-6 11-15-11 11 37-26-5-26 5 4-38-14 14-9-10Z" fill="url(#{{ p }}-cloth)" stroke="#45435e" stroke-width="2.15"/>
+<path d="M28 75q19 15 40-1l8 47-25-5-26 7Z" fill="url(#{{ p }}-stitch)"/>
+<path d="M37 73q17 6 24-1l3 33-15 8-14-9Z" fill="url(#{{ p }}-ivory)" stroke="#8d7074" stroke-width="1.4"/>
+<path d="M29 78q14 1 17 16m18-18q-8 4-11 14m-19 9-2 20m32-17 5 17" fill="none" stroke="#af97a4" stroke-width="1.4"/>
+<path d="M26 45q-13-3-14 4 2 8 14 13m43-17q13-7 15 0 0 9-12 15" fill="#ce957d" stroke="#7c5868" stroke-width="1.45"/>
+<path d="M24 40q5-23 25-25 23 3 25 25 4 27-23 36-27-5-27-36Z" fill="#dfa786" stroke="#825969" stroke-width="1.65"/>
+<path d="M29 39q-12-7-7-19 7-14 23-12 16-7 32 2l3 13-9 8q-21-8-42 8Z" fill="url(#{{ p }}-cloth)" stroke="#504968" stroke-width="1.65"/>
+<path d="M23 27q15-10 32-8 15-2 26 4l-4 7q-28-8-52 7Z" fill="#9b7e86" stroke="#68556d" stroke-width="1.35"/><path d="M28 28q20-7 42-4" stroke="#c8a297" fill="none" stroke-width="1"/>
+<path d="M34 47q5-3 8-1m13 0 8 1m-16 7-4 6 4 2m-8 5q6 5 13 1" stroke="#80515e" fill="none" stroke-width="1.55" stroke-linecap="round"/>
+<g class="scene-motion scene-motion--blink" fill="#44384f"><ellipse cx="38" cy="51" rx="2.15" ry="3.1"/><ellipse cx="58" cy="52" rx="2.1" ry="3.05"/></g>
+<path d="M48 90 63 99 50 114 36 100Z" fill="#4f566f" stroke="#b48d70" stroke-width="1.55"/><text class="scene-letter" x="49" y="107" font-size="23" fill="#fff0b7">{{ letter }}</text>
+<g class="scene-motion scene-motion--wave"><path d="M79 112q11-43 23-60" fill="none" stroke="#825e68" stroke-width="2"/><path d="M84 89q-2-28 24-44 2 17-9 32l-5-1-9 13Z" fill="url(#{{ p }}-ivory)" stroke="#9d7a7c" stroke-width="1.2"/><path d="M88 83l14-28m-6 16 6-3m-10 9-2-8" fill="none" stroke="#a48988" stroke-width=".85"/></g>
+<path d="M74 112h16l3 17H72Z" fill="#69526d" stroke="#58465e" stroke-width="1.35"/><path d="M75 112h14v4H75Z" fill="#ae8a81"/>

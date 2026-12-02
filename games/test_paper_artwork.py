@@ -173,6 +173,12 @@ class FrozenPaperArtworkTests(TestCase):
         ):
             with self.subTest(view=name):
                 page = self.client.get(reverse(name, args=args))
-                self.assertContains(page, 'class="paper-cartouche"', count=6)
+                if name == "games:player_calendar":
+                    self.assertContains(page, 'class="house-scenery"')
+                    self.assertContains(page, 'class="studio-new-svg"', count=24)
+                    self.assertContains(page, 'data-artwork-subject=', count=24)
+                    self.assertContains(page, 'class="calendar-cell"', count=24)
+                else:
+                    self.assertContains(page, 'class="paper-cartouche"', count=6)
         calendar.refresh_from_db()
         self.assertEqual(calendar.board_design, saved_board)

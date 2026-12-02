@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static l10n %}
+
+{% block title %}Maison enchantée du Père Noël{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cells.css' %}">
+<link rel="stylesheet" href="{% static 'css/artwork-studio-house.css' %}">
+<link rel="stylesheet" href="{% static 'css/artwork-studio-house-motion.css' %}">
+<script src="{% static 'js/artwork-studio-house.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<section class="house-preview" aria-labelledby="house-preview-title">
+    {% include "games/studio_house/sky.html" only %}
+    <header class="house-preview-heading">
+        <a href="{% url 'games:artwork_studio' %}">← Atelier des 24 portes</a>
+        <h1 id="house-preview-title">Maison enchantée du Père Noël</h1>
+    </header>
+    {% localize off %}
+    <div class="house-controls">
+        <form method="get" class="house-seed-form">
+            <div class="house-control-field">
+                <label for="house-seed">Graine du pavage</label>
+                <input id="house-seed" type="number" name="seed" value="{{ seed }}" min="0" max="{{ max_seed }}" step="1" required>
+            </div>
+            <div class="house-control-field">
+                <label for="house-artwork">Illustrations</label>
+                <select id="house-artwork" name="artwork">
+                    {% for value, label in artwork_options.items %}
+                        <option value="{{ value }}"{% if value == artwork %} selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit">Afficher</button>
+        </form>
+        <nav class="house-seed-presets" aria-label="Graines de prévisualisation">
+            {% for preset in preset_seeds %}
+                <a class="house-seed-link" href="?seed={{ preset }}&amp;artwork={{ artwork }}"{% if preset == seed %} aria-current="true"{% endif %}>{{ preset }}</a>
+            {% endfor %}
+        </nav>
+    </div>
+
+    {% endlocalize %}
+    {% include "games/studio_house/board.html" with cells=cells artwork=artwork show_story_figures=show_story_figures only %}
+</section>
+{% endblock %}

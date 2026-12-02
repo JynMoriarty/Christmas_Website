@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static l10n studio_art %}
+{% block title %}Atelier graphique{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cells.css' %}">
+<link rel="stylesheet" href="{% static 'css/artwork-studio.css' %}">
+{% endblock %}
+{% block content %}
+<section class="artwork-studio">
+    <header><p>AF CHRISTMAS GAMES · LABORATOIRE</p><h1>Atelier des 24 portes</h1>
+    <p>Prévisualisation indépendante. Aucun changement sur les éditions publiées.</p>
+    <nav aria-label="Aperçus du calendrier">
+        <a href="{% url 'games:artwork_studio_house' %}">Découvrir la maison du Père Noël</a>
+        {% if can_preview_figures %}<a href="{% url 'games:artwork_studio_figures' %}">Galerie des personnages</a>{% endif %}
+        <a href="{% url 'games:calendar_preview' %}">Voir le calendrier actuel</a>
+    </nav></header>
+    <form method="get" class="studio-controls">
+        <label for="studio-format">Format des illustrations</label>
+        <select id="studio-format" name="format">
+            {% for key, size in formats.items %}<option value="{{ key }}" {% if key == selected %}selected{% endif %}>{{ key }} — {{ size.0 }} × {{ size.1 }}</option>{% endfor %}
+        </select><button type="submit">Afficher</button>
+    </form>
+    <div class="studio-grid">
+    {% for cell in cells %}
+        <article class="studio-card" data-studio-theme="{{ cell.theme }}">
+            <h2>{{ cell.day_number }} · {% artwork_title cell.theme %}</h2>
+            <div class="studio-pair">
+                <section><h3>Version stable</h3><div class="studio-face" style="aspect-ratio: {{ width|unlocalize }} / {{ height|unlocalize }}">{% include "games/components/cell_face.html" %}</div></section>
+                <section><h3>Nouvelle création</h3><div class="studio-face studio-new-face" style="aspect-ratio: {{ width|unlocalize }} / {{ height|unlocalize }}">{% artistic_face cell "gallery" %}</div></section>
+            </div>
+        </article>
+    {% endfor %}
+    </div>
+</section>
+{% endblock %}

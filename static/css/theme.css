@@ -220,7 +220,3 @@
     .site-nav { justify-content: flex-start; }
     .site-account-actions { position: static; margin-block-start: 0.4rem; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .site-theme .site-motion-toggle { display: none; }
-}

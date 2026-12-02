@@ -1,0 +1,21 @@
+<defs>
+    <linearGradient id="{{ p }}-serge" x2=".7" y2="1"><stop stop-color="#7d9d96"/><stop offset=".44" stop-color="#4f7475"/><stop offset="1" stop-color="#3d4d61"/></linearGradient>
+    <linearGradient id="{{ p }}-paper" x2=".6" y2="1"><stop stop-color="#f8e4b9"/><stop offset=".42" stop-color="#e5c9a1"/><stop offset="1" stop-color="#ad8c83"/></linearGradient>
+    <pattern id="{{ p }}-thread" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M1 1v3m2 0v2" stroke="#d0c3a0" opacity=".45" stroke-width=".52"/></pattern>
+</defs>
+<ellipse cx="54" cy="135" rx="37" ry="4" fill="#3d3549" opacity=".24"/>
+<path d="M36 106h36l-5 23 13 5-4 3H54l-5-17-6 16H22l-2-4 12-6Z" fill="#514957" stroke="#39354c" stroke-width="1.85"/>
+<path d="M30 71q16-13 35-6 19 4 19 23l-10 8-6-9 5 29q-21 10-54 0l9-30-14 9-9-9Z" fill="url(#{{ p }}-serge)" stroke="#3f525b" stroke-width="2.05"/>
+<path d="M25 83q22-4 40-8l6 39q-24 10-51 3Z" fill="url(#{{ p }}-thread)"/><path d="M26 81l14 14 8-17 18 20m-29 1-4 14m23-17 10-4" fill="none" stroke="#c8c098" stroke-width="1.35"/>
+<path d="M25 46q-12-6-12 0 0 10 13 15m47-18q13-3 14 4-3 10-14 13" fill="#be856f" stroke="#79535e" stroke-width="1.35"/>
+<path d="M25 42q4-25 25-26 22 1 26 26 1 27-24 33-25-1-27-33Z" fill="#d09b77" stroke="#79525e" stroke-width="1.65"/>
+<path d="M22 37q-6-15 6-26 13-8 35-4 21 1 24 15-4 13-15 14-19-5-50 1Z" fill="url(#{{ p }}-serge)" stroke="#425762" stroke-width="1.85"/><path d="M21 35q30-7 53-4l6 4-4 7q-23-8-50 4Z" fill="#706a72" stroke="#554f67" stroke-width="1.1"/>
+<path d="M30 23q14-10 29-8m-14 7 17-2" stroke="#acb39c" fill="none" stroke-width="1.1" stroke-dasharray="2 2"/>
+<g class="scene-motion scene-motion--blink" fill="#3d344c"><ellipse cx="38" cy="51" rx="2.15" ry="2.8"/><ellipse cx="61" cy="51" rx="2.15" ry="3.4"/></g>
+<path d="M32 49l11-1m14-2 9 1m-17 5-5 8 6 2m-7 4q9 4 16-2" fill="none" stroke="#7e4f58" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M53 52q4-5 17-3l-3 9-10 1Z" fill="none" stroke="#a07d64" stroke-width="1.55"/>
+<g class="scene-motion scene-motion--swing">
+    <path d="M59 84q18 6 36-2l8 24-40 8Z" fill="url(#{{ p }}-paper)" stroke="#8b6a71" stroke-width="1.45"/><path d="M64 80q16 6 31-3l6 12q-16 6-33 4Z" fill="#9d675f" stroke="#725360" stroke-width="1.35"/>
+    <path d="M59 98q20-5 42-3l-1 19q-22 5-43 3Z" fill="#a47868" stroke="#6e5060" stroke-width="1.5"/><path d="M61 100q13-4 38-3v16l-40 4Z" fill="#ead6a6" stroke="#ab8176"/>
+    <text class="scene-letter" x="80" y="114" font-size="24" fill="#694251">{{ letter }}</text>
+</g>

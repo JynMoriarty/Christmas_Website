@@ -1,0 +1,191 @@
+.site-theme:has(.house-preview) {
+    --house-panel: #14233ce8;
+    --house-gold: #b89a6d;
+    overflow-x: clip;
+    background:
+        radial-gradient(ellipse 66% 43% at 52% 39%, #57476077, transparent 78%),
+        linear-gradient(#10192e, #192841 35%, #3f5773 62%, #788da5 80%, #a6b7ca 92%, #8f9fb8);
+}
+
+.site-theme:has(.house-preview) > .auth-decoration { display: none; }
+
+.site-theme:has(.house-preview) > :is(.site-header, .site-footer) {
+    background: var(--house-panel);
+    border-color: #b89a6d70;
+    color: var(--ivory);
+}
+
+.site-theme:has(.house-preview) > .site-header { margin-block-start: 0; }
+
+.site-theme:has(.house-preview) :is(.site-account-actions, .site-skip, .site-account-actions .nav-button) {
+    background: #182840;
+}
+
+.site-theme .main-container:has(.house-preview) {
+    padding-block-start: clamp(.75rem, 2vw, 1.5rem);
+}
+
+.site-theme .main-container:has(> .advent-page--player.house-preview) {
+    --player-house-width: 1514px;
+    max-inline-size: calc(var(--player-house-width) + 2 * var(--gutter));
+    padding-inline: var(--gutter);
+}
+
+.advent-page--player.house-preview { max-inline-size: none; }
+
+.house-preview-heading {
+    text-align: center;
+    text-shadow: 0 2px 12px #0a1425;
+}
+
+.house-preview-heading h1 {
+    margin: .15rem 0 .65rem;
+    font: normal clamp(1.65rem, 4vw, 2.6rem)/1.15 var(--font-serif);
+}
+
+.house-controls, .house-seed-form, .house-seed-presets, .house-control-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem .5rem;
+}
+
+.house-controls {
+    gap: .5rem 1.25rem;
+    margin-block-end: .85rem;
+    font-size: .875rem;
+}
+
+.house-seed-form input, .house-seed-form select, .house-seed-form button, .house-seed-presets a {
+    min-block-size: 2.75rem;
+    border: 1px solid var(--house-gold);
+    border-radius: .35rem;
+    padding: .35rem .55rem;
+    font: inherit;
+}
+
+.house-seed-form input, .house-seed-form select {
+    background: var(--ivory);
+    color: #17263f;
+}
+
+.house-seed-form input { inline-size: 8.25rem; }
+
+.house-seed-form button, .house-seed-presets a {
+    background: var(--house-panel);
+    color: var(--ivory);
+}
+
+.house-seed-form button { cursor: pointer; }
+
+.house-seed-presets a {
+    display: grid;
+    min-inline-size: 2.75rem;
+    place-items: center;
+}
+
+.house-seed-presets a[aria-current] {
+    background: var(--ivory);
+    color: #17263f;
+}
+
+.house-atmosphere {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+}
+
+.house-sky {
+    display: block;
+    inline-size: 100%;
+    block-size: max(34rem, 65%);
+    mask-image: linear-gradient(#000 47%, transparent 100%);
+}
+
+.house-moon {
+    position: absolute;
+    inset-block-start: clamp(6rem, 11vw, 10.25rem);
+    inset-inline-end: max(.15rem, calc((100% - 102rem) / 2));
+    inline-size: clamp(4.5rem, 11vw, 12rem);
+}
+
+.house-landscape {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-start: 50%;
+    inline-size: 100vw;
+    block-size: 100%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    mask-image: linear-gradient(transparent, #000 17%, #000 87%, transparent);
+}
+
+.house-viewport {
+    position: relative;
+    max-inline-size: 1040px;
+    margin-inline: auto;
+}
+
+.advent-page--player .house-viewport { max-inline-size: var(--player-house-width); }
+
+.house-stage {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 1560 / 1260;
+    isolation: isolate;
+}
+
+.house-scenery {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* Ouverture de la façade SVG : (180, 328), 1200 × 800 dans une scène de 1560 × 1260. */
+.house-stage .house-board {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    inset-block-start: calc(328 / 1260 * 100%);
+    inline-size: calc(1200 / 1560 * 100%);
+    margin-inline: auto;
+    background: #302022;
+}
+
+.house-board .studio-new-svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+@media (max-width: 950px) {
+    .house-panorama {
+        overflow-x: clip;
+        margin-inline: calc(-1 * var(--gutter));
+    }
+
+    .house-viewport { margin-inline: var(--gutter); }
+
+    .house-stage {
+        inset-inline-start: 50%;
+        inline-size: 111%;
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 600px) {
+    .house-viewport { margin-inline: 0; }
+
+    .house-moon {
+        inset-block-start: 15rem;
+        inset-inline-end: 0;
+    }
+
+    .house-stage { inline-size: 124%; }
+}

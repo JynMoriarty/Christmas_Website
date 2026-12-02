@@ -1,0 +1,16 @@
+{% extends "admin/base_site.html" %}
+{% load unfold %}
+
+{% block content %}
+<section class="flex flex-col gap-4">
+    <p>Confirmer le mode <strong>{{ mode_label }}</strong> pour l’édition <strong>{{ calendar }}</strong> ?</p>
+    {% if reveal_at %}<p>Date enregistrée · {{ reveal_at|date:"j F Y à H:i:s" }} ({{ vancouver_zone }})</p>{% endif %}
+    <form method="post" action="{{ edition_url }}" class="flex flex-wrap items-center gap-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="confirm">
+        <input type="hidden" name="confirmation" value="{{ token }}">
+        {% component "unfold/components/button.html" with submit=1 %}Confirmer la modification{% endcomponent %}
+        <a href="{{ edition_url }}" class="underline">Annuler</a>
+    </form>
+</section>
+{% endblock %}

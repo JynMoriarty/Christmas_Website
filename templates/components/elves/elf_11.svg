@@ -1,0 +1,18 @@
+<defs>
+    <linearGradient id="{{ p }}-satin" x2=".75" y2="1"><stop stop-color="#b7a6c0"/><stop offset=".35" stop-color="#8c7299"/><stop offset="1" stop-color="#584568"/></linearGradient>
+    <linearGradient id="{{ p }}-cup" x2="1" y2=".18"><stop stop-color="#a36857"/><stop offset=".4" stop-color="#ffe4a2"/><stop offset=".65" stop-color="#d5a26b"/><stop offset="1" stop-color="#956252"/></linearGradient>
+</defs>
+<ellipse cx="57" cy="135" rx="41" ry="4" fill="#533255" opacity=".21"/>
+<path d="M28 103q24 13 51 0l-6 25-11 4-9-14-10 13-14 1Z" fill="#796581" stroke="#534366" stroke-width="1.75"/>
+<path d="M30 127q9 3 14 0l4 8H18q-1-4 12-8m32 1 11-2 13 7-2 4H61Z" fill="#55465d" stroke="#423550" stroke-width="1.6"/>
+<path d="M34 75q17-8 36 0 19 6 20 18l-12 11-9-11 5 20q-25 9-53 0l8-21-12 13-10-10Z" fill="url(#{{ p }}-satin)" stroke="#684865" stroke-width="2"/>
+<path d="M29 95q18 10 37-7m-27 16 4 9m15-19 4 12m-31-20 8-6" fill="none" stroke="#dfb69e" stroke-width="1.3"/>
+<path d="M27 46q-14-5-14 2 2 8 15 14m50-17q13-6 14 0-1 11-14 15" fill="#d4947e" stroke="#8b5b6c" stroke-width="1.35"/>
+<path d="M26 39q6-23 30-21 23 0 24 28 0 23-24 29-27-2-30-36Z" fill="#edb18a" stroke="#845b6d" stroke-width="1.8"/>
+<path d="M23 37q3-20 10-26l10 6 12-12 12 10 13-5 3 23q-28-7-60 4Z" fill="url(#{{ p }}-satin)" stroke="#765576" stroke-width="1.8"/>
+<path d="M24 34q26-15 59-6l1 8q-26-6-60 6Z" fill="#d4b891" stroke="#99726e"/><circle cx="54" cy="21" r="3.6" fill="#dfd6ad" stroke="#b18887"/>
+<g class="scene-motion scene-motion--blink" fill="#43364f"><ellipse cx="41" cy="50" rx="2.25" ry="3.3"/><ellipse cx="64" cy="49" rx="2.15" ry="3.1"/></g>
+<path d="M36 45l7-3m17 0 7 1m-15 9-5 6 6 2m-11 4q10 10 18-1" fill="none" stroke="#8f4f61" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M38 72l11 12 13-12" fill="none" stroke="#e0bc7d" stroke-width="2.4"/><circle cx="51" cy="90" r="14" fill="#3a6b72" stroke="#d9b777" stroke-width="1.9"/>
+<text class="scene-letter" x="51" y="98" font-size="24" fill="#f9e7ae">{{ letter }}</text>
+<g class="scene-motion scene-motion--wave"><path d="M80 94q-11-4-8-11 2-5 9-3m16-1q10-2 10 4 0 6-9 9" fill="none" stroke="#bd8b63" stroke-width="2.6"/><path d="M79 75h19l-2 12q0 9-7 9v10h9v5H79v-5h8V96q-8-4-8-21Z" fill="url(#{{ p }}-cup)" stroke="#8a645f" stroke-width="1.45"/><path d="M82 79h13m-10 4 3 8" fill="none" stroke="#f6d299" stroke-width="1"/></g>

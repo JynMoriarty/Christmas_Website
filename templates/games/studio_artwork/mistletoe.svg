@@ -1,0 +1,20 @@
+{% extends "games/studio_artwork/face.svg" %}
+{% block definitions %}
+<radialGradient id="{{ p }}-glaze" cx=".39" cy=".32" r=".74"><stop stop-color="#fffdf3"/><stop offset=".56" stop-color="#e2eced"/><stop offset=".72" stop-color="#b8ccdb"/><stop offset=".88" stop-color="#f8f1e0"/><stop offset="1" stop-color="#647d9f"/></radialGradient>
+<linearGradient id="{{ p }}-cobalt" x2=".66" y2="1"><stop stop-color="#355f9a"/><stop offset=".51" stop-color="#506fa4"/><stop offset="1" stop-color="#203e79"/></linearGradient>
+<pattern id="{{ p }}-speckle" width="36" height="30" patternUnits="userSpaceOnUse"><circle cx="6" cy="4" r=".64" fill="#4e679e" opacity=".28"/><circle cx="25" cy="23" r=".51" fill="#4e679e" opacity=".34"/></pattern>
+<g id="{{ p }}-olive"><path d="M0 0Q-13-9-7-30 0-40 7-30 14-9 0 0Z" fill="url(#{{ p }}-cobalt)"/><path d="M0-1Q2-18 0-32m0 13-5-7m6 11 5-7" fill="none" stroke="#8ba3c3" stroke-width=".7" opacity=".8"/></g>
+{% endblock %}
+{% block surface %}<rect width="100%" height="100%" fill="#d2dfeb"/><rect width="100%" height="100%" fill="url(#{{ p }}-speckle)"/>{% endblock %}
+{% block detail %}<path d="M-22 8q20-8 42-4m-31-2q-10-16 1-15 7 2 6 12m9 1q0-18 10-16 8 4-5 15" fill="none" stroke="#3b5793" stroke-width="1.8"/><circle cx="0" cy="5" r="3" fill="#5576a5"/>{% endblock %}
+{% block subject %}
+<ellipse cx="100" cy="105" rx="84" ry="84" fill="#6885a3" opacity=".54"/>
+<circle cx="100" cy="97" r="84" fill="url(#{{ p }}-glaze)" stroke="#5d77a0" stroke-width="1.35"/>
+<circle cx="100" cy="97" r="77" fill="none" stroke="#42669a" stroke-width="1.65"/><circle cx="100" cy="97" r="72" fill="none" stroke="#48639b" stroke-width="2.3" stroke-dasharray="1 3.5"/>
+<path d="M28 81q8-47 48-60m48 151q37-10 51-47" fill="none" stroke="#fffcf0" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M122 37q-21 16-19 47 5 26 32 54M106 67q-33-4-49 24m53-3q31-11 51-14m-34 48q8-15 25-20" fill="none" stroke="#365b95" stroke-width="2.2"/>
+<use href="#{{ p }}-olive" transform="translate(105 64) rotate(32)"/><use href="#{{ p }}-olive" transform="translate(94 69) rotate(-46) scale(.96)"/><use href="#{{ p }}-olive" transform="translate(81 75) rotate(-88) scale(.92)"/><use href="#{{ p }}-olive" transform="translate(115 91) rotate(69)"/><use href="#{{ p }}-olive" transform="translate(120 109) rotate(-125) scale(.84)"/><use href="#{{ p }}-olive" transform="translate(135 115) rotate(76) scale(.87)"/>
+<g fill="#f8f5e5" stroke="#5977a4" stroke-width="1.05"><circle cx="103" cy="82" r="5.2"/><circle cx="98" cy="87" r="4.2"/><circle cx="105" cy="91" r="5.1"/><circle cx="141" cy="86" r="5.1"/><circle cx="149" cy="83" r="4.5"/></g>
+<path d="M68 127q-13-20-23-13 2 13 18 16m48 16q14 9 29 3" fill="none" stroke="#5476a6" stroke-width="1.5"/>
+{% endblock %}
+{% block inscription %}<path d="M-26 0q0-19 26-19T26 0Q26 21 0 21T-26 0Z" fill="#f5f2e5" stroke="#829bc0" stroke-width="1"/><path d="M-22 12q22 8 44 0" fill="none" stroke="#3f5e98" stroke-width=".9"/><text class="studio-day-number" y="9" text-anchor="middle" font-size="32" font-family="Georgia,serif" font-style="italic" fill="#264882">{{ day }}</text>{% endblock %}

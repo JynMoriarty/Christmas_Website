@@ -1,0 +1,49 @@
+{% extends "admin/base_site.html" %}
+{% load unfold %}
+
+{% block content %}
+<section class="flex flex-col gap-6 max-w-3xl">
+    <form method="get" class="flex flex-wrap items-end gap-3">
+        <div class="flex flex-col gap-1">
+            {{ selection.calendar.label_tag }}
+            {{ selection.calendar }}
+            {{ selection.calendar.errors }}
+        </div>
+        {% component "unfold/components/button.html" with submit=1 %}Choisir l’édition{% endcomponent %}
+    </form>
+
+    {% if calendar %}
+        <div class="flex flex-col gap-2">
+            <h2 class="font-semibold">{{ calendar }}</h2>
+            <p><strong>État effectif</strong> · {{ effective_state }}</p>
+            <p><strong>Mode enregistré</strong> · {{ config.get_mode_display }}</p>
+            {% if config.reveal_at %}<p><strong>Date enregistrée</strong> · {{ config.reveal_at|date:"j F Y à H:i:s" }} ({{ vancouver_zone }})</p>{% endif %}
+            {% url 'games:artwork_studio_figures' as gallery_url %}
+            {% component "unfold/components/button.html" with href=gallery_url icon="palette" %}Prévisualiser les personnages{% endcomponent %}
+        </div>
+        {% if can_change %}
+            <form method="post" action="{{ edition_url }}" class="flex flex-col items-start gap-4">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="save">
+                {{ form.non_field_errors }}
+                {% for field in form %}
+                    <div class="flex flex-col gap-1">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+                <p>Les heures sont saisies dans le fuseau {{ vancouver_zone }}. La révélation publique s’applique pendant la période de jeu de l’édition publiée.</p>
+                {% component "unfold/components/button.html" with submit=1 %}Vérifier les modifications{% endcomponent %}
+            </form>
+            <form method="post" action="{{ edition_url }}" class="flex flex-wrap gap-3">
+                {% csrf_token %}
+                <button type="submit" name="action" value="show" class="border rounded-default px-3 py-2">Afficher immédiatement</button>
+                <button type="submit" name="action" value="hide" class="border rounded-default px-3 py-2">Masquer immédiatement</button>
+            </form>
+        {% endif %}
+    {% elif not selection.is_bound %}
+        <p>Aucune édition disponible.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -23,6 +23,7 @@ from shop.services import puzzle_options, use_puzzle_bonus
 from scoring.services import submit_answer
 
 from .layout import generate_calendar_layout
+from .figure_visibility import figures_are_visible
 from .models import AdventCalendar, AdventDay, PlayerSeason
 
 from .design.generator import (
@@ -177,6 +178,7 @@ def player_calendar(request, year):
     ]
     return render(request, "games/calendar.html", {
         "calendar": calendar, "year": year, "ranking_year": year, "cells": cells,
+        "show_story_figures": figures_are_visible(calendar),
     })
 
 
@@ -254,6 +256,7 @@ def _render_day(request, day, *, form=None, confirmation=None, confirmation_toke
             "explanation": day.answer_explanation,
         }
     return render(request, "games/day.html", {
+        "calendar": day.calendar,
         "year": year,
         "ranking_year": year,
         "day_number": day.day_number,

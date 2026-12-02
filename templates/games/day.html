@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static story_figures %}
 
 {% block title %}Case {{ day_number }} · {{ year }}{% endblock %}
 
@@ -18,9 +18,12 @@
     <div class="puzzle-corners" aria-hidden="true">
         <span></span><span></span><span></span><span></span>
     </div>
-    <header class="puzzle-intro">
-        <h2>{{ title|default:"Énigme du jour" }}</h2>
-        <p class="puzzle-deadline">Fermeture le <time datetime="{{ ends_at|date:'c' }}">{{ ends_at|date:"j F Y" }} à {{ ends_at|time:"H:i" }}</time> (heure de Vancouver).</p>
+    <header class="puzzle-intro scene-heading">
+        <div>
+            <h2>{{ title|default:"Énigme du jour" }}</h2>
+            <p class="puzzle-deadline">Fermeture le <time datetime="{{ ends_at|date:'c' }}">{{ ends_at|date:"j F Y" }} à {{ ends_at|time:"H:i" }}</time> (heure de Vancouver).</p>
+        </div>
+        {% visible_story_figure "puzzle" calendar %}
     </header>
     {% if description %}<div class="puzzle-description">{{ description|linebreaks }}</div>{% endif %}
 

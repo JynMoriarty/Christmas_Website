@@ -1,14 +1,19 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static story_figures %}
 {% block title %}Boutique{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/shop.css' %}"><script defer src="{% static 'js/shop-design.js' %}"></script>{% endblock %}
 {% block content %}
 <div class="shop-page">
-<header class="shop-heading"><p>ÉDITION {{ calendar.year }}</p><h1>L’échoppe du Père Noël</h1><p>Des trésors pour pimenter tes énigmes.</p></header>
+<header class="shop-heading">
+    <div><p>ÉDITION {{ calendar.year }}</p><h1><img class="festive-title-icon" src="{% static 'images/branding/choppes.svg' %}" alt="" width="88" height="64"> Les Choppes de Noël</h1><p>Des trésors pour pimenter tes énigmes.</p></div>
+</header>
 <div class="shop-wallet"><div>Score<strong>{{ member.score }} pts</strong></div><div>Solde disponible<strong>{{ member.balance }} pts</strong></div></div>
 <nav class="shop-links" aria-label="Sections de la boutique"><a href="#articles">Articles</a><a href="#inventaire">Inventaire</a><a href="#historique">Historique</a></nav>
 {% if not calendar.shop_is_open %}<p class="shop-notice">La boutique est fermée.</p>{% endif %}
-<h2 id="articles">Les trésors de Noël</h2>
+<div class="scene-ledge--shop">
+    <h2 id="articles">Les trésors de Noël</h2>
+    {% visible_story_figure "shop" calendar %}
+</div>
 <div class="shop-grid">
 {% for entry in entries %}
 <section class="shop-card">

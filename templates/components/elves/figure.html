@@ -1,0 +1,17 @@
+{% load l10n %}{% localize off %}
+{% if figure %}
+{% if scale %}
+<g class="scene-figure" transform="scale({{ scale }})" role="img" aria-label="Lettre {{ letter }}"
+   style="--figure-period: {{ figure.period }}s; --figure-delay: {{ figure.delay }}s">
+{% else %}
+<svg xmlns="http://www.w3.org/2000/svg" class="scene-figure" viewBox="0 0 112 144" width="112" height="144"
+     role="img" aria-label="Lettre {{ letter }}" style="--figure-period: {{ figure.period }}s; --figure-delay: {{ figure.delay }}s">
+{% endif %}
+    <title>Lettre {{ letter }}</title>
+    {% include shape_template with p=p letter=letter only %}
+    {% if surroundings %}
+        <g aria-hidden="true">{% include surroundings only %}</g>
+    {% endif %}
+{% if scale %}</g>{% else %}</svg>{% endif %}
+{% endif %}
+{% endlocalize %}

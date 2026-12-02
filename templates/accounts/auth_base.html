@@ -8,6 +8,8 @@
     <link rel="icon" type="image/svg+xml" href="{% static 'images/branding/favicon.svg' %}">
     <link rel="stylesheet" href="{% static 'css/auth.css' %}">
     <link rel="stylesheet" href="{% static 'css/auth-animations.css' %}">
+    <link rel="stylesheet" href="{% static 'css/elves.css' %}">
+    <script src="{% static 'js/site-motion.js' %}" defer></script>
 </head>
 <body class="auth-page {% block theme %}{% endblock %}">
     {% block decorations %}{% include "accounts/auth_decorations.html" %}{% endblock %}
@@ -18,6 +20,7 @@
                     <p class="auth-brand">
                         <span class="auth-monogram">AF</span>
                         <span class="auth-wordmark">CHRISTMAS GAMES</span>
+                        {% block invitation_detail %}{% endblock %}
                     </p>
                     <div class="auth-flourish" aria-hidden="true"><span>✧</span></div>
                     <h1 id="auth-title">{% block heading %}{% endblock %}</h1>

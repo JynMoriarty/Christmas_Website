@@ -1,0 +1,20 @@
+<defs>
+    <linearGradient id="{{ p }}-felt" x2=".65" y2="1"><stop stop-color="#819d71"/><stop offset=".42" stop-color="#547259"/><stop offset="1" stop-color="#284e49"/></linearGradient>
+    <pattern id="{{ p }}-weave" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M1 1l2 2-2 2m4-3 2 2-2 2" fill="none" stroke="#e4d4a0" opacity=".38" stroke-width=".65"/></pattern>
+</defs>
+<ellipse cx="51" cy="135" rx="39" ry="4" fill="#303346" opacity=".25"/>
+<path d="M30 113h41l-4 17-13 2-4-11-5 10-15 3Z" fill="#64514c" stroke="#3c3544" stroke-width="1.8"/>
+<path d="M29 127q-14 5-13 8l29 1v-9m12 1 14-2 12 8-27 2" fill="#50404a" stroke="#342c3c" stroke-width="1.75"/>
+<path d="M36 67q19-6 34 0 8 1 21 22l-8 9-10-11 8 34q-31 10-61-1l8-38-17 15-8-9q16-21 33-21Z" fill="url(#{{ p }}-felt)" stroke="#344645" stroke-width="2.15"/>
+<path d="M24 85q26-14 51-2l5 37q-37 9-59 0Z" fill="url(#{{ p }}-weave)"/>
+<path d="M26 83q22 4 49 22" fill="none" stroke="#b99868" stroke-width="4"/><path d="M27 83q23 6 47 20" fill="none" stroke="#6a5c52" stroke-width=".85" stroke-dasharray="1 2"/>
+<path d="M28 46q-12-4-12 2 0 8 13 16m42-20q15-8 15 0-2 10-12 16" fill="#c7896e" stroke="#664b53" stroke-width="1.4"/>
+<path d="M28 44q4-20 24-23 22 0 24 22 4 24-21 30-23 4-27-29Z" fill="#d99d77" stroke="#6b4e54" stroke-width="1.8"/>
+<path d="M31 40q-4-11 5-20 9-12 31-9l12-7 15 12q3 4-4 8-3-10-16-6l-3 18q-18 7-41 4Z" fill="url(#{{ p }}-felt)" stroke="#344b45" stroke-width="1.85"/>
+<path d="M30 35q23 1 40-6l5 9q-22 8-46 5Z" fill="#b4b17a" stroke="#53624e" stroke-width="1.1"/>
+<path d="M35 37q13 1 32-5m-32-7q9-11 24-11" fill="none" stroke="#d6d4a3" stroke-width="1.25"/>
+<g class="scene-motion scene-motion--blink" fill="#303747"><ellipse cx="42" cy="51" rx="2.2" ry="2.65"/><ellipse cx="62" cy="49" rx="2.15" ry="2.8"/></g>
+<path d="M36 47l7-2m15-1 7 1m-14 6-5 7 6 1m-10 3q7 11 17 0" fill="none" stroke="#753f46" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M13 92q1-23 9-38m-8 27-7-10m8 6 11-9m-8 3-6-8m8 2 7-6m-11 24-7-7" fill="none" stroke="#557158" stroke-width="2.15" stroke-linecap="round"/>
+<g class="scene-motion scene-motion--breathe"><path d="M55 88q20-4 35 5l-4 22q-14 9-29 2Z" fill="#a57b56" stroke="#624b4f" stroke-width="1.7"/><path d="M58 94q16 8 29 1m-26 18q12 6 21-1" fill="none" stroke="#ecd1a0" stroke-width="1" stroke-dasharray="2 2"/></g>
+<text class="scene-letter" x="72" y="112" font-size="27" fill="#fff0bb" stroke="#5b453d" stroke-width="1.3" paint-order="stroke">{{ letter }}</text>
